@@ -11,6 +11,20 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\omega_0=\\gamma B_0,\\quad f_0=\\frac{\\gamma B_0}{2\\pi}"
+    ],
+    "steps": [
+      {
+        "text": "磁気モーメントにはトルクが働く。",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\mu\\times\\boldsymbol B"
+      },
+      {
+        "text": "静磁場をz方向に置くと横成分は回転する。",
+        "latex": "\\frac{d\\mu_x}{dt}=\\gamma B_0\\mu_y,\\quad\\frac{d\\mu_y}{dt}=-\\gamma B_0\\mu_x"
+      },
+      {
+        "text": "回転角速度の大きさを周波数に変換する。",
+        "latex": "|\\omega_0|=|\\gamma|B_0,\\quad f_0=\\frac{|\\gamma|B_0}{2\\pi}"
+      }
     ]
   },
   {
@@ -54,6 +68,24 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+    ],
+    "steps": [
+      {
+        "text": "熱平衡値との差に比例して回復する。",
+        "latex": "\\frac{dM_z}{dt}=\\frac{M_0-M_z}{T_1}"
+      },
+      {
+        "text": "変数分離して積分する。",
+        "latex": "\\int_{M_z(0)}^{M_z(t)}\\frac{dM}{M_0-M}=\\frac{t}{T_1}"
+      },
+      {
+        "text": "指数関数に戻す。",
+        "latex": "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+      },
+      {
+        "text": "90°励起直後なら縦磁化はゼロ。",
+        "latex": "M_z(t)=M_0(1-e^{-t/T_1})"
+      }
     ]
   },
   {
@@ -68,6 +100,20 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "回転座標系で横磁化の減衰を考える。",
+        "latex": "\\frac{dM_{xy}}{dt}=-\\frac{M_{xy}}{T_2}"
+      },
+      {
+        "text": "変数分離して積分する。",
+        "latex": "\\ln\\frac{M_{xy}(t)}{M_{xy}(0)}=-\\frac{t}{T_2}"
+      },
+      {
+        "text": "指数関数へ戻す。",
+        "latex": "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
+      }
     ]
   },
   {
@@ -82,6 +128,20 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\frac1{T_2^*}=\\frac1{T_2}+\\frac1{T_2'}"
+    ],
+    "steps": [
+      {
+        "text": "独立した指数型の減衰を仮定する。",
+        "latex": "\\frac{S(t)}{S(0)}=e^{-t/T_2}e^{-t/T_2'}"
+      },
+      {
+        "text": "指数をまとめる。",
+        "latex": "e^{-t/T_2^*}=e^{-t(1/T_2+1/T_2')}"
+      },
+      {
+        "text": "減衰率を比較する。",
+        "latex": "\\frac1{T_2^*}=\\frac1{T_2}+\\frac1{T_2'}"
+      }
     ]
   },
   {
@@ -96,6 +156,20 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\alpha=\\gamma\\int B_1^+(t)\\,dt"
+    ],
+    "steps": [
+      {
+        "text": "共鳴条件でRF磁場により回転する。",
+        "latex": "\\frac{d\\alpha}{dt}=\\gamma B_1^+(t)"
+      },
+      {
+        "text": "RF印加時間で積分する。",
+        "latex": "\\alpha=\\gamma\\int_0^\\tau B_1^+(t)\\,dt"
+      },
+      {
+        "text": "一定振幅・一定位相の矩形パルス。",
+        "latex": "\\alpha=\\gamma B_1^+\\tau"
+      }
     ]
   },
   {
@@ -219,6 +293,28 @@
     "latex": [
       "M_z=M_0(1-2e^{-TI/T_1})",
       "TI_{\\rm null}=T_1\\ln 2"
+    ],
+    "steps": [
+      {
+        "text": "完全反転直後の磁化。",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "T1緩和の一般解に代入。",
+        "latex": "M_z(TI)=M_0+(-M_0-M_0)e^{-TI/T_1}"
+      },
+      {
+        "text": "整理する。",
+        "latex": "M_z(TI)=M_0(1-2e^{-TI/T_1})"
+      },
+      {
+        "text": "Null点で縦磁化はゼロ。",
+        "latex": "e^{-TI/T_1}=\\frac12"
+      },
+      {
+        "text": "自然対数をとる。",
+        "latex": "TI_{\\rm null}=T_1\\ln 2"
+      }
     ]
   },
   {
@@ -248,6 +344,24 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "FOV=\\frac1{\\Delta k},\\quad \\Delta x=\\frac{FOV}{N}"
+    ],
+    "steps": [
+      {
+        "text": "k空間の標本を整数nで表す。",
+        "latex": "k_n=n\\Delta k"
+      },
+      {
+        "text": "位置をLだけ移動した場合の位相因子。",
+        "latex": "e^{-i2\\pi k_n(x+L)}=e^{-i2\\pi k_nx}e^{-i2\\pi n\\Delta kL}"
+      },
+      {
+        "text": "L=1/Δkなら追加位相は整数周期。",
+        "latex": "e^{-i2\\pi n}=1"
+      },
+      {
+        "text": "区別できる周期的な画像範囲。",
+        "latex": "FOV=\\frac1{\\Delta k}"
+      }
     ]
   },
   {
@@ -291,6 +405,16 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\mathrm{SNR}_R=\\frac{\\mathrm{SNR}_0}{g\\sqrt R}"
+    ],
+    "steps": [
+      {
+        "text": "加速Rによる取得データ減少の理想的SNR低下。",
+        "latex": "\\frac{SNR_{\\rm ideal}}{SNR_0}=\\frac1{\\sqrt R}"
+      },
+      {
+        "text": "コイル感度に起因する再構成雑音増幅gを加える。",
+        "latex": "SNR_R=\\frac{SNR_0}{g\\sqrt R}"
+      }
     ]
   },
   {
@@ -320,6 +444,20 @@
     "latex": [
       "S(b)=S_0e^{-b\\,ADC}",
       "ADC=\\frac{\\ln(S_0/S_b)}{b}"
+    ],
+    "steps": [
+      {
+        "text": "単一指数の拡散信号を仮定。",
+        "latex": "S_b=S_0e^{-b\\,ADC}"
+      },
+      {
+        "text": "b=0の信号で割る。",
+        "latex": "\\frac{S_b}{S_0}=e^{-b\\,ADC}"
+      },
+      {
+        "text": "自然対数をとって整理。",
+        "latex": "ADC=\\frac{\\ln(S_0/S_b)}{b}"
+      }
     ]
   },
   {
@@ -393,6 +531,24 @@
     "latex": [
       "W=\\frac{IP+OP}{2},\\quad F=\\frac{IP-OP}{2}",
       "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+    ],
+    "steps": [
+      {
+        "text": "理想的な複素同位相信号。",
+        "latex": "IP=W+F"
+      },
+      {
+        "text": "理想的な複素逆位相信号。",
+        "latex": "OP=W-F"
+      },
+      {
+        "text": "2式を加える。",
+        "latex": "W=\\frac{IP+OP}{2}"
+      },
+      {
+        "text": "2式を引く。",
+        "latex": "F=\\frac{IP-OP}{2}"
+      }
     ]
   },
   {
