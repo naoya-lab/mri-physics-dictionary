@@ -14,17 +14,30 @@
     ],
     "steps": [
       {
-        "text": "磁気モーメントにはトルクが働く。",
-        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\mu\\times\\boldsymbol B"
+        "text": "トルクの運動方程式",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\mu\\times\\mathbf B"
       },
       {
-        "text": "静磁場をz方向に置くと横成分は回転する。",
-        "latex": "\\frac{d\\mu_x}{dt}=\\gamma B_0\\mu_y,\\quad\\frac{d\\mu_y}{dt}=-\\gamma B_0\\mu_x"
+        "text": "Bをz方向に置き成分に分解",
+        "latex": "\\dot\\mu_x=\\gamma B_0\\mu_y,\\quad\\dot\\mu_y=-\\gamma B_0\\mu_x"
       },
       {
-        "text": "回転角速度の大きさを周波数に変換する。",
-        "latex": "|\\omega_0|=|\\gamma|B_0,\\quad f_0=\\frac{|\\gamma|B_0}{2\\pi}"
+        "text": "第一式を再微分",
+        "latex": "\\ddot\\mu_x=\\gamma B_0\\dot\\mu_y=-(\\gamma B_0)^2\\mu_x"
+      },
+      {
+        "text": "調和振動の角周波数の大きさ",
+        "latex": "\\omega_0=|\\gamma|B_0"
+      },
+      {
+        "text": "一周期は2π rad",
+        "latex": "f_0=\\omega_0/(2\\pi)"
       }
+    ],
+    "diagram": [
+      "静磁場 B₀：上向き",
+      "磁気モーメントが傾く → トルクが作用",
+      "磁場の周囲を歳差運動"
     ]
   },
   {
@@ -40,6 +53,37 @@
     "latex": [
       "\\Delta E=\\hbar\\gamma B_0=hf_0",
       "\\frac{N_{\\rm high}}{N_{\\rm low}}=e^{-\\Delta E/(k_BT)}"
+    ],
+    "diagram": [
+      "B₀なし：準位の差なし",
+      "B₀あり：低エネルギー準位と高エネルギー準位に分裂",
+      "低準位の占有数がわずかに多い → 正味の縦磁化"
+    ],
+    "steps": [
+      {
+        "text": "スピン1/2のエネルギー",
+        "latex": "E_m=-\\gamma\\hbar mB_0,\\quad m=\\pm1/2"
+      },
+      {
+        "text": "高準位から低準位を引く（陽子）",
+        "latex": "\\Delta E=\\gamma\\hbar B_0/2-(-\\gamma\\hbar B_0/2)=\\gamma\\hbar B_0"
+      },
+      {
+        "text": "ボルツマン分布",
+        "latex": "r=N_h/N_l=e^{-\\Delta E/(k_BT)}"
+      },
+      {
+        "text": "偏極率の定義を人数比で表す",
+        "latex": "P=\\frac{N_l-N_h}{N_l+N_h}=\\frac{1-r}{1+r}"
+      },
+      {
+        "text": "指数を代入し分子分母に指数を掛ける",
+        "latex": "P=\\frac{e^{u}-e^{-u}}{e^{u}+e^{-u}}=\\tanh u,\\quad u=\\Delta E/(2k_BT)"
+      },
+      {
+        "text": "高温近似",
+        "latex": "P\\approx u=\\frac{\\gamma\\hbar B_0}{2k_BT}"
+      }
     ]
   },
   {
@@ -54,6 +98,33 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "J(\\omega)=\\frac{\\tau_c}{1+\\omega^2\\tau_c^2}"
+    ],
+    "diagram": [
+      "分子運動 → 局所磁場が変動",
+      "相関時間が長い：ゆっくり変動",
+      "周波数成分とラーモア周波数の関係 → 緩和"
+    ],
+    "steps": [
+      {
+        "text": "指数相関を仮定",
+        "latex": "C(t)=e^{-t/\\tau_c}\\quad(t\\ge0)"
+      },
+      {
+        "text": "片側余弦変換",
+        "latex": "J(\\omega)=\\int_0^\\infty e^{-t/\\tau_c}\\cos(\\omega t)dt"
+      },
+      {
+        "text": "複素指数で表す",
+        "latex": "J=\\Re\\int_0^\\infty e^{-(1/\\tau_c-i\\omega)t}dt"
+      },
+      {
+        "text": "積分の上下限を代入",
+        "latex": "J=\\Re\\frac{1}{1/\\tau_c-i\\omega}"
+      },
+      {
+        "text": "共役を掛け実部を取る",
+        "latex": "J=\\frac{1/\\tau_c}{1/\\tau_c^2+\\omega^2}=\\frac{\\tau_c}{1+\\omega^2\\tau_c^2}"
+      }
     ]
   },
   {
@@ -71,21 +142,42 @@
     ],
     "steps": [
       {
-        "text": "熱平衡値との差に比例して回復する。",
+        "text": "Bloch縦緩和項",
         "latex": "\\frac{dM_z}{dt}=\\frac{M_0-M_z}{T_1}"
       },
       {
-        "text": "変数分離して積分する。",
-        "latex": "\\int_{M_z(0)}^{M_z(t)}\\frac{dM}{M_0-M}=\\frac{t}{T_1}"
+        "text": "差を新変数にする",
+        "latex": "u=M_0-M_z,\\quad du/dt=-dM_z/dt"
       },
       {
-        "text": "指数関数に戻す。",
+        "text": "代入し変数分離",
+        "latex": "\\frac{du}{dt}=-u/T_1,\\quad du/u=-dt/T_1"
+      },
+      {
+        "text": "初期値から積分",
+        "latex": "\\ln|u(t)|-\\ln|u(0)|=-t/T_1"
+      },
+      {
+        "text": "指数化",
+        "latex": "u(t)=u(0)e^{-t/T_1}"
+      },
+      {
+        "text": "元の変数に戻す",
+        "latex": "M_0-M_z(t)=(M_0-M_z(0))e^{-t/T_1}"
+      },
+      {
+        "text": "整理",
         "latex": "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
       },
       {
-        "text": "90°励起直後なら縦磁化はゼロ。",
+        "text": "90°励起なら",
         "latex": "M_z(t)=M_0(1-e^{-t/T_1})"
       }
+    ],
+    "diagram": [
+      "90°励起直後：縦磁化ゼロ",
+      "格子とのエネルギー交換 → 縦磁化回復",
+      "熱平衡 M₀ に漸近"
     ]
   },
   {
@@ -103,17 +195,26 @@
     ],
     "steps": [
       {
-        "text": "回転座標系で横磁化の減衰を考える。",
-        "latex": "\\frac{dM_{xy}}{dt}=-\\frac{M_{xy}}{T_2}"
+        "text": "Bloch横緩和項",
+        "latex": "dM_{xy}/dt=-M_{xy}/T_2"
       },
       {
-        "text": "変数分離して積分する。",
-        "latex": "\\ln\\frac{M_{xy}(t)}{M_{xy}(0)}=-\\frac{t}{T_2}"
+        "text": "変数分離",
+        "latex": "dM_{xy}/M_{xy}=-dt/T_2"
       },
       {
-        "text": "指数関数へ戻す。",
+        "text": "積分",
+        "latex": "\\ln(M_{xy}(t)/M_{xy}(0))=-t/T_2"
+      },
+      {
+        "text": "指数化",
         "latex": "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
       }
+    ],
+    "diagram": [
+      "励起直後：横磁化の位相が揃う",
+      "微視的相互作用 → 位相コヒーレンス低下",
+      "合成横磁化が減衰"
     ]
   },
   {
@@ -131,17 +232,30 @@
     ],
     "steps": [
       {
-        "text": "独立した指数型の減衰を仮定する。",
-        "latex": "\\frac{S(t)}{S(0)}=e^{-t/T_2}e^{-t/T_2'}"
+        "text": "独立減衰の積",
+        "latex": "S=S_0e^{-t/T_2}e^{-t/T_2'}"
       },
       {
-        "text": "指数をまとめる。",
-        "latex": "e^{-t/T_2^*}=e^{-t(1/T_2+1/T_2')}"
+        "text": "指数の加法則",
+        "latex": "S=S_0e^{-t(1/T_2+1/T_2')}"
       },
       {
-        "text": "減衰率を比較する。",
-        "latex": "\\frac1{T_2^*}=\\frac1{T_2}+\\frac1{T_2'}"
+        "text": "T2*の定義と比較",
+        "latex": "S=S_0e^{-t/T_2^*}"
+      },
+      {
+        "text": "減衰率を比較",
+        "latex": "1/T_2^*=1/T_2+1/T_2'"
+      },
+      {
+        "text": "通分して逆数",
+        "latex": "T_2^*=\\frac{T_2T_2'}{T_2+T_2'}"
       }
+    ],
+    "diagram": [
+      "微視的緩和：T₂",
+      "静的磁場不均一による追加位相分散：T₂′",
+      "独立な指数減衰を仮定 → T₂*"
     ]
   },
   {
@@ -159,17 +273,30 @@
     ],
     "steps": [
       {
-        "text": "共鳴条件でRF磁場により回転する。",
-        "latex": "\\frac{d\\alpha}{dt}=\\gamma B_1^+(t)"
+        "text": "回転座標系での角速度",
+        "latex": "\\omega_1=\\gamma B_1^+(t)"
       },
       {
-        "text": "RF印加時間で積分する。",
-        "latex": "\\alpha=\\gamma\\int_0^\\tau B_1^+(t)\\,dt"
+        "text": "微小回転角",
+        "latex": "d\\alpha=\\omega_1dt"
       },
       {
-        "text": "一定振幅・一定位相の矩形パルス。",
-        "latex": "\\alpha=\\gamma B_1^+\\tau"
+        "text": "積分",
+        "latex": "\\alpha=\\gamma\\int_0^\\tau B_1^+(t)dt"
+      },
+      {
+        "text": "矩形RFなら定数を外へ",
+        "latex": "\\alpha=\\gamma B_1^+\\int_0^\\tau dt=\\gamma B_1^+\\tau"
+      },
+      {
+        "text": "90°に必要な振幅",
+        "latex": "B_1^+=\\frac{\\pi}{2\\gamma\\tau}"
       }
+    ],
+    "diagram": [
+      "縦磁化 ↑",
+      "共鳴RFの横磁場 B₁⁺ → 回転",
+      "縦成分 M₀cosα、横成分 M₀sinα"
     ]
   },
   {
@@ -184,6 +311,33 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\mathrm{SAR}=\\frac{\\sigma E_{\\rm rms}^2}{\\rho}"
+    ],
+    "diagram": [
+      "RF電場 → 組織内電流",
+      "電気抵抗によるエネルギー吸収",
+      "単位質量・単位時間あたりの吸収＝SAR"
+    ],
+    "steps": [
+      {
+        "text": "オーム則の局所形",
+        "latex": "\\mathbf J=\\sigma\\mathbf E"
+      },
+      {
+        "text": "単位体積の電力",
+        "latex": "p=\\mathbf J\\cdot\\mathbf E=\\sigma E^2"
+      },
+      {
+        "text": "時間平均",
+        "latex": "\\bar p=\\sigma\\langle E^2\\rangle=\\sigma E_{rms}^2"
+      },
+      {
+        "text": "質量密度で割る",
+        "latex": "SAR=\\bar p/\\rho=\\sigma E_{rms}^2/\\rho"
+      },
+      {
+        "text": "単位",
+        "latex": "[SAR]=(\\mathrm{W/m^3})/(\\mathrm{kg/m^3})=\\mathrm{W/kg}"
+      }
     ]
   },
   {
@@ -198,6 +352,29 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\phi_n=\\phi_0+\\frac{n(n+1)}2\\Delta\\phi"
+    ],
+    "diagram": [
+      "RF位相を毎回変える",
+      "位相増分も毎回変える",
+      "受信位相は現在のRFに追従 → 過去の経路を抑制"
+    ],
+    "steps": [
+      {
+        "text": "n回目の増分",
+        "latex": "\\phi_n-\\phi_{n-1}=n\\Delta\\phi"
+      },
+      {
+        "text": "全増分を加算",
+        "latex": "\\phi_n=\\phi_0+\\Delta\\phi\\sum_{j=1}^n j"
+      },
+      {
+        "text": "等差数列を逆順と足す",
+        "latex": "2\\sum_{j=1}^n j=n(n+1)"
+      },
+      {
+        "text": "代入",
+        "latex": "\\phi_n=\\phi_0+\\frac{n(n+1)}2\\Delta\\phi"
+      }
     ]
   },
   {
@@ -212,6 +389,33 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+    ],
+    "diagram": [
+      "90°励起 → 位相分散",
+      "180°再収束 → 静的位相差を反転",
+      "TEでエコー形成、T₂減衰は残る"
+    ],
+    "steps": [
+      {
+        "text": "単純化した励起前回復",
+        "latex": "M_z(TR)\\approx M_0(1-e^{-TR/T_1})"
+      },
+      {
+        "text": "90°で横磁化へ",
+        "latex": "M_{xy}(0)=M_z(TR)"
+      },
+      {
+        "text": "TEまでの横緩和",
+        "latex": "M_{xy}(TE)=M_{xy}(0)e^{-TE/T_2}"
+      },
+      {
+        "text": "代入",
+        "latex": "S\\propto M_0(1-e^{-TR/T_1})e^{-TE/T_2}"
+      },
+      {
+        "text": "平衡磁化をプロトン密度に比例とする",
+        "latex": "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+      }
     ]
   },
   {
