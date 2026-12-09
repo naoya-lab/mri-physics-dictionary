@@ -468,6 +468,11 @@
         "text": "⑥ 微分が0になる条件",
         "latex": "\\cos\\alpha_E=E_1,\\quad\\alpha_E=\\arccos(e^{-TR/T_1})"
       }
+    ],
+    "diagram": [
+      "反復RF",
+      "縦磁化回復",
+      "定常状態"
     ]
   },
   {
@@ -482,6 +487,25 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "T_{\\rm scan}\\approx\\frac{TR\\,N_y\\,NEX}{ETL\\,R}"
+    ],
+    "diagram": [
+      "励起",
+      "複数エコー",
+      "複数のk空間行"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "N_{shot}=N_y/(ETL R)"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "T=TR\\,N_{shot}NEX"
+      },
+      {
+        "text": "式を整理",
+        "latex": "T=TR\\,N_yNEX/(ETL R)"
+      }
     ]
   },
   {
@@ -519,6 +543,11 @@
         "text": "自然対数をとる。",
         "latex": "TI_{\\rm null}=T_1\\ln 2"
       }
+    ],
+    "diagram": [
+      "反転",
+      "縦磁化回復",
+      "ゼロ交差"
     ]
   },
   {
@@ -534,6 +563,30 @@
     "latex": [
       "k(t)=\\frac{\\gamma}{2\\pi}\\int_0^tG(\\tau)d\\tau",
       "S(k)=\\int \\rho(x)e^{-i2\\pi kx}dx"
+    ],
+    "diagram": [
+      "傾斜磁場",
+      "位置別周波数",
+      "位相",
+      "フーリエ座標"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta B=Gx"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta\\omega=\\gamma Gx"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\phi=\\gamma x\\int Gdt=2\\pi kx"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "k=\\gamma\\int Gdt/(2\\pi)"
+      }
     ]
   },
   {
@@ -566,6 +619,11 @@
         "text": "区別できる周期的な画像範囲。",
         "latex": "FOV=\\frac1{\\Delta k}"
       }
+    ],
+    "diagram": [
+      "等間隔k空間",
+      "周期的画像",
+      "FOV"
     ]
   },
   {
@@ -581,6 +639,24 @@
     "latex": [
       "BW_{\\rm pixel}=\\frac{BW_{\\rm total}}{N_{\\rm read}}",
       "\\Delta x_{\\rm pixel}=\\frac{\\Delta f}{BW_{\\rm pixel}}"
+    ],
+    "diagram": [
+      "水脂肪周波数差",
+      "読出し位置の誤認"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "BW_p=BW_{total}/N"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta f=BW_p\\Delta n"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\Delta n=\\Delta f/BW_p"
+      }
     ]
   },
   {
@@ -595,6 +671,32 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "\\mathrm{SNR}\\propto V\\sqrt{\\frac{NEX}{BW}}"
+    ],
+    "diagram": [
+      "信号を加算",
+      "独立雑音は分散加算"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S_N=NS"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\sigma_N^2=N\\sigma^2"
+      },
+      {
+        "text": "式を整理",
+        "latex": "SNR_N=NS/(\\sqrt N\\sigma)=\\sqrt N SNR_1"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "\\sigma^2\\propto BW"
+      },
+      {
+        "text": "最終式へ整理",
+        "latex": "SNR\\propto V\\sqrt{NEX/BW}"
+      }
     ]
   },
   {
@@ -619,6 +721,11 @@
         "text": "コイル感度に起因する再構成雑音増幅gを加える。",
         "latex": "SNR_R=\\frac{SNR_0}{g\\sqrt R}"
       }
+    ],
+    "diagram": [
+      "間引き",
+      "折返し",
+      "コイル感度で分離"
     ]
   },
   {
@@ -633,6 +740,21 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "T_{\\rm scan}\\approx\\frac{TR\\,N_y\\,NEX}{ETL\\,R}"
+    ],
+    "diagram": [
+      "必要な位相行",
+      "ショット数",
+      "撮像時間"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "N_{shot}=\\lceil N_y/(ETL R)\\rceil"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "T=TR\\,NEX\\,N_{shot}"
+      }
     ]
   },
   {
@@ -662,6 +784,11 @@
         "text": "自然対数をとって整理。",
         "latex": "ADC=\\frac{\\ln(S_0/S_b)}{b}"
       }
+    ],
+    "diagram": [
+      "拡散",
+      "位相分散",
+      "信号減衰"
     ]
   },
   {
@@ -676,6 +803,29 @@
     "source": "https://doi.org/10.1063/1.1695690",
     "latex": [
       "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
+    ],
+    "diagram": [
+      "第1勾配",
+      "一定q",
+      "第2勾配でqがゼロ"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "q(t)=\\gamma Gt\\quad(0\\le t\\le\\delta)"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "b=\\gamma^2G^2[\\int_0^\\delta t^2dt+\\delta^2(\\Delta-\\delta)+\\int_0^\\delta t^2dt]"
+      },
+      {
+        "text": "式を整理",
+        "latex": "b=\\gamma^2G^2[2\\delta^3/3+\\delta^2\\Delta-\\delta^3]"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
+      }
     ]
   },
   {
@@ -690,6 +840,25 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
       "S(b,TE)\\propto e^{-TE/T_2}e^{-b\\,ADC}"
+    ],
+    "diagram": [
+      "長いT2",
+      "高い基礎信号",
+      "DWIでも残存"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S_0=C e^{-TE/T_2}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S_b=S_0e^{-bADC}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "S_b/S_0=e^{-bADC}"
+      }
     ]
   },
   {
@@ -705,6 +874,29 @@
     "latex": [
       "BW_{\\rm PE}\\approx\\frac1{ESP_{\\rm eff}N_y}",
       "\\mathrm{shift}_{\\rm pixel}=\\frac{\\Delta f}{BW_{\\rm PE}}"
+    ],
+    "diagram": [
+      "EPI行間の時間差",
+      "離調位相",
+      "位相方向歪み"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f ESP_{eff}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta\\phi=2\\pi\\Delta n/N_y"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\Delta n=\\Delta f ESP_{eff}N_y"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "BW_{PE}=1/(ESP_{eff}N_y)"
+      }
     ]
   },
   {
@@ -720,6 +912,29 @@
     "latex": [
       "3\\cos^2\\theta-1=0",
       "\\theta=\\cos^{-1}(1/\\sqrt3)"
+    ],
+    "diagram": [
+      "腱線維の方向",
+      "双極子相互作用",
+      "短TE信号"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "3\\cos^2\\theta-1=0"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\cos^2\\theta=1/3"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\cos\\theta=\\pm1/\\sqrt3"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "\\theta=54.7356^\\circ,125.2644^\\circ"
+      }
     ]
   },
   {
@@ -753,6 +968,11 @@
         "text": "2式を引く。",
         "latex": "F=\\frac{IP-OP}{2}"
       }
+    ],
+    "diagram": [
+      "水脂肪同位相",
+      "逆位相",
+      "加減算"
     ]
   },
   {
@@ -764,7 +984,26 @@
     "example": "遅い血流や面内流、乱流で信号低下。脂肪抑制は背景改善に役立つが方式は条件依存。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "diagram": [
+      "未飽和血液が流入",
+      "反復RF",
+      "流出側で飽和"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "t_{stay}=L/v"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "N\\approx t_{stay}/TR=L/(vTR)"
+      },
+      {
+        "text": "式を整理",
+        "latex": "M_{n+1}=M_0(1-E_1)+E_1M_n\\cos\\alpha"
+      }
+    ]
   },
   {
     "id": "mri-27",
@@ -872,7 +1111,27 @@
     "example": "TOFとは異なるコントラスト機構。無音や全症例で優位という意味ではない。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "diagram": [
+      "ラベル撮像",
+      "コントロール撮像",
+      "差分",
+      "血管像"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S_C=S_{bg}+S_{blood,C}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S_L=S_{bg}+S_{blood,L}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "S_C-S_L=S_{blood,C}-S_{blood,L}"
+      }
+    ]
   },
   {
     "id": "mri-29",
@@ -886,6 +1145,26 @@
     "source": "https://doi.org/10.1002/mrm.25197",
     "latex": [
       "CBF=\\frac{6000\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0 T_{1b}(1-e^{-\\tau/T_{1b}})}"
+    ],
+    "diagram": [
+      "動脈血を標識",
+      "待機",
+      "差分",
+      "灌流量"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta M=2\\alpha M_0 fT_{1b}(1-e^{-\\tau/T_{1b}})e^{-PLD/T_{1b}}/\\lambda"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "f=\\frac{\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0T_{1b}(1-e^{-\\tau/T_{1b}})}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "CBF=6000f"
+      }
     ]
   },
   {
@@ -900,7 +1179,30 @@
     "example": "位相補正や基準エコーで軽減。一定の位相差だけを仮定するとゴースト/本像の振幅比は |tan(Δφ/2)|。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "偶数行と奇数行の位相差",
+      "交互変調",
+      "半FOVゴースト"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "C_m=A+B(-1)^m"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "A+B=1,\\quad A-B=e^{i\\phi}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "A=(1+e^{i\\phi})/2,\\quad B=(1-e^{i\\phi})/2"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "(-1)^m=e^{i2\\pi m/2}"
+      }
+    ]
   },
   {
     "id": "mri-31",
@@ -914,7 +1216,26 @@
     "example": "短TE、高BW、SE系などで軽減できる場合がある。GRE・EPIでは特に顕著。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "磁化率境界",
+      "局所磁場差",
+      "位相分散"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta\\omega=\\gamma\\Delta B"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta f=\\Delta\\omega/(2\\pi)"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f TE"
+      }
+    ]
   },
   {
     "id": "mri-32",
@@ -928,7 +1249,26 @@
     "example": "ESP=12 msで8番目のエコーが中心なら実効TE=96 ms。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "複数エコー",
+      "中心行を選択",
+      "主なコントラスト"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "TE_n=nESP"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "TE_{eff}\\approx TE_{n_c}=n_cESP"
+      },
+      {
+        "text": "式を整理",
+        "latex": "S(k_y=0)\\propto e^{-TE_{eff}/T_2}"
+      }
+    ]
   },
   {
     "id": "mri-33",
@@ -942,7 +1282,22 @@
     "example": "理想的な単一RF回転で90°なら縦磁化は横平面へ。実際のFSEはEPG等で扱う。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "x軸回転",
+      "yとz成分の混合",
+      "刺激エコー経路"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "M_y'=M_y\\cos\\alpha-M_z\\sin\\alpha"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "M_z'=M_y\\sin\\alpha+M_z\\cos\\alpha"
+      }
+    ]
   },
   {
     "id": "mri-34",
@@ -956,7 +1311,26 @@
     "example": "FOV 200 mmに240 mmの被写体があると折り返し得る。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "離散k空間",
+      "画像周期",
+      "被写体が周期を超えると折返し"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "FOV=1/\\Delta k"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "FOV\\ge L"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\Delta k\\le1/L"
+      }
+    ]
   },
   {
     "id": "mri-35",
@@ -970,7 +1344,22 @@
     "example": "両方の信号が低下しても差や雑音が変わるためCNRが必ず低下するとは限らない。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "組織AとBの信号",
+      "差",
+      "雑音で規格化"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta S=|S_A-S_B|"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "CNR=\\Delta S/\\sigma"
+      }
+    ]
   },
   {
     "id": "mri-36",
@@ -984,7 +1373,26 @@
     "example": "TR・TEの絶対的な短長は対象組織と磁場強度に依存する。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "関連学習履歴から再構成・補足"
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "TRで回復差",
+      "TEで減衰差",
+      "組織コントラスト"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S_A=C\\rho_A(1-e^{-TR/T_{1A}})e^{-TE/T_{2A}}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S_B=C\\rho_B(1-e^{-TR/T_{1B}})e^{-TE/T_{2B}}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "S_A/S_B=\\frac{\\rho_A(1-e^{-TR/T_{1A}})}{\\rho_B(1-e^{-TR/T_{1B}})}e^{TE(1/T_{2B}-1/T_{2A})}"
+      }
+    ]
   },
   {
     "id": "mri-37",
@@ -998,7 +1406,30 @@
     "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。",
     "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "RF吸収",
+      "熱エネルギー",
+      "温度上昇"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "E= SAR\\,m\\,t"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "E=mc\\Delta T"
+      },
+      {
+        "text": "式を整理",
+        "latex": "SAR\\,mt=mc\\Delta T"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "\\Delta T=SAR\\,t/c"
+      }
+    ]
   },
   {
     "id": "mri-38",
@@ -1012,7 +1443,26 @@
     "example": "180°未満の再収束パルスでは刺激エコーの寄与が変わり、単純なT2減衰と異なる。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "横磁化",
+      "縦方向に保存",
+      "横磁化に戻す"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S_1=S_0e^{-t_\\perp/T_2}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S_2\\propto S_1e^{-t_\\parallel/T_1}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "S_{stim}\\propto e^{-t_\\perp/T_2}e^{-t_\\parallel/T_1}"
+      }
+    ]
   },
   {
     "id": "mri-39",
@@ -1026,7 +1476,30 @@
     "example": "ESP=12 ms、T2=80 ms、8番目のエコーは初期信号の約30.1%。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "エコー減衰",
+      "k空間重み",
+      "点像の広がり"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "TE_n=nESP"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S_n=S_0e^{-nESP/T_2}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "K'=WK"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "I'=\\mathcal F^{-1}(WK)=I*\\mathcal F^{-1}(W)"
+      }
+    ]
   },
   {
     "id": "mri-40",
@@ -1040,7 +1513,26 @@
     "example": "空気と組織の境界でEPI歪みやGRE信号低下が起こりやすい。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "外部磁場",
+      "誘導磁化",
+      "境界で局所磁場変化"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "M=\\chi H"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "B=\\mu_0(H+M)"
+      },
+      {
+        "text": "式を整理",
+        "latex": "B=\\mu_0(1+\\chi)H"
+      }
+    ]
   },
   {
     "id": "mri-41",
@@ -1054,7 +1546,22 @@
     "example": "S0=100、SMT=70ならMTR=30%。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "結合プールを飽和",
+      "自由水へ磁化移動",
+      "信号低下"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta S=S_0-S_{MT}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "MTR=100\\Delta S/S_0"
+      }
+    ]
   },
   {
     "id": "mri-42",
@@ -1068,7 +1575,26 @@
     "example": "Δx=2 mmならkmax≈250 cycles/m。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "低周波は粗い構造",
+      "高周波は細部",
+      "全体を合成"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta x=FOV/N"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta k=1/FOV"
+      },
+      {
+        "text": "式を整理",
+        "latex": "k_{max}\\approx N\\Delta k/2=1/(2\\Delta x)"
+      }
+    ]
   },
   {
     "id": "mri-43",
@@ -1082,7 +1608,35 @@
     "example": "収集マトリックス増加や窓関数で軽減できるが窓関数は分解能を低下させる。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "有限k空間",
+      "矩形窓",
+      "sinc点像",
+      "境界振動"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "K'=K\\,\\mathrm{rect}(k/(2k_m))"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "PSF=\\int_{-k_m}^{k_m}e^{i2\\pi kx}dk"
+      },
+      {
+        "text": "式を整理",
+        "latex": "PSF=\\frac{e^{i2\\pi k_mx}-e^{-i2\\pi k_mx}}{i2\\pi x}"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "PSF=\\frac{\\sin(2\\pi k_mx)}{\\pi x}"
+      },
+      {
+        "text": "最終式へ整理",
+        "latex": "I'=I*PSF"
+      }
+    ]
   },
   {
     "id": "mri-44",
@@ -1096,7 +1650,26 @@
     "example": "6/8収集は理想的には線数75%。SNRと位相誤差の影響に注意。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "実数画像",
+      "共役対称",
+      "位相補正して欠損推定"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "S(k)=\\int I(x)e^{-i2\\pi kx}dx"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S(k)^*=\\int I(x)^*e^{i2\\pi kx}dx"
+      },
+      {
+        "text": "式を整理",
+        "latex": "I(x)^*=I(x)\\Rightarrow S(k)^*=S(-k)"
+      }
+    ]
   },
   {
     "id": "mri-45",
@@ -1110,7 +1683,26 @@
     "example": "256 mm/128=2 mm、2×2×5 mmなら20 mm³。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "FOVを画素数で分割",
+      "面積",
+      "厚さを掛ける"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta x=FOV_x/N_x,\\quad\\Delta y=FOV_y/N_y"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "A=\\Delta x\\Delta y"
+      },
+      {
+        "text": "式を整理",
+        "latex": "V=A\\Delta z"
+      }
+    ]
   },
   {
     "id": "mri-46",
@@ -1124,7 +1716,26 @@
     "example": "256点、総帯域幅32 kHzならΔt=31.25 μs、読み出し約8 ms。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "時間サンプリング",
+      "周波数周期",
+      "総帯域幅"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "f_s=1/\\Delta t"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "BW_{total}=f_s"
+      },
+      {
+        "text": "式を整理",
+        "latex": "T_{read}\\approx N\\Delta t"
+      }
+    ]
   },
   {
     "id": "mri-47",
@@ -1175,7 +1786,26 @@
     "example": "周波数差100 HzでTE=0.020 msなら位相差約0.72°。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "標識血液",
+      "超短TE",
+      "位相分散を抑制"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "\\Delta\\omega=2\\pi\\Delta f"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "\\Delta\\phi=\\int_0^{TE}\\Delta\\omega dt"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f TE"
+      }
+    ]
   },
   {
     "id": "mri-49",
@@ -1189,7 +1819,26 @@
     "example": "FA=30°で縦成分86.6%、横成分50%。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "縦磁化",
+      "RF回転",
+      "縦横成分に分解"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "M_z/M_0=\\cos\\alpha"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "M_{xy}/M_0=\\sin\\alpha"
+      },
+      {
+        "text": "式を整理",
+        "latex": "M_z^2+M_{xy}^2=M_0^2"
+      }
+    ]
   },
   {
     "id": "mri-50",
@@ -1203,7 +1852,26 @@
     "example": "TE=96 ms、T2=48 msなら13.5%。TE=96 ms、T2=192 msなら60.7%。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "初期信号",
+      "指数減衰",
+      "残存率"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "u=t/T_2"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "S/S_0=e^{-u}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "e^{-0.5}=0.6065,\\ e^{-1}=0.3679,\\ e^{-2}=0.1353"
+      }
+    ]
   },
   {
     "id": "mri-51",
@@ -1217,7 +1885,35 @@
     "example": "null点はTI=T1 ln[2/(1+exp(−TR/T1))]。十分長いTRでT1 ln2に近づく。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "90°読出し",
+      "次の反転まで回復",
+      "反転",
+      "TI回復"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "M_{pre}=M_0(1-e^{-(TR-TI)/T_1})"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "M_{post}=-M_{pre}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "M_z(TI)=M_0+(-M_{pre}-M_0)e^{-TI/T_1}"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "M_z=M_0[1-(2-e^{-(TR-TI)/T_1})e^{-TI/T_1}]"
+      },
+      {
+        "text": "最終式へ整理",
+        "latex": "M_z=M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})"
+      }
+    ]
   },
   {
     "id": "mri-52",
@@ -1231,7 +1927,22 @@
     "example": "TR=3秒、128線なら384秒、R=2で192秒。R=4なら96秒（75%短縮）。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "必要行数",
+      "ETLと加速で分割",
+      "TRを掛ける"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "N_{shot}=\\lceil N_{PE}/(ETL R)\\rceil"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "T=TR\\,NEX\\,N_{shot}"
+      }
+    ]
   },
   {
     "id": "mri-53",
@@ -1245,7 +1956,26 @@
     "example": "BW=16.7→33.3 Hz/pixelなら100 Hzのずれは6→3 pixel。画素2 mmなら12→6 mm。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "加速で行間隔がR倍",
+      "実効ESP短縮",
+      "歪み低下"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "ESP_{eff}=ESP/R"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "BW_{PE}=1/(N_{PE}ESP_{eff})"
+      },
+      {
+        "text": "式を整理",
+        "latex": "BW_{PE}=R/(N_{PE}ESP)"
+      }
+    ]
   },
   {
     "id": "mri-54",
@@ -1259,7 +1989,30 @@
     "example": "実際のSARは装置の推定値と運用モード、患者条件で判断する。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "周波数上昇",
+      "誘導電場増加",
+      "吸収電力増加"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "f_0\\propto B_0"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "E\\propto f_0\\quad\\text{(fixed geometry and RF amplitude)}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "SAR\\propto E^2\\propto B_0^2"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "SAR_2/SAR_1\\approx(B_{02}/B_{01})^2"
+      }
+    ]
   },
   {
     "id": "mri-55",
@@ -1273,7 +2026,29 @@
     "example": "5T1で99.3%回復、5T2で0.67%残存。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "縦磁化は平衡へ",
+      "横磁化はゼロへ"
+    ],
+    "steps": [
+      {
+        "text": "出発式・定義",
+        "latex": "M_z=M_0+(M_z(0)-M_0)e^{-t/T_1}"
+      },
+      {
+        "text": "条件を代入または成分を分離",
+        "latex": "M_{xy}=M_{xy}(0)e^{-t/T_2}"
+      },
+      {
+        "text": "式を整理",
+        "latex": "\\lim_{t\\to\\infty}e^{-t/T}=0"
+      },
+      {
+        "text": "代入・計算を続ける",
+        "latex": "M_z\\to M_0,\\quad M_{xy}\\to0"
+      }
+    ]
   },
   {
     "id": "mri-56",
@@ -1323,7 +2098,12 @@
       "TE": "励起からエコーまで ms",
       "T1": "縦緩和時間 ms",
       "T2": "横緩和時間 ms"
-    }
+    },
+    "diagram": [
+      "反転",
+      "組織別回復",
+      "TEで信号差"
+    ]
   },
   {
     "id": "mri-57",
@@ -1364,7 +2144,12 @@
       "TE": "ms",
       "S0": "初期信号",
       "σ": "雑音標準偏差"
-    }
+    },
+    "diagram": [
+      "短TE",
+      "信号差増加",
+      "長TEで両方減衰"
+    ]
   },
   {
     "id": "mri-58",
@@ -1411,7 +2196,13 @@
       "R": "加速率",
       "Δf": "Hz",
       "N": "位相マトリクス"
-    }
+    },
+    "diagram": [
+      "離調",
+      "行間位相差",
+      "画素ずれ",
+      "mm換算"
+    ]
   },
   {
     "id": "mri-59",
@@ -1466,7 +2257,12 @@
       "y": "m",
       "k": "cycles/m",
       "q": "rad/m"
-    }
+    },
+    "diagram": [
+      "位置別位相",
+      "フーリエ核",
+      "k座標"
+    ]
   },
   {
     "id": "mri-60",
@@ -1511,7 +2307,12 @@
       "m": "整数行番号",
       "L": "m",
       "Δk": "cycles/m"
-    }
+    },
+    "diagram": [
+      "等間隔k",
+      "周期的画像",
+      "FOV"
+    ]
   },
   {
     "id": "mri-61",
@@ -1560,7 +2361,12 @@
       "θ": "線維とB0の角度",
       "A": "緩和率係数",
       "R2iso": "角度非依存緩和率"
-    }
+    },
+    "diagram": [
+      "線維角度",
+      "位相分散",
+      "横緩和率"
+    ]
   },
   {
     "id": "mri-62",
@@ -1606,7 +2412,12 @@
       "τ": "RF印加時間",
       "SAR": "W/kg",
       "ETL": "エコー数"
-    }
+    },
+    "diagram": [
+      "RF角度",
+      "エネルギー",
+      "ETL合計"
+    ]
   },
   {
     "id": "mri-63",
@@ -1652,7 +2463,12 @@
       "TR": "ms",
       "T1": "ms",
       "α": "微分時rad"
-    }
+    },
+    "diagram": [
+      "定常信号",
+      "微分",
+      "最大条件"
+    ]
   },
   {
     "id": "mri-64",
@@ -1704,7 +2520,12 @@
       "α": "フリップ角",
       "M0": "平衡磁化",
       "γ": "rad/s/T"
-    }
+    },
+    "diagram": [
+      "残留横磁化",
+      "勾配平衡",
+      "定常信号"
+    ]
   },
   {
     "id": "mri-65",
@@ -1751,7 +2572,12 @@
       "Ψ": "雑音共分散"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "コイル感度差",
+      "連立方程式",
+      "雑音増幅"
+    ]
   },
   {
     "id": "mri-66",
@@ -1796,7 +2622,12 @@
       "σ": "信号と同じ単位"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "感度重み",
+      "信号正規化",
+      "雑音低減"
+    ]
   },
   {
     "id": "mri-67",
@@ -1833,7 +2664,12 @@
       "B1": "RF磁場"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "脂肪選択反転",
+      "回復",
+      "null"
+    ]
   },
   {
     "id": "mri-68",
@@ -1866,7 +2702,12 @@
       "θ": "rad"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "有効磁場の掃引",
+      "磁化追従",
+      "反転"
+    ]
   },
   {
     "id": "mri-69",
@@ -1904,7 +2745,12 @@
       "ADC": "mm²/s"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "加速",
+      "収集数減少とTE短縮",
+      "SNR比較"
+    ]
   },
   {
     "id": "mri-70",
@@ -1952,7 +2798,12 @@
       "GSR": "振幅比"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "偶奇位相差",
+      "交互変調",
+      "ゴースト"
+    ]
   },
   {
     "id": "mri-71",
@@ -1992,7 +2843,11 @@
       "θ": "初期位相"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "回転",
+      "再収束成分と非再収束成分"
+    ]
   },
   {
     "id": "mri-72",
@@ -2037,7 +2892,12 @@
       "FWHM": "mm"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "k空間重み",
+      "PSF",
+      "MTF"
+    ]
   },
   {
     "id": "mri-73",
@@ -2073,7 +2933,12 @@
       "T2": "s"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "短T2",
+      "広いスペクトル",
+      "MT選択"
+    ]
   },
   {
     "id": "mri-74",
@@ -2106,7 +2971,12 @@
       "MTR": "%"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "結合プール飽和",
+      "交換",
+      "自由水低下"
+    ]
   },
   {
     "id": "mri-75",
@@ -2142,7 +3012,12 @@
       "n": "励起番号"
     },
     "updated": "2026-12-09",
-    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "RF位相変更",
+      "受信位相追従",
+      "残留経路抑制"
+    ]
   },
   {
     "id": "mri-76",
@@ -2184,7 +3059,12 @@
       "n": "整数"
     },
     "updated": "2026-12-09",
-    "status": "学習解説から収録"
+    "status": "学習解説から収録",
+    "diagram": [
+      "離調位相",
+      "周期的信号低下",
+      "TR短縮"
+    ]
   },
   {
     "id": "mri-77",
@@ -2237,7 +3117,12 @@
       "Mss": "定常縦磁化"
     },
     "updated": "2026-12-09",
-    "status": "学習解説から収録"
+    "status": "学習解説から収録",
+    "diagram": [
+      "流入",
+      "反復励起",
+      "定常状態"
+    ]
   },
   {
     "id": "mri-78",
