@@ -507,5 +507,271 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
     "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-37",
+    "category": "RF・安全",
+    "title": "RF熱傷と温度上昇",
+    "formula": "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}",
+    "latex": [
+      "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}"
+    ],
+    "explanation": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。",
+    "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。",
+    "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-38",
+    "category": "シーケンス",
+    "title": "刺激エコー",
+    "formula": "S_{\\rm stim}\\propto e^{-t_{\\perp}/T_2}e^{-t_{\\parallel}/T_1}",
+    "latex": [
+      "S_{\\rm stim}\\propto e^{-t_{\\perp}/T_2}e^{-t_{\\parallel}/T_1}"
+    ],
+    "explanation": "複数RFパルスで横磁化の一部が縦方向へ保存され、後のRFで横磁化に戻る経路。式は緩和部分のみを示し、RF角度や位相経路の係数は省略。FSEの可変再収束角ではEPGなどで評価する。",
+    "example": "180°未満の再収束パルスでは刺激エコーの寄与が変わり、単純なT2減衰と異なる。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-39",
+    "category": "シーケンス",
+    "title": "FSEのぼけとエコートレイン",
+    "formula": "S_n\\approx S_0e^{-n\\,ESP/T_2}",
+    "latex": [
+      "S_n\\approx S_0e^{-n\\,ESP/T_2}"
+    ],
+    "explanation": "理想SEエコートレインでは後半のエコーが減衰し、k空間の重み付けが変わる。逆フーリエ変換した点像分布の広がりがぼけにつながる。並び順・可変FA・組織T2に依存する。",
+    "example": "ESP=12 ms、T2=80 ms、8番目のエコーは初期信号の約30.1%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-40",
+    "category": "基礎物理",
+    "title": "磁化率と局所磁場",
+    "formula": "M=\\chi H",
+    "latex": [
+      "M=\\chi H"
+    ],
+    "explanation": "線形等方性物質で磁化Mは磁場Hに比例する。組織境界の磁化率差は局所磁場を変化させる。磁場分布は形状・方向にも依存。",
+    "example": "空気と組織の境界でEPI歪みやGRE信号低下が起こりやすい。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-41",
+    "category": "シーケンス",
+    "title": "MT・磁化移動",
+    "formula": "MTR=\\frac{S_0-S_{\\rm MT}}{S_0}\\times100\\%",
+    "latex": [
+      "MTR=\\frac{S_0-S_{\\rm MT}}{S_0}\\times100\\%"
+    ],
+    "explanation": "高分子に結合したプロトン群は広い共鳴スペクトルを持ち、オフレゾナンスRFで飽和できる。自由水との磁化交換で自由水信号も低下する。MTRは撮像条件依存で交換率そのものではない。",
+    "example": "S0=100、SMT=70ならMTR=30%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-42",
+    "category": "k空間",
+    "title": "中心と辺縁・空間周波数",
+    "formula": "k_{\\max}\\approx\\frac1{2\\Delta x}",
+    "latex": [
+      "k_{\\max}\\approx\\frac1{2\\Delta x}"
+    ],
+    "explanation": "中心付近の低空間周波数は大きな構造・平均信号に、辺縁の高空間周波数は細部やエッジに寄与する。画像は全k空間の合成であり中心だけでコントラストが決まるわけではない。",
+    "example": "Δx=2 mmならkmax≈250 cycles/m。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-43",
+    "category": "k空間",
+    "title": "Gibbsリンギング",
+    "formula": "I_{\\rm rec}=I*PSF",
+    "latex": [
+      "I_{\\rm rec}=I*PSF"
+    ],
+    "explanation": "有限のk空間収集は周波数領域の切り取りに相当し、矩形窓の逆変換であるsinc状のPSFとの畳み込みを生む。急峻な境界付近で振動が現れる。",
+    "example": "収集マトリックス増加や窓関数で軽減できるが窓関数は分解能を低下させる。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-44",
+    "category": "k空間",
+    "title": "Partial Fourier",
+    "formula": "S(-k)=S(k)^*",
+    "latex": [
+      "S(-k)=S(k)^*"
+    ],
+    "explanation": "実数画像のフーリエ変換には共役対称性がある。MRIの複素位相を推定・補正して半分より多いk空間から残りを推定する。",
+    "example": "6/8収集は理想的には線数75%。SNRと位相誤差の影響に注意。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-45",
+    "category": "撮像条件",
+    "title": "位相FOV・画素寸法・ボクセル",
+    "formula": "V=\\frac{FOV_x}{N_x}\\frac{FOV_y}{N_y}\\Delta z",
+    "latex": [
+      "V=\\frac{FOV_x}{N_x}\\frac{FOV_y}{N_y}\\Delta z"
+    ],
+    "explanation": "周波数方向と位相方向のFOVおよび収集マトリックスで面内画素寸法が決まる。スライス厚を掛けるとボクセル体積。補間後の表示画素と収集分解能は区別する。",
+    "example": "256 mm/128=2 mm、2×2×5 mmなら20 mm³。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-46",
+    "category": "撮像条件",
+    "title": "帯域幅とサンプリング間隔",
+    "formula": "\\Delta t=\\frac1{BW_{\\rm total}}",
+    "latex": [
+      "\\Delta t=\\frac1{BW_{\\rm total}}"
+    ],
+    "explanation": "複素サンプリングの全帯域幅と時間間隔の逆数関係。読み出し時間は概ねNread×Δt。",
+    "example": "256点、総帯域幅32 kHzならΔt=31.25 μs、読み出し約8 ms。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-47",
+    "category": "MRA・灌流",
+    "title": "PC法の位相折り返しと流量",
+    "formula": "v=\\frac{\\Delta\\phi}{\\pi}VENC,\\quad Q=\\sum_i v_i A_i",
+    "latex": [
+      "v=\\frac{\\Delta\\phi}{\\pi}VENC,\\quad Q=\\sum_i v_i A_i"
+    ],
+    "explanation": "静止組織の位相を相殺し、速度エンコードの異なる画像の位相差を測る。位相は2π周期で、VENCを超えると折り返す。断面に垂直な速度を面積積分すると体積流量。",
+    "example": "VENC=100 cm/sで150 cm/sは位相1.5π→−0.5π、見かけ−50 cm/s。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-48",
+    "category": "MRA・灌流",
+    "title": "Silent MRAと短TE",
+    "formula": "\\Delta\\phi=2\\pi\\Delta f\\,TE",
+    "latex": [
+      "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+    ],
+    "explanation": "ASL系標識、ラベル・コントロール差分、超短TEと静音性の高い読出しを組み合わせる代表的方式。3D radial等は実装依存。短TEはオフレゾナンス位相蓄積を抑える。",
+    "example": "周波数差100 HzでTE=0.020 msなら位相差約0.72°。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-49",
+    "category": "シーケンス",
+    "title": "FAST GREと単一RF回転",
+    "formula": "M_z=M_0\\cos\\alpha,\\quad M_{xy}=M_0\\sin\\alpha",
+    "latex": [
+      "M_z=M_0\\cos\\alpha,\\quad M_{xy}=M_0\\sin\\alpha"
+    ],
+    "explanation": "初期磁化が縦方向にある単一RF励起直後の関係。短TR・TE、小FAの高速GREでは180°再収束RFを用いない。定常状態はスポイル方法で異なるため単一励起式とは区別する。",
+    "example": "FA=30°で縦成分86.6%、横成分50%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-50",
+    "category": "緩和",
+    "title": "指数緩和の計算演習",
+    "formula": "e^{-t/T_2}\\bigg|_{t/T_2=0.5,1,2}=0.6065,\\ 0.3679,\\ 0.1353",
+    "latex": [
+      "e^{-t/T_2}\\bigg|_{t/T_2=0.5,1,2}=0.6065,\\ 0.3679,\\ 0.1353"
+    ],
+    "explanation": "指数減衰では時刻を緩和時間で規格化する。T1回復は初期値ゼロなら1−exp(−t/T1)。割合の違いを区別する。",
+    "example": "TE=96 ms、T2=48 msなら13.5%。TE=96 ms、T2=192 msなら60.7%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-51",
+    "category": "シーケンス",
+    "title": "有限TRでの反転回復",
+    "formula": "M_z(TI)\\approx M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})",
+    "latex": [
+      "M_z(TI)\\approx M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})"
+    ],
+    "explanation": "理想180°反転と90°読み出し、反転間隔TR、読み出し後の横磁化消失を仮定。直前の縦磁化が完全回復しないときの近似。",
+    "example": "null点はTI=T1 ln[2/(1+exp(−TR/T1))]。十分長いTRでT1 ln2に近づく。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-52",
+    "category": "撮像条件",
+    "title": "撮像時間・ETL・加速の演習",
+    "formula": "T_{\\rm scan}\\approx TR\\frac{N_{\\rm PE}NEX}{ETL\\,R}",
+    "latex": [
+      "T_{\\rm scan}\\approx TR\\frac{N_{\\rm PE}NEX}{ETL\\,R}"
+    ],
+    "explanation": "撮像時間は必要線数と1ショットの収集線数から概算。ショット数の整数切り上げ、校正線、準備パルス等は別途考慮。",
+    "example": "TR=3秒、128線なら384秒、R=2で192秒。R=4なら96秒（75%短縮）。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-53",
+    "category": "アーチファクト",
+    "title": "EPI実効エコー間隔と位相方向BW",
+    "formula": "BW_{\\rm PE}=\\frac{R}{N_{\\rm PE}ESP}=\\frac1{N_{\\rm PE}ESP_{\\rm eff}}",
+    "latex": [
+      "BW_{\\rm PE}=\\frac{R}{N_{\\rm PE}ESP}=\\frac1{N_{\\rm PE}ESP_{\\rm eff}}"
+    ],
+    "explanation": "ESPを実際の取得エコー間隔と定義した場合、加速Rで実効間隔がESP/Rとなる単純モデル。装置が実効値を表示する場合はRで二重に割らない。",
+    "example": "BW=16.7→33.3 Hz/pixelなら100 Hzのずれは6→3 pixel。画素2 mmなら12→6 mm。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-54",
+    "category": "RF・安全",
+    "title": "SARの磁場強度依存とRF振幅",
+    "formula": "\\frac{SAR_2}{SAR_1}\\approx\\left(\\frac{B_{0,2}}{B_{0,1}}\\right)^2",
+    "latex": [
+      "\\frac{SAR_2}{SAR_1}\\approx\\left(\\frac{B_{0,2}}{B_{0,1}}\\right)^2"
+    ],
+    "explanation": "同じ幾何・RF条件での単純な周波数二乗近似。RF電場振幅が√2倍ならSARは2倍。磁場強度を2倍にすると近似4倍であり√2倍ではない。",
+    "example": "実際のSARは装置の推定値と運用モード、患者条件で判断する。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-55",
+    "category": "緩和",
+    "title": "T1・T2と熱平衡の違い",
+    "formula": "\\lim_{t\\to\\infty}M_z(t)=M_0,\\quad\\lim_{t\\to\\infty}M_{xy}(t)=0",
+    "latex": [
+      "\\lim_{t\\to\\infty}M_z(t)=M_0,\\quad\\lim_{t\\to\\infty}M_{xy}(t)=0"
+    ],
+    "explanation": "T1は格子とのエネルギー交換に伴う縦磁化回復、T2は横磁化の位相コヒーレンス減衰。指数関数は有限時間で厳密に極限値に達しない。",
+    "example": "5T1で99.3%回復、5T2で0.67%残存。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
   }
 ]
