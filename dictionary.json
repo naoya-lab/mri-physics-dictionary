@@ -567,15 +567,97 @@
     "category": "MRA・灌流",
     "title": "PC-MRA・VENC",
     "formula": "Δφ=γΔM₁v； VENC=π/(γ|ΔM₁|)",
-    "explanation": "移動するスピンの位置をx=x₀+vtとして勾配位相を積分。零次モーメントを打ち消し一次モーメント差で速度を符号化。",
+    "explanation": "傾斜磁場は位置に比例する磁場差を作る。静止スピンは正負の等面積パルスを同じ位置で受けるため位相が相殺される。等速移動するスピンは後のパルスを異なる位置で受けるため位相が残る。実際には一次モーメントの異なる2取得の位相差を利用する。背景位相の完全相殺は理想条件であり、渦電流や加速度による誤差が残り得る。",
     "example": "VENC=100 cm/sで位相差π/2なら速度50 cm/s。超過すると位相折返し。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "source": "https://mriquestions.com/phase-contrast-mra.html",
     "latex": [
       "\\Delta\\phi=\\gamma\\Delta M_1v",
       "VENC=\\frac{\\pi}{\\gamma|\\Delta M_1|}"
-    ]
+    ],
+    "diagram": [
+      "正の傾斜磁場 +G：位置 x₁ で位相を付与",
+      "血液が移動：x₂ = x₁ + vΔt（静止組織は x₂ = x₁）",
+      "負の傾斜磁場 −G：位置 x₂ で逆向きの位相を付与",
+      "静止：位相相殺 ／ 移動：速度に比例する位相が残る",
+      "異なる速度エンコードの2画像を減算 → 速度画像"
+    ],
+    "steps": [
+      {
+        "text": "位置に比例する磁場差",
+        "latex": "\\Delta B(t)=G(t)x(t)"
+      },
+      {
+        "text": "ラーモア角周波数の差",
+        "latex": "\\Delta\\omega(t)=\\gamma\\Delta B(t)=\\gamma G(t)x(t)"
+      },
+      {
+        "text": "角周波数を時間積分",
+        "latex": "\\phi=\\int_0^T\\Delta\\omega(t)dt=\\gamma\\int_0^T G(t)x(t)dt"
+      },
+      {
+        "text": "等速運動の位置を代入",
+        "latex": "x(t)=x_0+vt"
+      },
+      {
+        "text": "積の展開",
+        "latex": "\\phi=\\gamma\\int_0^T[x_0G(t)+vtG(t)]dt"
+      },
+      {
+        "text": "積分を分け、定数を外へ出す",
+        "latex": "\\phi=\\gamma x_0\\int_0^T G(t)dt+\\gamma v\\int_0^T tG(t)dt"
+      },
+      {
+        "text": "モーメントを定義",
+        "latex": "M_0=\\int_0^T G(t)dt,\\quad M_1=\\int_0^T tG(t)dt"
+      },
+      {
+        "text": "定義を代入",
+        "latex": "\\phi=\\gamma(x_0M_0+vM_1)"
+      },
+      {
+        "text": "等面積の双極性波形ではゼロ次モーメントがゼロ",
+        "latex": "M_0=G\\tau-G\\tau=0"
+      },
+      {
+        "text": "速度依存項のみ残る",
+        "latex": "\\phi=\\gamma vM_1"
+      },
+      {
+        "text": "2取得の背景位相が共通と仮定",
+        "latex": "\\phi_A=\\gamma vM_{1A}+\\phi_{bg},\\quad\\phi_B=\\gamma vM_{1B}+\\phi_{bg}"
+      },
+      {
+        "text": "位相差を展開",
+        "latex": "\\Delta\\phi=\\gamma vM_{1A}+\\phi_{bg}-\\gamma vM_{1B}-\\phi_{bg}"
+      },
+      {
+        "text": "共通項を消去",
+        "latex": "\\Delta\\phi=\\gamma v(M_{1A}-M_{1B})=\\gamma v\\Delta M_1"
+      },
+      {
+        "text": "VENCで位相差の絶対値がπ",
+        "latex": "\\pi=\\gamma VENC|\\Delta M_1|"
+      },
+      {
+        "text": "両辺をγと一次モーメント差の絶対値で割る",
+        "latex": "VENC=\\frac{\\pi}{\\gamma|\\Delta M_1|}"
+      },
+      {
+        "text": "正速度が正位相となる符号規約",
+        "latex": "\\Delta\\phi=\\pi\\frac{v}{VENC}"
+      }
+    ],
+    "symbols": {
+      "γ": "磁気回転比 rad/s/T",
+      "G": "傾斜磁場 T/m",
+      "x": "位置 m",
+      "v": "速度 m/s",
+      "M₀": "ゼロ次モーメント T·s/m（平衡磁化とは別）",
+      "M₁": "一次モーメント T·s²/m",
+      "VENC": "速度 m/s"
+    }
   },
   {
     "id": "mri-28",
@@ -852,7 +934,30 @@
     "example": "VENC=100 cm/sで150 cm/sは位相1.5π→−0.5π、見かけ−50 cm/s。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
-    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "速度エンコード → 位相差",
+      "±πを超える → 2π周期の折り返し",
+      "断面内の垂直速度を画素ごとに面積積分 → 流量"
+    ],
+    "steps": [
+      {
+        "text": "位相差の定義",
+        "latex": "\\Delta\\phi=\\pi v/VENC"
+      },
+      {
+        "text": "両辺にVENC/πを掛ける",
+        "latex": "v=VENC\\Delta\\phi/\\pi"
+      },
+      {
+        "text": "画素ごとの流量",
+        "latex": "Q_i=v_{\\perp i}A_i"
+      },
+      {
+        "text": "断面全体で加算",
+        "latex": "Q=\\sum_i v_{\\perp i}A_i\\approx\\int_A v_\\perp dA"
+      }
+    ]
   },
   {
     "id": "mri-48",
@@ -1939,9 +2044,50 @@
       "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v"
     ],
     "explanation": "演習：静止スピンと移動スピンの双極性勾配による位相差、VENC100 cm/sで速度50および150 cm/sの位相、位相折返し、高VENCと低速精度、断面積0.5 cm²・平均速度40 cm/sの流量を考える。一定速度、単方向、位相差の校正済みモデル。",
-    "example": "演習問題のみ。詳細導出は別項目のPC法を参照。",
+    "example": "50 cm/s → 90°。150 cm/s → 270° → −90°。断面積0.5 cm²、平均速度40 cm/s → 20 mL/s → 1200 mL/min。",
     "source": "https://mriquestions.com/phase-contrast-mra.html",
-    "steps": [],
+    "steps": [
+      {
+        "text": "速度50 cm/s",
+        "latex": "\\Delta\\phi=\\pi\\frac{50}{100}=\\frac{\\pi}{2}=90^\\circ"
+      },
+      {
+        "text": "速度150 cm/s",
+        "latex": "\\Delta\\phi=\\pi\\frac{150}{100}=\\frac{3\\pi}{2}=270^\\circ"
+      },
+      {
+        "text": "位相を主値範囲へ折り返す",
+        "latex": "270^\\circ-360^\\circ=-90^\\circ"
+      },
+      {
+        "text": "速度の式へ変形",
+        "latex": "v=\\frac{VENC}{\\pi}\\Delta\\phi"
+      },
+      {
+        "text": "位相雑音が一定なら誤差伝播",
+        "latex": "\\sigma_v=\\left|\\frac{dv}{d\\Delta\\phi}\\right|\\sigma_\\phi=\\frac{VENC}{\\pi}\\sigma_\\phi"
+      },
+      {
+        "text": "時間tで進む距離",
+        "latex": "L=\\bar vt"
+      },
+      {
+        "text": "通過体積",
+        "latex": "V=AL=A\\bar vt"
+      },
+      {
+        "text": "単位時間あたりの流量",
+        "latex": "Q=\\frac{V}{t}=A\\bar v"
+      },
+      {
+        "text": "数値を代入",
+        "latex": "Q=0.5\\times40=20\\ \\mathrm{cm^3/s}"
+      },
+      {
+        "text": "1 cm³=1 mL、1分=60秒",
+        "latex": "Q=20\\times60=1200\\ \\mathrm{mL/min}"
+      }
+    ],
     "symbols": {
       "VENC": "cm/s",
       "v": "cm/s",
@@ -1950,6 +2096,12 @@
       "A": "cm²"
     },
     "updated": "2026-12-09",
-    "status": "学習解説から収録"
+    "status": "一般化した演習と解説",
+    "diagram": [
+      "速度を位相へ変換：VENCで180°",
+      "位相は360°周期：270°は−90°として観測",
+      "VENCが大きいほど同じ低速血流の位相差は小さい",
+      "断面に垂直な平均速度 × 断面積 → 体積流量"
+    ]
   }
 ]
