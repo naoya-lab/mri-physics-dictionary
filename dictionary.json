@@ -1350,18 +1350,51 @@
     "category": "シーケンス",
     "title": "SSFP・bSSFP：基礎演習",
     "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
-    "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。",
-    "example": "GE FIESTA、Siemens TrueFISP、Philips balanced FFE、Canon True SSFP（出題時の表記）。",
-    "source": "https://mriquestions.com/true-fispfiesta.html",
+    "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
+    "example": "GE FIESTA、Siemens TrueFISP、Philips balanced FFE、Canon True SSFP（出題時の表記）。 90°、T1/T2=4000/2000 msのCSFは33.3%、1500/200 msの血液は11.8%、1000/40 msの筋肉は3.85%（同一M0、説明用）。模式図：SPGR RF→横磁化抑制→RF、bSSFP RF→横磁化保持→RF。",
+    "source": "https://doi.org/10.1007/s00330-003-1957-x",
     "updated": "2026-12-09",
-    "status": "演習問題・解説未収録",
+    "status": "解説収録",
     "latex": [
-      "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0"
+      "\\int_0^{TR}G_i(t)dt=0\\quad(i=x,y,z)",
+      "S\\approx M_0\\frac{\\sin\\alpha}{1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)}"
     ],
-    "steps": [],
+    "steps": [
+      {
+        "text": "傾斜磁場による位相",
+        "latex": "\\phi=\\gamma x\\int_0^{TR}G_x(t)dt=0"
+      },
+      {
+        "text": "定常信号（TE=TR/2）",
+        "latex": "S=\\frac{M_0\\sqrt{E_2}(1-E_1)\\sin\\alpha}{1-E_1E_2+(E_2-E_1)\\cos\\alpha}"
+      },
+      {
+        "text": "短TR近似",
+        "latex": "E_i=e^{-TR/T_i}\\approx1-TR/T_i"
+      },
+      {
+        "text": "分母を一次まで展開",
+        "latex": "D\\approx TR[(1+\\cos\\alpha)/T_1+(1-\\cos\\alpha)/T_2]"
+      },
+      {
+        "text": "分子分母をTR/T1で割る",
+        "latex": "S\\approx M_0\\sin\\alpha/[1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)]"
+      },
+      {
+        "text": "90度の場合",
+        "latex": "S/M_0=T_2/(T_1+T_2)"
+      }
+    ],
     "symbols": {
       "TR": "繰返し時間",
-      "G": "傾斜磁場"
+      "G": "傾斜磁場",
+      "E1": "縦緩和係数",
+      "E2": "横緩和係数",
+      "T1": "ms",
+      "T2": "ms",
+      "α": "フリップ角",
+      "M0": "平衡磁化",
+      "γ": "rad/s/T"
     }
   },
   {
@@ -1801,5 +1834,122 @@
     },
     "updated": "2026-12-09",
     "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-76",
+    "category": "シーケンス",
+    "title": "bSSFPのバンディングと周波数周期",
+    "formula": "\\Delta f_n=(2n+1)/(2TR),\\quad \\Delta f_{\\rm band}=1/TR",
+    "latex": [
+      "\\Delta f_n=(2n+1)/(2TR),\\quad \\Delta f_{\\rm band}=1/TR"
+    ],
+    "explanation": "通常の0/180°交互RF位相、一定離調、定常状態の信号低下帯域。180°フリップ角の再収束とは異なる。シミング、TR短縮、中心周波数調整、位相サイクル合成で軽減。帯域幅拡大はTR短縮を可能にするがSNR低下。",
+    "example": "TR4 ms、50 Hzで72°=1.257 rad、最初の帯域±125 Hz、間隔250 Hz。TR2 msで±250 Hz、間隔500 Hz。模式図：低下帯域 −375｜−125｜125｜375 Hz。",
+    "source": "https://doi.org/10.1007/s00330-003-1957-x",
+    "steps": [
+      {
+        "text": "ラーモア離調",
+        "latex": "\\Delta\\omega=\\gamma\\Delta B=2\\pi\\Delta f"
+      },
+      {
+        "text": "位相積分",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f TR"
+      },
+      {
+        "text": "度数変換",
+        "latex": "\\Delta\\phi[^\\circ]=360\\Delta f TR"
+      },
+      {
+        "text": "低下帯域",
+        "latex": "2\\pi\\Delta f TR=(2n+1)\\pi"
+      },
+      {
+        "text": "隣接差",
+        "latex": "\\Delta f_{n+1}-\\Delta f_n=1/TR"
+      }
+    ],
+    "symbols": {
+      "TR": "s",
+      "Δf": "Hz",
+      "Δφ": "rad（度数式では°）",
+      "n": "整数"
+    },
+    "updated": "2026-12-09",
+    "status": "学習解説から収録"
+  },
+  {
+    "id": "mri-77",
+    "category": "シーケンス",
+    "title": "TOF-MRAの流入飽和：漸化式とMOTSA・TONE",
+    "formula": "M_n=M_{ss}+(M_0-M_{ss})(E_1\\cos\\alpha)^{n-1}",
+    "latex": [
+      "M_n=M_{ss}+(M_0-M_{ss})(E_1\\cos\\alpha)^{n-1}"
+    ],
+    "explanation": "完全スポイリング、一定速度でスラブに垂直な流れ、均一FA、流入時完全回復。静止組織は反復RFで定常状態へ。MOTSAは薄い重複スラブで飽和軽減（境界ムラに注意）、TONEは流入側小FAから流出側大FAへ変化（流向依存）。TR延長・FA低下は背景抑制とのトレードオフ。",
+    "example": "TR20 ms、T1 1500 ms、FA25°、厚60 mm、速度300 mm/sで200 ms・約10回。半速で20回。Mss/M0=12.53%、M10=44.54%、M20=23.00%。模式図：流入→RF反復→流出側飽和。",
+    "source": "https://doi.org/10.1063/1.1719961",
+    "steps": [
+      {
+        "text": "通過時間・照射回数",
+        "latex": "t=L/v,\\quad N\\approx L/(vTR)"
+      },
+      {
+        "text": "RF直後",
+        "latex": "M_z=M_n\\cos\\alpha,\\quad M_{xy}=M_n\\sin\\alpha"
+      },
+      {
+        "text": "T1回復",
+        "latex": "M_{n+1}=M_0(1-E_1)+M_nE_1\\cos\\alpha"
+      },
+      {
+        "text": "定常状態",
+        "latex": "M_{ss}=M_0(1-E_1)/(1-E_1\\cos\\alpha)"
+      },
+      {
+        "text": "定常値との差",
+        "latex": "M_{n+1}-M_{ss}=q(M_n-M_{ss}),\\quad q=E_1\\cos\\alpha"
+      },
+      {
+        "text": "等比数列、M1=M0",
+        "latex": "M_n=M_{ss}+(M_0-M_{ss})q^{n-1}"
+      },
+      {
+        "text": "信号",
+        "latex": "S_n\\propto M_n\\sin\\alpha e^{-TE/T_2^*}"
+      }
+    ],
+    "symbols": {
+      "L": "mm",
+      "v": "mm/s",
+      "TR": "s（緩和式ではT1と同一単位）",
+      "n": "RF番号",
+      "E1": "exp(-TR/T1)",
+      "α": "FA",
+      "Mss": "定常縦磁化"
+    },
+    "updated": "2026-12-09",
+    "status": "学習解説から収録"
+  },
+  {
+    "id": "mri-78",
+    "category": "シーケンス",
+    "title": "PC-MRA・VENCの計算演習",
+    "formula": "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v",
+    "latex": [
+      "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v"
+    ],
+    "explanation": "演習：静止スピンと移動スピンの双極性勾配による位相差、VENC100 cm/sで速度50および150 cm/sの位相、位相折返し、高VENCと低速精度、断面積0.5 cm²・平均速度40 cm/sの流量を考える。一定速度、単方向、位相差の校正済みモデル。",
+    "example": "演習問題のみ。詳細導出は別項目のPC法を参照。",
+    "source": "https://mriquestions.com/phase-contrast-mra.html",
+    "steps": [],
+    "symbols": {
+      "VENC": "cm/s",
+      "v": "cm/s",
+      "Δφ": "rad",
+      "Q": "cm³/s",
+      "A": "cm²"
+    },
+    "updated": "2026-12-09",
+    "status": "学習解説から収録"
   }
 ]
