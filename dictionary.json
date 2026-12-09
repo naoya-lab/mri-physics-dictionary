@@ -143,17 +143,53 @@
   {
     "id": "mri-11",
     "category": "シーケンス",
-    "title": "GRE・SPGR・Ernst角",
+    "title": "SPGRの定常信号・Ernst角（spoiled GRE）",
     "formula": "S ∝ ρ sinα(1−E₁)/(1−E₁cosα) × e^(−TE/T₂*)； E₁=e^(−TR/T₁)； cosαE=E₁",
-    "explanation": "完全スポイルを仮定し、励起直前の定常磁化 Mz=M₀(1−E₁)+E₁Mz cosα を解く。αで微分するとErnst角。",
-    "example": "TR=20 ms、T₁=1000 msならErnst角約11.4°。FAST GREは高速GREの呼称で実装依存。",
+    "explanation": "残留横磁化が十分にスポイルされ、同じTR・FAの励起を繰り返して定常状態に達した場合の式。通常のGRE全般やbSSFPには適用できない。TEまでのT2*減衰を単一指数で近似し、M0がプロトン密度ρに比例すると仮定する。Ernst角は特定組織の信号を最大にする角度で、組織間コントラストを最大にする角度とは限らない。",
+    "example": "TR=20 ms、T1=1000 msなら E₁=exp(−0.02)≈0.9802、Ernst角≈11.42°。短TRでは小さな角度が最適になりやすい。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "source": "https://doi.org/10.1063/1.1754361",
     "latex": [
       "S\\propto\\rho\\frac{(1-E_1)\\sin\\alpha}{1-E_1\\cos\\alpha}e^{-TE/T_2^*}",
       "E_1=e^{-TR/T_1}",
       "\\alpha_E=\\cos^{-1}(E_1)"
+    ],
+    "symbols": {
+      "S": "信号強度（任意単位）",
+      "ρ": "プロトン密度",
+      "M₀": "平衡縦磁化",
+      "M_z": "励起直前の縦磁化",
+      "E₁": "TR中のT1緩和係数（無次元）",
+      "α": "フリップ角（微分ではrad）",
+      "α_E": "Ernst角",
+      "TR・TE・T₁・T₂*": "時間。同一単位で代入"
+    },
+    "steps": [
+      {
+        "text": "① RF直後の縦磁化",
+        "latex": "M_z^+=M_z^-\\cos\\alpha"
+      },
+      {
+        "text": "② 次の励起直前までT1回復",
+        "latex": "M_{z,n+1}^-=M_0(1-E_1)+E_1M_{z,n}^-\\cos\\alpha"
+      },
+      {
+        "text": "③ 定常状態では各励起直前の縦磁化が等しい",
+        "latex": "M_z^-=\\frac{M_0(1-E_1)}{1-E_1\\cos\\alpha}"
+      },
+      {
+        "text": "④ 横磁化に変換しTEまで減衰",
+        "latex": "S\\propto M_z^-\\sin\\alpha\\,e^{-TE/T_2^*}"
+      },
+      {
+        "text": "⑤ αに依存する部分を微分",
+        "latex": "\\frac{d}{d\\alpha}\\frac{\\sin\\alpha}{1-E_1\\cos\\alpha}=\\frac{\\cos\\alpha-E_1}{(1-E_1\\cos\\alpha)^2}"
+      },
+      {
+        "text": "⑥ 微分が0になる条件",
+        "latex": "\\cos\\alpha_E=E_1,\\quad\\alpha_E=\\arccos(e^{-TR/T_1})"
+      }
     ]
   },
   {
