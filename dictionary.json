@@ -8,7 +8,10 @@
     "example": "水素では γ/(2π)≈42.58 MHz/T。3 Tで127.74 MHz。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\omega_0=\\gamma B_0,\\quad f_0=\\frac{\\gamma B_0}{2\\pi}"
+    ]
   },
   {
     "id": "mri-2",
@@ -19,7 +22,11 @@
     "example": "3 T、310 KでΔE≈8.46×10⁻²⁶ J、偏極率約9.9 ppm。温度はK。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\Delta E=\\hbar\\gamma B_0=hf_0",
+      "\\frac{N_{\\rm high}}{N_{\\rm low}}=e^{-\\Delta E/(k_BT)}"
+    ]
   },
   {
     "id": "mri-3",
@@ -30,7 +37,10 @@
     "example": "分子運動の速さと緩和効率は単純な比例ではない。τcは秒。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "J(\\omega)=\\frac{\\tau_c}{1+\\omega^2\\tau_c^2}"
+    ]
   },
   {
     "id": "mri-4",
@@ -41,7 +51,10 @@
     "example": "1、2、3、4、5 T₁で回復率63.2、86.5、95.0、98.2、99.3%。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+    ]
   },
   {
     "id": "mri-5",
@@ -52,7 +65,10 @@
     "example": "TE=T₂で36.8%、2T₂で13.5%。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
+    ]
   },
   {
     "id": "mri-6",
@@ -63,7 +79,10 @@
     "example": "T₂=100 ms、T₂′=100 msならT₂*=50 ms。SEで静的な位相分散は再収束可能。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\frac1{T_2^*}=\\frac1{T_2}+\\frac1{T_2'}"
+    ]
   },
   {
     "id": "mri-7",
@@ -74,7 +93,10 @@
     "example": "1 msの90°パルスに必要なB₁⁺は約5.87 μT。αはrad。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\alpha=\\gamma\\int B_1^+(t)\\,dt"
+    ]
   },
   {
     "id": "mri-8",
@@ -85,7 +107,10 @@
     "example": "1.5 T→3 Tで単純近似4倍だが実測はコイル・体格・パルス等に依存。3.2 W/kgは頭部平均SARの代表的上限であり全身値とは区別。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\mathrm{SAR}=\\frac{\\sigma E_{\\rm rms}^2}{\\rho}"
+    ]
   },
   {
     "id": "mri-9",
@@ -96,7 +121,10 @@
     "example": "勾配スポイリングと併用。完全な横磁化消失を保証する式ではない。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\phi_n=\\phi_0+\\frac{n(n+1)}2\\Delta\\phi"
+    ]
   },
   {
     "id": "mri-10",
@@ -107,7 +135,10 @@
     "example": "長TRでT₁差を抑え、長TEでT₂差を強調。理想パルス等の仮定。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+    ]
   },
   {
     "id": "mri-11",
@@ -118,7 +149,12 @@
     "example": "TR=20 ms、T₁=1000 msならErnst角約11.4°。FAST GREは高速GREの呼称で実装依存。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S\\propto\\rho\\frac{(1-E_1)\\sin\\alpha}{1-E_1\\cos\\alpha}e^{-TE/T_2^*}",
+      "E_1=e^{-TR/T_1}",
+      "\\alpha_E=\\cos^{-1}(E_1)"
+    ]
   },
   {
     "id": "mri-12",
@@ -129,7 +165,10 @@
     "example": "ETL=8なら理想的にSEの約1/8。エコー間のT₂減衰でぼけることがある。端数やショット・スライス制約を無視。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "T_{\\rm scan}\\approx\\frac{TR\\,N_y\\,NEX}{ETL\\,R}"
+    ]
   },
   {
     "id": "mri-13",
@@ -140,7 +179,11 @@
     "example": "T₁=4000 msならTI≈2773 ms。FLAIRは主に脳脊髄液、STIRは短T₁の脂肪を抑制。有限TRや読み出しにより最適TIは変化。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "M_z=M_0(1-2e^{-TI/T_1})",
+      "TI_{\\rm null}=T_1\\ln 2"
+    ]
   },
   {
     "id": "mri-14",
@@ -151,7 +194,11 @@
     "example": "GはT/m、kはcycles/m。符号は受信・フーリエ変換の規約による。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "k(t)=\\frac{\\gamma}{2\\pi}\\int_0^tG(\\tau)d\\tau",
+      "S(k)=\\int \\rho(x)e^{-i2\\pi kx}dx"
+    ]
   },
   {
     "id": "mri-15",
@@ -162,7 +209,10 @@
     "example": "FOV=256 mm、N=128ならΔk=3.90625 m⁻¹、Δx=2 mm。ゼロ充填は実際の分解能を改善しない。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "FOV=\\frac1{\\Delta k},\\quad \\Delta x=\\frac{FOV}{N}"
+    ]
   },
   {
     "id": "mri-16",
@@ -173,7 +223,11 @@
     "example": "3 Tで脂肪水差約447 Hz（3.5 ppm）。BWpixel=200 Hz/pixelなら約2.24 pixel。装置の±kHz表示に注意。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "BW_{\\rm pixel}=\\frac{BW_{\\rm total}}{N_{\\rm read}}",
+      "\\Delta x_{\\rm pixel}=\\frac{\\Delta f}{BW_{\\rm pixel}}"
+    ]
   },
   {
     "id": "mri-17",
@@ -184,7 +238,10 @@
     "example": "NEXを4倍でSNR2倍。BWを2倍でSNR約70.7%。他条件一定、BW定義を固定。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\mathrm{SNR}\\propto V\\sqrt{\\frac{NEX}{BW}}"
+    ]
   },
   {
     "id": "mri-18",
@@ -195,7 +252,10 @@
     "example": "R=2、g=1なら70.7%。g=1.2なら58.9%。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\mathrm{SNR}_R=\\frac{\\mathrm{SNR}_0}{g\\sqrt R}"
+    ]
   },
   {
     "id": "mri-19",
@@ -206,7 +266,10 @@
     "example": "TR=3000 ms、Ny=128、NEX=1、ETL=1なら384秒。R=2なら192秒。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "T_{\\rm scan}\\approx\\frac{TR\\,N_y\\,NEX}{ETL\\,R}"
+    ]
   },
   {
     "id": "mri-20",
@@ -217,7 +280,11 @@
     "example": "b=1000 s/mm²、Sb/S₀=0.5ならADC≈0.693×10⁻³ mm²/s。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S(b)=S_0e^{-b\\,ADC}",
+      "ADC=\\frac{\\ln(S_0/S_b)}{b}"
+    ]
   },
   {
     "id": "mri-21",
@@ -228,7 +295,10 @@
     "example": "GはT/m、δとΔは秒、結果はs/m²。s/mm²へは10⁶で割る。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://doi.org/10.1063/1.1695690"
+    "source": "https://doi.org/10.1063/1.1695690",
+    "latex": [
+      "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
+    ]
   },
   {
     "id": "mri-22",
@@ -239,7 +309,10 @@
     "example": "ADC低値かどうか確認。ADCもノイズ・部分容積などの影響を受ける。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S(b,TE)\\propto e^{-TE/T_2}e^{-b\\,ADC}"
+    ]
   },
   {
     "id": "mri-23",
@@ -250,7 +323,11 @@
     "example": "BW_PE=16.7 Hz/pixel、Δf=100 Hzなら約6 pixel。2 mm/pixelなら12 mm。BWを倍にすると約半分。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "BW_{\\rm PE}\\approx\\frac1{ESP_{\\rm eff}N_y}",
+      "\\mathrm{shift}_{\\rm pixel}=\\frac{\\Delta f}{BW_{\\rm PE}}"
+    ]
   },
   {
     "id": "mri-24",
@@ -261,7 +338,11 @@
     "example": "長TEで影響が弱くなることが多い。完全に相互作用や信号が消える意味ではない。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "3\\cos^2\\theta-1=0",
+      "\\theta=\\cos^{-1}(1/\\sqrt3)"
+    ]
   },
   {
     "id": "mri-25",
@@ -272,7 +353,11 @@
     "example": "3 TでΔf≈447 Hz、最初の逆位相約1.12 ms、同位相約2.24 ms。実際はB₀補正・脂肪多ピークが必要。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "W=\\frac{IP+OP}{2},\\quad F=\\frac{IP-OP}{2}",
+      "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+    ]
   },
   {
     "id": "mri-26",
@@ -294,7 +379,11 @@
     "example": "VENC=100 cm/sで位相差π/2なら速度50 cm/s。超過すると位相折返し。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/"
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\Delta\\phi=\\gamma\\Delta M_1v",
+      "VENC=\\frac{\\pi}{\\gamma|\\Delta M_1|}"
+    ]
   },
   {
     "id": "mri-28",
@@ -316,6 +405,107 @@
     "example": "λはmL/g、時間は秒、αは標識効率、CBFはmL/100g/min。PLDは標識後待ち時間、τは標識時間。到達時間・モデル仮定に注意。",
     "updated": "2026-12-09",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://doi.org/10.1002/mrm.25197"
+    "source": "https://doi.org/10.1002/mrm.25197",
+    "latex": [
+      "CBF=\\frac{6000\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0 T_{1b}(1-e^{-\\tau/T_{1b}})}"
+    ]
+  },
+  {
+    "id": "mri-30",
+    "category": "アーチファクト",
+    "title": "N/2ゴースト",
+    "formula": "I_{\\rm ghost}(y)\\propto I(y-FOV_y/2)",
+    "latex": [
+      "I_{\\rm ghost}(y)\\propto I(y-FOV_y/2)"
+    ],
+    "explanation": "EPIで奇数・偶数エコー間の位相誤差が交互の変調を作る。交互符号 (−1)^n はフーリエ変換でFOV/2のシフトに対応。",
+    "example": "位相補正や基準エコーで軽減。一定の位相差だけを仮定するとゴースト/本像の振幅比は |tan(Δφ/2)|。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-31",
+    "category": "アーチファクト",
+    "title": "磁化率アーチファクト",
+    "formula": "\\Delta f=\\frac{\\gamma}{2\\pi}\\Delta B",
+    "latex": [
+      "\\Delta f=\\frac{\\gamma}{2\\pi}\\Delta B"
+    ],
+    "explanation": "磁化率の異なる物質の境界で局所磁場が変化し、位相分散と位置ずれが起こる。磁場変化は形状・方向にも依存。",
+    "example": "短TE、高BW、SE系などで軽減できる場合がある。GRE・EPIでは特に顕著。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-32",
+    "category": "シーケンス",
+    "title": "FSEの実効TE",
+    "formula": "TE_{\\rm eff}\\approx TE(k_y=0)",
+    "latex": [
+      "TE_{\\rm eff}\\approx TE(k_y=0)"
+    ],
+    "explanation": "中心k空間のエコー時刻が主な画像コントラストを左右する。エコートレイン全体の信号変化も画像に影響する。",
+    "example": "ESP=12 msで8番目のエコーが中心なら実効TE=96 ms。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-33",
+    "category": "RF・安全",
+    "title": "再収束角と磁化回転",
+    "formula": "M_z'=M_z\\cos\\alpha+M_y\\sin\\alpha",
+    "latex": [
+      "M_z'=M_z\\cos\\alpha+M_y\\sin\\alpha"
+    ],
+    "explanation": "x軸周りの能動回転を仮定した回転行列のz成分。180°以外の再収束では刺激エコーなど複数経路が生じ、単一のSE式だけでは説明できない。",
+    "example": "理想的な単一RF回転で90°なら縦磁化は横平面へ。実際のFSEはEPG等で扱う。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-34",
+    "category": "k空間",
+    "title": "折り返しとナイキスト条件",
+    "formula": "\\Delta k\\leq\\frac1{L}",
+    "latex": [
+      "\\Delta k\\leq\\frac1{L}"
+    ],
+    "explanation": "被写体の空間範囲Lを超えない周期的複製を避けるには再構成FOV≥Lが必要。",
+    "example": "FOV 200 mmに240 mmの被写体があると折り返し得る。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-35",
+    "category": "撮像条件",
+    "title": "コントラストとCNR",
+    "formula": "CNR=\\frac{|S_A-S_B|}{\\sigma}",
+    "latex": [
+      "CNR=\\frac{|S_A-S_B|}{\\sigma}"
+    ],
+    "explanation": "二組織の信号差を代表的な雑音標準偏差で規格化する単純モデル。",
+    "example": "両方の信号が低下しても差や雑音が変わるためCNRが必ず低下するとは限らない。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
+  },
+  {
+    "id": "mri-36",
+    "category": "シーケンス",
+    "title": "T1強調とT2強調",
+    "formula": "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}",
+    "latex": [
+      "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+    ],
+    "explanation": "理想SE式から、短TRではT1回復差、長TEではT2減衰差が強調される。",
+    "example": "TR・TEの絶対的な短長は対象組織と磁場強度に依存する。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-09",
+    "status": "関連学習履歴から再構成・補足"
   }
 ]
