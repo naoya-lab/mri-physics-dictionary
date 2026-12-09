@@ -965,5 +965,403 @@
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "updated": "2026-12-09",
     "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）"
+  },
+  {
+    "id": "mri-56",
+    "category": "シーケンス",
+    "title": "FLAIR：浮腫と白質の信号逆転",
+    "formula": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}",
+    "explanation": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
+    "example": "CSF/白質/浮腫のT1=4000/800/2000 ms、T2=2000/80/200 ms。TI=2772.6 msで縦磁化0/93.75/50%。TE120 msで信号0/20.9/27.4%。交差TE83.8 ms。第5日Q1 10/10（TIが浮腫T1より十分長いという表現は要注意）。",
+    "source": "https://doi.org/10.1103/PhysRev.70.460",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "完全反転",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-2e^{-TI/T_1}"
+      },
+      {
+        "text": "CSF null",
+        "latex": "TI=4000\\ln2"
+      },
+      {
+        "text": "浮腫",
+        "latex": "1-2e^{-2\\ln2}=1/2"
+      },
+      {
+        "text": "白質",
+        "latex": "1-2e^{-5\\ln2}=15/16"
+      },
+      {
+        "text": "信号交差",
+        "latex": "0.9375e^{-TE/80}=0.5e^{-TE/200}"
+      },
+      {
+        "text": "解",
+        "latex": "TE=\\ln(1.875)/(1/80-1/200)=83.8\\ \\mathrm{ms}"
+      }
+    ],
+    "symbols": {
+      "TI": "反転から励起まで ms",
+      "TE": "励起からエコーまで ms",
+      "T1": "縦緩和時間 ms",
+      "T2": "横緩和時間 ms"
+    }
+  },
+  {
+    "id": "mri-57",
+    "category": "撮像条件",
+    "title": "T2信号差・CNRを最大化するTE",
+    "formula": "TE_{\\rm opt}=\\frac{T_{2A}T_{2C}}{T_{2C}-T_{2A}}\\ln\\frac{T_{2C}}{T_{2A}}",
+    "explanation": "同じ初期横磁化と一定雑音、単一指数減衰の仮定。信号比はTEとともに増えても信号差・CNRは低下し得る。臨床最適TEを保証しない。",
+    "example": "第5日Q2 5/10。ESP12 ms、第8エコー=96 ms。T2 A/B/C=48/96/192 ms、残存13.53/36.79/60.65%。回答A/C逆。TE192 msでA1.83%、C36.79%。C/A 4.48→20.09、差47.12→34.96%、雑音5%ならCNR9.42→6.99。最適TE88.72 ms。",
+    "source": "https://doi.org/10.1002/jmri.24542",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "TE_{\\rm opt}=\\frac{T_{2A}T_{2C}}{T_{2C}-T_{2A}}\\ln\\frac{T_{2C}}{T_{2A}}"
+    ],
+    "steps": [
+      {
+        "text": "信号比",
+        "latex": "S_C/S_A=e^{TE(1/T_{2A}-1/T_{2C})}"
+      },
+      {
+        "text": "信号差",
+        "latex": "\\Delta S=S_0(e^{-TE/T_{2C}}-e^{-TE/T_{2A}})"
+      },
+      {
+        "text": "微分",
+        "latex": "\\frac{d\\Delta S}{dTE}=S_0(-e^{-TE/T_{2C}}/T_{2C}+e^{-TE/T_{2A}}/T_{2A})"
+      },
+      {
+        "text": "ゼロ条件",
+        "latex": "T_{2C}/T_{2A}=e^{TE(1/T_{2A}-1/T_{2C})}"
+      },
+      {
+        "text": "自然対数",
+        "latex": "TE_{\\rm opt}=\\ln(T_{2C}/T_{2A})/(1/T_{2A}-1/T_{2C})"
+      }
+    ],
+    "symbols": {
+      "TE": "ms",
+      "S0": "初期信号",
+      "σ": "雑音標準偏差"
+    }
+  },
+  {
+    "id": "mri-58",
+    "category": "撮像条件",
+    "title": "EPI歪み：位相差からmm単位まで",
+    "formula": "\\Delta y=\\frac{\\Delta f\\,ESP\\,FOV_y}{R}",
+    "explanation": "物理ESPを固定、等間隔R倍間引き、部分フーリエなし。位相方向BWと読出しBWを区別。FOVとESP一定ならmm歪みはマトリクスに依存しない。実機ではESPが変わり得る。",
+    "example": "第5日Q3 8/10。FOV240 mm、N120、ESP0.5 ms、Δf100 Hz。2 mm/pixel、位相差18°/echo、1pixel=3°、BW16.67 Hz/pixel、6pixel=12 mm。R2で33.33 Hz/pixel、3pixel=6 mm。g1.2ならSNR58.9%（70.7%はg1）。",
+    "source": "https://mriquestions.com/epi-distortion.html",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "\\Delta y=\\frac{\\Delta f\\,ESP\\,FOV_y}{R}"
+    ],
+    "steps": [
+      {
+        "text": "周波数誤差",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f\\,ESP"
+      },
+      {
+        "text": "収集行間隔",
+        "latex": "\\Delta k_y=R/FOV_y"
+      },
+      {
+        "text": "1画素の位相差",
+        "latex": "2\\pi\\Delta k_y FOV_y/N=2\\pi R/N"
+      },
+      {
+        "text": "等置",
+        "latex": "BW_{PE}=R/(N\\,ESP)"
+      },
+      {
+        "text": "画素から距離",
+        "latex": "\\Delta y=(\\Delta f/BW_{PE})(FOV_y/N)"
+      },
+      {
+        "text": "SNR",
+        "latex": "SNR_R/SNR_0=1/(g\\sqrt R)"
+      }
+    ],
+    "symbols": {
+      "ESP": "物理エコー間隔 s",
+      "FOV": "mm",
+      "R": "加速率",
+      "Δf": "Hz",
+      "N": "位相マトリクス"
+    }
+  },
+  {
+    "id": "mri-59",
+    "category": "k空間",
+    "title": "k座標の定義とフーリエ変換の一致",
+    "formula": "k=\\frac{\\gamma}{2\\pi}\\int G(t)dt",
+    "explanation": "物理法則から位相の位置依存性が生じる。2πで割るのはcycles/mという座標規約。q=2πk（rad/m）でも可能でFOV=2π/Δq。一次元・静止・理想勾配・緩和無視。RF再収束がある場合は有効勾配モーメントに注意。",
+    "example": "γ∫Gdt=20π rad/mならk=10 cycles/m、100 mmで1回転。勾配強度はk移動速度、極性は方向、面積は移動量。追加質問：定義はこの形がよいからか、数式表示崩れの再説明。",
+    "source": "https://doi.org/10.1016/0022-2364(83)90290-8",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "k=\\frac{\\gamma}{2\\pi}\\int G(t)dt"
+    ],
+    "steps": [
+      {
+        "text": "線形磁場",
+        "latex": "B(y)=B_0+G_y y"
+      },
+      {
+        "text": "角周波数差",
+        "latex": "\\Delta\\omega=\\gamma G_y y"
+      },
+      {
+        "text": "積分",
+        "latex": "\\phi(y)=\\gamma y\\int G_y(t)dt"
+      },
+      {
+        "text": "フーリエ位相と比較",
+        "latex": "\\phi(y)=2\\pi ky"
+      },
+      {
+        "text": "係数比較",
+        "latex": "2\\pi k=\\gamma\\int G_y(t)dt"
+      },
+      {
+        "text": "受信信号",
+        "latex": "S(k)=\\int M(y)e^{-i2\\pi ky}dy"
+      },
+      {
+        "text": "逆変換",
+        "latex": "M(y)=\\int S(k)e^{i2\\pi ky}dk"
+      },
+      {
+        "text": "移動速度",
+        "latex": "dk/dt=\\gamma G(t)/(2\\pi)"
+      }
+    ],
+    "symbols": {
+      "γ": "rad/s/T",
+      "G": "T/m",
+      "y": "m",
+      "k": "cycles/m",
+      "q": "rad/m"
+    }
+  },
+  {
+    "id": "mri-60",
+    "category": "k空間",
+    "title": "Δk・FOVの周期性とEPIの位相差",
+    "formula": "FOV=1/\\Delta k",
+    "explanation": "等間隔収集で位置がFOV離れると全行の位相が整数周期だけ異なり識別できない。折返しの根拠。kmaxは分解能、ΔkはFOV。",
+    "example": "FOV200 mmならΔk5 cycles/m。FOV240 mm、N120ならΔk4.167 cycles/m、2 mm画素の隣接行位相差3°。",
+    "source": "https://doi.org/10.1016/0022-2364(83)90290-8",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "FOV=1/\\Delta k"
+    ],
+    "steps": [
+      {
+        "text": "行番号m",
+        "latex": "k_m=m\\Delta k"
+      },
+      {
+        "text": "位置差L",
+        "latex": "\\phi_m(y+L)-\\phi_m(y)=2\\pi m\\Delta k L"
+      },
+      {
+        "text": "全行で同位相",
+        "latex": "\\Delta k L=1"
+      },
+      {
+        "text": "周期",
+        "latex": "L=FOV=1/\\Delta k"
+      },
+      {
+        "text": "画素間隔",
+        "latex": "\\Delta y=FOV/N"
+      },
+      {
+        "text": "位相差",
+        "latex": "2\\pi\\Delta k\\Delta y=2\\pi/N"
+      }
+    ],
+    "symbols": {
+      "m": "整数行番号",
+      "L": "m",
+      "Δk": "cycles/m"
+    }
+  },
+  {
+    "id": "mri-61",
+    "category": "緩和",
+    "title": "マジックアングルの横緩和率モデル",
+    "formula": "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2",
+    "explanation": "平均0ガウス位相変動、分散が時間に比例する簡略モデル。角度依存成分が消えても等方的緩和が残る。T2が無限大になるとは限らない。",
+    "example": "第5日Q4 9/10。角度54.74°/125.26°、0/45/90°の角度因子2/0.5/−1。T2 5/20 msでTE10 ms:13.53/60.65%、TE80 ms:0.000011/1.83%。Riso=.05 ms⁻¹、A=.0375 ms⁻¹で0°5 ms、magic20 ms。長TE・別断面・形態確認。",
+    "source": "https://mriquestions.com/magic-angle.html",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2"
+    ],
+    "steps": [
+      {
+        "text": "角度因子",
+        "latex": "D=3\\cos^2\\theta-1"
+      },
+      {
+        "text": "位相変動",
+        "latex": "\\delta\\phi=DX"
+      },
+      {
+        "text": "分散",
+        "latex": "\\mathrm{Var}(\\delta\\phi)=D^2\\mathrm{Var}(X)"
+      },
+      {
+        "text": "ガウス仮定",
+        "latex": "M_{xy}/M_{xy0}=e^{-\\mathrm{Var}(\\delta\\phi)/2}"
+      },
+      {
+        "text": "分散が時間比例",
+        "latex": "\\mathrm{Var}(X)=2At"
+      },
+      {
+        "text": "緩和率",
+        "latex": "R_{2d}=AD^2"
+      },
+      {
+        "text": "magic",
+        "latex": "T_2=1/R_{2iso}"
+      }
+    ],
+    "symbols": {
+      "θ": "線維とB0の角度",
+      "A": "緩和率係数",
+      "R2iso": "角度非依存緩和率"
+    }
+  },
+  {
+    "id": "mri-62",
+    "category": "RF・安全",
+    "title": "FSEの再収束角・ETLとSAR上限",
+    "formula": "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}",
+    "explanation": "同一RF形状・時間・被写体・スライス数・TR。RFエネルギーは角度二乗。単一SE再収束成分sin²(α/2)とは別。SARは単位質量当たり吸収電力で総エネルギーとは別。",
+    "example": "第5日Q5 2/10。TR3 s、N256、NEX2、ETL8/16、FA180/120°。時間192/96 s。120°エネルギー44.44%、単一SE再収束75%。90°基準総エネルギー33/29.44、SAR比0.8923。ETL倍増時上限127.28°。",
+    "source": "https://doi.org/10.1002/jmri.24542",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}"
+    ],
+    "steps": [
+      {
+        "text": "フリップ角",
+        "latex": "\\alpha=\\gamma B_1\\tau"
+      },
+      {
+        "text": "RFエネルギー",
+        "latex": "E\\propto B_1^2\\tau=\\alpha^2/(\\gamma^2\\tau)"
+      },
+      {
+        "text": "1TR",
+        "latex": "E_{\\rm rel}=1+ETL(\\alpha/90^\\circ)^2"
+      },
+      {
+        "text": "撮像時間",
+        "latex": "T_{\\rm scan}=TR\\,N_{PE}NEX/ETL"
+      },
+      {
+        "text": "SAR比",
+        "latex": "SAR_B/SAR_A=(E_B/TR_B)/(E_A/TR_A)"
+      },
+      {
+        "text": "等SAR",
+        "latex": "N_1\\alpha_1^2=N_2\\alpha_2^2"
+      }
+    ],
+    "symbols": {
+      "α": "角度",
+      "τ": "RF印加時間",
+      "SAR": "W/kg",
+      "ETL": "エコー数"
+    }
+  },
+  {
+    "id": "mri-63",
+    "category": "シーケンス",
+    "title": "Ernst角の微分導出と短TR近似",
+    "formula": "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}",
+    "explanation": "近似はTR≪T1、角度rad。TRが長いほどErnst角は大きく90°に近づく。T1が長いほど小さい。完全スポイリング・定常状態・固定TE。信号最大角はCNR最大角とは限らない。",
+    "example": "第5日Q6 5/10。TR20 ms、T1 1000/500 ms、E1=.980199/.960789、角度11.42/16.10°。逆余弦はDEGで計算。短TR近似A11.46°。",
+    "source": "https://doi.org/10.1063/1.1719961",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}"
+    ],
+    "steps": [
+      {
+        "text": "定数C",
+        "latex": "S=C\\sin\\alpha/(1-E_1\\cos\\alpha)"
+      },
+      {
+        "text": "商の微分",
+        "latex": "S'=C[\\cos\\alpha(1-E_1\\cos\\alpha)-E_1\\sin^2\\alpha]/(1-E_1\\cos\\alpha)^2"
+      },
+      {
+        "text": "整理",
+        "latex": "S'=C(\\cos\\alpha-E_1)/(1-E_1\\cos\\alpha)^2"
+      },
+      {
+        "text": "最大条件",
+        "latex": "\\cos\\alpha_E=E_1"
+      },
+      {
+        "text": "短TR近似",
+        "latex": "1-\\alpha^2/2\\approx1-TR/T_1"
+      },
+      {
+        "text": "度数換算",
+        "latex": "\\alpha_E[^\\circ]\\approx(180/\\pi)\\sqrt{2TR/T_1}"
+      }
+    ],
+    "symbols": {
+      "E1": "無次元",
+      "TR": "ms",
+      "T1": "ms",
+      "α": "微分時rad"
+    }
+  },
+  {
+    "id": "mri-64",
+    "category": "シーケンス",
+    "title": "SSFP・bSSFP：第5日第7問（未回答）",
+    "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
+    "explanation": "出題のみ参照可能。SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を問う。解説・採点はまだ行われていない。",
+    "example": "GE FIESTA、Siemens TrueFISP、Philips balanced FFE、Canon True SSFP（出題時の表記）。",
+    "source": "https://mriquestions.com/true-fispfiesta.html",
+    "updated": "2026-12-09",
+    "status": "出題のみ・未回答（式は補足）",
+    "latex": [
+      "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0"
+    ],
+    "steps": [],
+    "symbols": {
+      "TR": "繰返し時間",
+      "G": "傾斜磁場"
+    }
   }
 ]
