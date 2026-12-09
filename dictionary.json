@@ -972,7 +972,7 @@
     "title": "FLAIR：浮腫と白質の信号逆転",
     "formula": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}",
     "explanation": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
-    "example": "CSF/白質/浮腫のT1=4000/800/2000 ms、T2=2000/80/200 ms。TI=2772.6 msで縦磁化0/93.75/50%。TE120 msで信号0/20.9/27.4%。交差TE83.8 ms。第5日Q1 10/10（TIが浮腫T1より十分長いという表現は要注意）。",
+    "example": "CSF/白質/浮腫のT1=4000/800/2000 ms、T2=2000/80/200 ms。TI=2772.6 msで縦磁化0/93.75/50%。TE120 msで信号0/20.9/27.4%。交差TE83.8 ms。（TIが浮腫T1より十分長いという表現は要注意）。",
     "source": "https://doi.org/10.1103/PhysRev.70.460",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1022,7 +1022,7 @@
     "title": "T2信号差・CNRを最大化するTE",
     "formula": "TE_{\\rm opt}=\\frac{T_{2A}T_{2C}}{T_{2C}-T_{2A}}\\ln\\frac{T_{2C}}{T_{2A}}",
     "explanation": "同じ初期横磁化と一定雑音、単一指数減衰の仮定。信号比はTEとともに増えても信号差・CNRは低下し得る。臨床最適TEを保証しない。",
-    "example": "第5日Q2 5/10。ESP12 ms、第8エコー=96 ms。T2 A/B/C=48/96/192 ms、残存13.53/36.79/60.65%。回答A/C逆。TE192 msでA1.83%、C36.79%。C/A 4.48→20.09、差47.12→34.96%、雑音5%ならCNR9.42→6.99。最適TE88.72 ms。",
+    "example": "ESP12 ms、第8エコー=96 ms。T2 A/B/C=48/96/192 ms、残存13.53/36.79/60.65%。TE192 msでA1.83%、C36.79%。C/A 4.48→20.09、差47.12→34.96%、雑音5%ならCNR9.42→6.99。最適TE88.72 ms。",
     "source": "https://doi.org/10.1002/jmri.24542",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1063,7 +1063,7 @@
     "title": "EPI歪み：位相差からmm単位まで",
     "formula": "\\Delta y=\\frac{\\Delta f\\,ESP\\,FOV_y}{R}",
     "explanation": "物理ESPを固定、等間隔R倍間引き、部分フーリエなし。位相方向BWと読出しBWを区別。FOVとESP一定ならmm歪みはマトリクスに依存しない。実機ではESPが変わり得る。",
-    "example": "第5日Q3 8/10。FOV240 mm、N120、ESP0.5 ms、Δf100 Hz。2 mm/pixel、位相差18°/echo、1pixel=3°、BW16.67 Hz/pixel、6pixel=12 mm。R2で33.33 Hz/pixel、3pixel=6 mm。g1.2ならSNR58.9%（70.7%はg1）。",
+    "example": "FOV240 mm、N120、ESP0.5 ms、Δf100 Hz。2 mm/pixel、位相差18°/echo、1pixel=3°、BW16.67 Hz/pixel、6pixel=12 mm。R2で33.33 Hz/pixel、3pixel=6 mm。g1.2ならSNR58.9%（70.7%はg1）。",
     "source": "https://mriquestions.com/epi-distortion.html",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1210,7 +1210,7 @@
     "title": "マジックアングルの横緩和率モデル",
     "formula": "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2",
     "explanation": "平均0ガウス位相変動、分散が時間に比例する簡略モデル。角度依存成分が消えても等方的緩和が残る。T2が無限大になるとは限らない。",
-    "example": "第5日Q4 9/10。角度54.74°/125.26°、0/45/90°の角度因子2/0.5/−1。T2 5/20 msでTE10 ms:13.53/60.65%、TE80 ms:0.000011/1.83%。Riso=.05 ms⁻¹、A=.0375 ms⁻¹で0°5 ms、magic20 ms。長TE・別断面・形態確認。",
+    "example": "角度54.74°/125.26°、0/45/90°の角度因子2/0.5/−1。T2 5/20 msでTE10 ms:13.53/60.65%、TE80 ms:0.000011/1.83%。Riso=.05 ms⁻¹、A=.0375 ms⁻¹で0°5 ms、magic20 ms。長TE・別断面・形態確認。",
     "source": "https://mriquestions.com/magic-angle.html",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1259,7 +1259,7 @@
     "title": "FSEの再収束角・ETLとSAR上限",
     "formula": "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}",
     "explanation": "同一RF形状・時間・被写体・スライス数・TR。RFエネルギーは角度二乗。単一SE再収束成分sin²(α/2)とは別。SARは単位質量当たり吸収電力で総エネルギーとは別。",
-    "example": "第5日Q5 2/10。TR3 s、N256、NEX2、ETL8/16、FA180/120°。時間192/96 s。120°エネルギー44.44%、単一SE再収束75%。90°基準総エネルギー33/29.44、SAR比0.8923。ETL倍増時上限127.28°。",
+    "example": "TR3 s、N256、NEX2、ETL8/16、FA180/120°。時間192/96 s。120°エネルギー44.44%、単一SE再収束75%。90°基準総エネルギー33/29.44、SAR比0.8923。ETL倍増時上限127.28°。",
     "source": "https://doi.org/10.1002/jmri.24542",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1305,7 +1305,7 @@
     "title": "Ernst角の微分導出と短TR近似",
     "formula": "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}",
     "explanation": "近似はTR≪T1、角度rad。TRが長いほどErnst角は大きく90°に近づく。T1が長いほど小さい。完全スポイリング・定常状態・固定TE。信号最大角はCNR最大角とは限らない。",
-    "example": "第5日Q6 5/10。TR20 ms、T1 1000/500 ms、E1=.980199/.960789、角度11.42/16.10°。逆余弦はDEGで計算。短TR近似A11.46°。",
+    "example": "TR20 ms、T1 1000/500 ms、E1=.980199/.960789、角度11.42/16.10°。逆余弦はDEGで計算。短TR近似A11.46°。",
     "source": "https://doi.org/10.1063/1.1719961",
     "updated": "2026-12-09",
     "status": "第5日目の直接参照可能な解説から追加",
@@ -1348,13 +1348,13 @@
   {
     "id": "mri-64",
     "category": "シーケンス",
-    "title": "SSFP・bSSFP：第5日第7問（未回答）",
+    "title": "SSFP・bSSFP：基礎演習",
     "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
-    "explanation": "出題のみ参照可能。SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を問う。解説・採点はまだ行われていない。",
+    "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。",
     "example": "GE FIESTA、Siemens TrueFISP、Philips balanced FFE、Canon True SSFP（出題時の表記）。",
     "source": "https://mriquestions.com/true-fispfiesta.html",
     "updated": "2026-12-09",
-    "status": "出題のみ・未回答（式は補足）",
+    "status": "演習問題・解説未収録",
     "latex": [
       "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0"
     ],
@@ -1363,5 +1363,443 @@
       "TR": "繰返し時間",
       "G": "傾斜磁場"
     }
+  },
+  {
+    "id": "mri-65",
+    "category": "撮像条件",
+    "title": "SENSEのgファクター：2コイルモデル",
+    "formula": "g=\\frac{a^2+b^2}{|a^2-b^2|}",
+    "latex": [
+      "g=\\frac{a^2+b^2}{|a^2-b^2|}"
+    ],
+    "explanation": "対称な実数感度、独立等分散雑音の例。感度が近いと逆行列が不安定。一般には複素感度と雑音共分散を使う。図解：コイル1→A強/B弱、コイル2→A弱/B強、折返しA+B→連立方程式→分離。",
+    "example": "a=.9,b=.1ならg=1.025、a=.51,b=.49なら25.01。R2,g1.5ならSNR47.1%。",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/10542355/",
+    "steps": [
+      {
+        "text": "観測",
+        "latex": "s_1=aA+bB+n_1,\\quad s_2=bA+aB+n_2"
+      },
+      {
+        "text": "消去",
+        "latex": "\\hat A=(as_1-bs_2)/(a^2-b^2)"
+      },
+      {
+        "text": "雑音",
+        "latex": "\\sigma_A=\\sigma\\sqrt{a^2+b^2}/|a^2-b^2|"
+      },
+      {
+        "text": "非折返し基準",
+        "latex": "\\sigma_{\\rm ref}=\\sigma/\\sqrt{a^2+b^2}"
+      },
+      {
+        "text": "比",
+        "latex": "g=\\sigma_A/\\sigma_{\\rm ref}"
+      },
+      {
+        "text": "一般式",
+        "latex": "g_i=\\sqrt{[(C^H\\Psi^{-1}C)^{-1}]_{ii}[C^H\\Psi^{-1}C]_{ii}}"
+      }
+    ],
+    "symbols": {
+      "a": "感度",
+      "b": "感度",
+      "σ": "雑音標準偏差",
+      "C": "感度行列",
+      "Ψ": "雑音共分散"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-66",
+    "category": "撮像条件",
+    "title": "コイル感度重み付けと雑音正規化",
+    "formula": "\\sigma_{\\rm ref}=\\sigma/\\sqrt{a^2+b^2}",
+    "latex": [
+      "\\sigma_{\\rm ref}=\\sigma/\\sqrt{a^2+b^2}"
+    ],
+    "explanation": "非折返し信号を感度で重み付けし、信号利得を1に正規化する。独立同分散の実数雑音を仮定。",
+    "example": "A100、a=.9、b=.1、σ10。単純加算SNR7.07、最適9.06、正規化雑音11.04。",
+    "source": "https://doi.org/10.1002/mrm.1910160203",
+    "steps": [
+      {
+        "text": "観測",
+        "latex": "s_1=aA+n_1,\\quad s_2=bA+n_2"
+      },
+      {
+        "text": "正規化",
+        "latex": "\\hat A=(as_1+bs_2)/(a^2+b^2)"
+      },
+      {
+        "text": "分散",
+        "latex": "\\mathrm{Var}(\\hat A)=\\sigma^2(a^2+b^2)/(a^2+b^2)^2"
+      },
+      {
+        "text": "任意重み",
+        "latex": "SNR=|pa+qb|A/(\\sigma\\sqrt{p^2+q^2})"
+      },
+      {
+        "text": "恒等式",
+        "latex": "(pa+qb)^2+(pb-qa)^2=(p^2+q^2)(a^2+b^2)"
+      },
+      {
+        "text": "最大条件",
+        "latex": "pb=qa"
+      }
+    ],
+    "symbols": {
+      "p": "重み",
+      "q": "重み",
+      "σ": "信号と同じ単位"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-67",
+    "category": "シーケンス",
+    "title": "SPIR・SPAIRと部分反転のnull点",
+    "formula": "TI=T_1\\ln(1-\\cos\\alpha)",
+    "latex": [
+      "TI=T_1\\ln(1-\\cos\\alpha)"
+    ],
+    "explanation": "STIRは非選択的T1抑制、SPIRは脂肪選択的部分反転、SPAIRは脂肪選択的断熱反転。B0ずれは周波数選択、B1ずれは角度に影響。造影後STIRは造影組織も抑制し得る。十分な初期回復、90°超の反転角を仮定。",
+    "example": "脂肪T1=250 ms、120°直後Mz=-50%、TI101.4 ms。180°なら173.3 ms。図解：脂肪選択RF→縦磁化負→null→励起。",
+    "source": "https://doi.org/10.1148/rg.341135130",
+    "steps": [
+      {
+        "text": "RF直後",
+        "latex": "M_z(0)=M_0\\cos\\alpha"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-(1-\\cos\\alpha)e^{-TI/T_1}"
+      },
+      {
+        "text": "null",
+        "latex": "e^{-TI/T_1}=1/(1-\\cos\\alpha)"
+      },
+      {
+        "text": "対数",
+        "latex": "TI=T_1\\ln(1-\\cos\\alpha)"
+      }
+    ],
+    "symbols": {
+      "TI": "ms",
+      "α": "反転角",
+      "B1": "RF磁場"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-68",
+    "category": "RF・安全",
+    "title": "断熱反転パルスとB1耐性",
+    "formula": "|d\\theta/dt|\\ll|\\gamma B_{\\rm eff}|",
+    "latex": [
+      "|d\\theta/dt|\\ll|\\gamma B_{\\rm eff}|"
+    ],
+    "explanation": "周波数掃引で回転座標系の有効磁場が+zから−zへ向き、磁化が追従する。断熱条件を満たす範囲でB1変動に頑健。B0ずれや掃引範囲、SARの制約は残る。図解：↑有効磁場→斜め→横→斜め→↓。",
+    "example": "矩形1 msの90°はB1約5.87 μT、180°は11.74 μT。断熱パルスには単純な矩形角度式を適用しない。",
+    "source": "https://doi.org/10.1006/jmre.2001.2340",
+    "steps": [
+      {
+        "text": "有効磁場",
+        "latex": "\\mathbf B_{\\rm eff}=(B_1,0,\\Delta\\omega/\\gamma)"
+      },
+      {
+        "text": "離調",
+        "latex": "\\Delta\\omega=\\omega_0-\\omega_{\\rm RF}"
+      },
+      {
+        "text": "大きさ",
+        "latex": "|\\mathbf B_{\\rm eff}|=\\sqrt{B_1^2+(\\Delta\\omega/\\gamma)^2}"
+      }
+    ],
+    "symbols": {
+      "B1": "T",
+      "Δω": "rad/s",
+      "θ": "rad"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-69",
+    "category": "撮像条件",
+    "title": "EPI・DWIのSNRと加速のトレードオフ",
+    "formula": "SNR\\propto\\frac{V}{g\\sqrt R}\\sqrt{\\frac{NEX}{BW_{\\rm RO}}}F(T_1,TR,\\alpha)e^{-TE/T_2}e^{-bADC}",
+    "latex": [
+      "SNR\\propto\\frac{V}{g\\sqrt R}\\sqrt{\\frac{NEX}{BW_{\\rm RO}}}F(T_1,TR,\\alpha)e^{-TE/T_2}e^{-bADC}"
+    ],
+    "explanation": "固定マトリクス、白色独立雑音、SE-EPIの中心エコー近似。GRE-EPIはT2*。位相方向BWを読出しBWの代わりに使わない。エコートレイン変調は別途。",
+    "example": "R1 TE100→R2 TE60、T2=80 ms、g1.1ならSNR比1.06。ADC=.0008 mm²/s、b1000/2000で44.9/20.2%。",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/10542355/",
+    "steps": [
+      {
+        "text": "加算",
+        "latex": "\\sigma_{\\rm sum}=\\sqrt{NEX}\\sigma"
+      },
+      {
+        "text": "白色雑音",
+        "latex": "\\sigma^2\\propto\\int_{BW}df\\propto BW"
+      },
+      {
+        "text": "加速",
+        "latex": "SNR_R/SNR_0=1/(g\\sqrt R)"
+      },
+      {
+        "text": "TE短縮",
+        "latex": "SNR_2/SNR_1=e^{(TE_1-TE_2)/T_2}/(g\\sqrt R)"
+      }
+    ],
+    "symbols": {
+      "V": "ボクセル体積",
+      "BW": "読出し帯域 Hz",
+      "b": "s/mm²",
+      "ADC": "mm²/s"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-70",
+    "category": "アーチファクト",
+    "title": "N/2ゴーストの振幅と位相誤差の導出",
+    "formula": "GSR=|\\tan(\\phi/2)|",
+    "latex": [
+      "GSR=|\\tan(\\phi/2)|"
+    ],
+    "explanation": "偶奇行の一定位相差を仮定。m=0から数え偶数行1、奇数行exp(iφ)。交互符号はFOV/2シフト。重なりがない場合の振幅比。図解：原像→FOV/2離れたゴースト。",
+    "example": "φ30°で原像96.6%、ゴースト25.9%、GSR26.8%。φ90°で両方70.7%。FOV256 mmなら128 mmずれる。",
+    "source": "https://mriquestions.com/epi-ghosting.html",
+    "steps": [
+      {
+        "text": "分解",
+        "latex": "C_m=A+B(-1)^m"
+      },
+      {
+        "text": "連立",
+        "latex": "A+B=1,\\quad A-B=e^{i\\phi}"
+      },
+      {
+        "text": "解",
+        "latex": "A=(1+e^{i\\phi})/2,\\quad B=(1-e^{i\\phi})/2"
+      },
+      {
+        "text": "絶対値",
+        "latex": "|A|=\\sqrt{2+2\\cos\\phi}/2=|\\cos(\\phi/2)|"
+      },
+      {
+        "text": "ゴースト",
+        "latex": "|B|=\\sqrt{2-2\\cos\\phi}/2=|\\sin(\\phi/2)|"
+      },
+      {
+        "text": "移動",
+        "latex": "(-1)^m=e^{i2\\pi m(FOV/2)/FOV}"
+      },
+      {
+        "text": "逆算",
+        "latex": "\\phi=2\\arctan(GSR)"
+      }
+    ],
+    "symbols": {
+      "φ": "rad、逆算は0〜π",
+      "GSR": "振幅比"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-71",
+    "category": "RF・安全",
+    "title": "再収束パルスのベクトル分解",
+    "formula": "A=\\sin^2(\\alpha/2),\\quad B=\\cos^2(\\alpha/2)",
+    "latex": [
+      "A=\\sin^2(\\alpha/2),\\quad B=\\cos^2(\\alpha/2)"
+    ],
+    "explanation": "y軸回転後の横磁化を再収束・非再収束の数学的成分に分解する。別々のプロトン集団ではない。縦磁化成分は後続RFで刺激エコーに寄与し得る。",
+    "example": "120°で再収束75%、150°で93.3%、90°で50%。同一パルス形状・時間ならRFエネルギーは180°比44.4%、69.4%、25%。",
+    "source": "https://doi.org/10.1002/jmri.24619",
+    "steps": [
+      {
+        "text": "回転前",
+        "latex": "\\mathbf M_{xy}=(\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "回転後",
+        "latex": "\\mathbf M'_{xy}=(\\cos\\alpha\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "分解",
+        "latex": "\\mathbf M'_{xy}=A(-\\cos\\theta,\\sin\\theta)+B(\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "係数比較",
+        "latex": "B-A=\\cos\\alpha,\\quad A+B=1"
+      },
+      {
+        "text": "解",
+        "latex": "A=(1-\\cos\\alpha)/2,\\quad B=(1+\\cos\\alpha)/2"
+      }
+    ],
+    "symbols": {
+      "α": "再収束角",
+      "θ": "初期位相"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-72",
+    "category": "撮像条件",
+    "title": "FSEのPSF・MTFとガウス近似",
+    "formula": "MTF(f)=e^{-\\pi^2 FWHM^2 f^2/(4\\ln2)}",
+    "latex": [
+      "MTF(f)=e^{-\\pi^2 FWHM^2 f^2/(4\\ln2)}"
+    ],
+    "explanation": "エコー間T2減衰がk空間重みWを変え、画像はPSFとの畳み込みになる。高周波減衰はぼけを生むが順序や刺激エコーで異なる。ガウスPSFは説明用で実際のFSEを保証しない。",
+    "example": "ESP10 ms、T2=80 ms、ETL8/16の最終/初回エコー比41.7/15.3%。FWHM1 mmならMTF50=.441 cycles/mm。図解：k空間高周波減衰→PSF拡大→輪郭ぼけ。",
+    "source": "https://doi.org/10.1002/jmri.24542",
+    "steps": [
+      {
+        "text": "重み",
+        "latex": "K'=WK,\\quad I'=I*\\mathcal F^{-1}(W)"
+      },
+      {
+        "text": "ガウス",
+        "latex": "PSF(x)=Ae^{-x^2/(2\\sigma^2)}"
+      },
+      {
+        "text": "半値",
+        "latex": "e^{-x^2/(2\\sigma^2)}=1/2"
+      },
+      {
+        "text": "幅",
+        "latex": "FWHM=2\\sqrt{2\\ln2}\\sigma"
+      },
+      {
+        "text": "変換",
+        "latex": "MTF=e^{-2\\pi^2\\sigma^2 f^2}"
+      },
+      {
+        "text": "50%点",
+        "latex": "f_{50}=2\\ln2/(\\pi FWHM)"
+      }
+    ],
+    "symbols": {
+      "f": "cycles/mm",
+      "σ": "mm",
+      "FWHM": "mm"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-73",
+    "category": "緩和",
+    "title": "MT効果：T2と共鳴線幅",
+    "formula": "FWHM=1/(\\pi T_2)",
+    "latex": [
+      "FWHM=1/(\\pi T_2)"
+    ],
+    "explanation": "単一指数FIDの吸収スペクトルはローレンツ型。結合プールは短T2で広い線幅を持つ。実測はT2*や非ローレンツ型の影響。",
+    "example": "T2=1000 ms→0.318 Hz、80 ms→3.98 Hz、10 μs→31.8 kHz。図解：自由水の狭いピーク＋高分子の広いピーク→オフレゾナンス飽和。",
+    "source": "https://doi.org/10.1002/mrm.1910100113",
+    "steps": [
+      {
+        "text": "変換",
+        "latex": "L(f)=\\int_0^\\infty M_0e^{-t/T_2}\\cos(2\\pi ft)dt"
+      },
+      {
+        "text": "積分",
+        "latex": "\\int_0^\\infty e^{-at}\\cos(bt)dt=a/(a^2+b^2)"
+      },
+      {
+        "text": "線形",
+        "latex": "L(f)=M_0T_2/[1+(2\\pi fT_2)^2]"
+      },
+      {
+        "text": "半値",
+        "latex": "(2\\pi fT_2)^2=1"
+      }
+    ],
+    "symbols": {
+      "f": "Hz",
+      "T2": "s"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-74",
+    "category": "緩和",
+    "title": "MT二プールモデルとMTR",
+    "formula": "MTR=100(S_0-S_{MT})/S_0",
+    "latex": [
+      "MTR=100(S_0-S_{MT})/S_0"
+    ],
+    "explanation": "結合プールの飽和が磁化交換を介して自由水信号を減らす。物理的プロトン交換だけではない。完全飽和、定常状態、直接水飽和なしの簡略モデル。TOF背景抑制に有用だが血液も影響し得る。",
+    "example": "S0=100、SMT=70ならMTR30%。図解：RF→結合プール飽和↔自由水→信号低下。",
+    "source": "https://doi.org/10.1002/mrm.1910290607",
+    "steps": [
+      {
+        "text": "自由水",
+        "latex": "dM_f/dt=(M_{0f}-M_f)/T_{1f}-k_{fb}M_f+k_{bf}M_b"
+      },
+      {
+        "text": "完全飽和",
+        "latex": "M_b=0,\\quad dM_f/dt=0"
+      },
+      {
+        "text": "整理",
+        "latex": "M_f/M_{0f}=1/(1+k_{fb}T_{1f})"
+      }
+    ],
+    "symbols": {
+      "k": "s⁻¹",
+      "T1f": "s",
+      "MTR": "%"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
+  },
+  {
+    "id": "mri-75",
+    "category": "RF・安全",
+    "title": "RF位相と受信位相・スポイリング",
+    "formula": "\\phi_n=\\phi_0+n(n+1)\\Delta\\phi/2",
+    "latex": [
+      "\\phi_n=\\phi_0+n(n+1)\\Delta\\phi/2"
+    ],
+    "explanation": "RF位相は回転座標系の回転軸を変える。オンレゾナンスで初期縦磁化なら角度は振幅・時間で決まる。受信位相を現在の励起に合わせ、過去のコヒーレンス経路を抑制。勾配スポイリングと併用。",
+    "example": "117°増分の例：0,117,351,342°（360°剰余）。図解：RF位相0°→x軸、90°→y軸。",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/1745124/",
+    "steps": [
+      {
+        "text": "RF波形",
+        "latex": "B(t)\\propto\\cos(\\omega t+\\phi)"
+      },
+      {
+        "text": "回転座標系",
+        "latex": "B_{1x}=B_1\\cos\\phi,\\quad B_{1y}=B_1\\sin\\phi"
+      },
+      {
+        "text": "増分",
+        "latex": "\\phi_n-\\phi_{n-1}=n\\Delta\\phi"
+      },
+      {
+        "text": "和",
+        "latex": "\\sum_{j=1}^n j=n(n+1)/2"
+      }
+    ],
+    "symbols": {
+      "φ": "位相",
+      "n": "励起番号"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）"
   }
 ]
