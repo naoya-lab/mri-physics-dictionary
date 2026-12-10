@@ -973,14 +973,15 @@
     "category": "シーケンス",
     "title": "反転回復・FLAIR・STIR",
     "formula": "Mz=M₀(1−2e^(−TI/T₁))； TInull=T₁ ln2",
-    "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。",
+    "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。",
     "example": "T₁=4000 msならTI≈2773 ms。FLAIRは主に脳脊髄液、STIRは短T₁の脂肪を抑制。有限TRや読み出しにより最適TIは変化。",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1148/rg.341135130 ; https://doi.org/10.3174/ajnr.A5528",
     "latex": [
       "M_z=M_0(1-2e^{-TI/T_1})",
-      "TI_{\\rm null}=T_1\\ln 2"
+      "TI_{\\rm null}=T_1\\ln 2",
+      "S=M_0\\left|1-2e^{-TI/T_1}\\right|e^{-TE/T_2}"
     ],
     "steps": [
       {
@@ -1002,6 +1003,14 @@
       {
         "text": "自然対数をとる。",
         "latex": "TI_{\\rm null}=T_1\\ln 2"
+      },
+      {
+        "text": "90度励起で縦磁化を横磁化に変換し、絶対値再構成とT2減衰を考慮",
+        "latex": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
+      },
+      {
+        "text": "脂肪T1=250msのnull",
+        "latex": "TI=250\\ln2=173.2868\\ \\mathrm{ms}"
       }
     ],
     "diagram": [
@@ -1021,7 +1030,7 @@
       "sim": 3,
       "why": "特定組織の信号を抑える",
       "conditions": "完全反転・十分長いTRの近似",
-      "clinical": "FLAIRは髄液、STIRは短T1脂肪を抑制",
+      "clinical": "FLAIRは髄液、STIRは短T1脂肪を抑制。新鮮圧迫骨折の骨髄浮腫は通常T1低・STIR高信号。浮腫の残存期間には個人差がある。",
       "misconception": "STIRは脂肪だけに選択的ではない",
       "quiz": {
         "q": "T1が1000msのnullは？",
@@ -1031,13 +1040,20 @@
         "mri-4",
         "mri-7"
       ],
-      "middle": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。",
+      "middle": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。",
       "related": [
         "mri-29",
         "mri-51",
         "mri-56",
         "mri-67"
       ]
+    },
+    "symbols": {
+      "M0": "平衡磁化",
+      "Mz": "縦磁化",
+      "TI": "反転から励起まで ms",
+      "TE": "励起からエコーまで ms",
+      "T1,T2": "緩和時間 ms"
     }
   },
   {
@@ -1573,7 +1589,7 @@
     "formula": "S(b,TE)∝e^(−TE/T₂)e^(−b·ADC)",
     "explanation": "長いT₂による高信号がDWIにも残る。高b値画像だけでは拡散制限と区別できない。",
     "example": "ADC低値かどうか確認。ADCもノイズ・部分容積などの影響を受ける。",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "status": "学習履歴を基に再構成・補足",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
@@ -1620,7 +1636,9 @@
         "mri-20"
       ],
       "middle": "長いT₂による高信号がDWIにも残る。高b値画像だけでは拡散制限と区別できない。",
-      "related": []
+      "related": [
+        "mri-81"
+      ]
     }
   },
   {
@@ -2196,7 +2214,7 @@
     "explanation": "磁化率の異なる物質の境界で局所磁場が変化し、位相分散と位置ずれが起こる。磁場変化は形状・方向にも依存。",
     "example": "短TE、高BW、SE系などで軽減できる場合がある。GRE・EPIでは特に顕著。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "status": "関連学習履歴から再構成・補足",
     "diagram": [
       "磁化率境界",
@@ -2239,7 +2257,9 @@
         "mri-14"
       ],
       "middle": "磁化率の異なる物質の境界で局所磁場が変化し、位相分散と位置ずれが起こる。磁場変化は形状・方向にも依存。",
-      "related": []
+      "related": [
+        "mri-82"
+      ]
     }
   },
   {
@@ -2718,7 +2738,7 @@
     "explanation": "線形等方性物質で磁化Mは磁場Hに比例する。組織境界の磁化率差は局所磁場を変化させる。磁場分布は形状・方向にも依存。",
     "example": "空気と組織の境界でEPI歪みやGRE信号低下が起こりやすい。",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
     "diagram": [
       "外部磁場",
@@ -2760,7 +2780,9 @@
         "mri-1"
       ],
       "middle": "線形等方性物質で磁化Mは磁場Hに比例する。組織境界の磁化率差は局所磁場を変化させる。磁場分布は形状・方向にも依存。",
-      "related": []
+      "related": [
+        "mri-82"
+      ]
     }
   },
   {
@@ -3654,7 +3676,7 @@
     "explanation": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
     "example": "CSF/白質/浮腫のT1=4000/800/2000 ms、T2=2000/80/200 ms。TI=2772.6 msで縦磁化0/93.75/50%。TE120 msで信号0/20.9/27.4%。交差TE83.8 ms。（TIが浮腫T1より十分長いという表現は要注意）。",
     "source": "https://doi.org/10.1103/PhysRev.70.460",
-    "updated": "2026-12-09",
+    "updated": "2026-12-11",
     "status": "第5日目の直接参照可能な解説から追加",
     "latex": [
       "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
@@ -3722,7 +3744,9 @@
         "mri-36"
       ],
       "middle": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
-      "related": []
+      "related": [
+        "mri-81"
+      ]
     }
   },
   {
@@ -5166,7 +5190,7 @@
       },
       {
         "text": "90度での共鳴信号との比",
-        "latex": "S_{\\rm band}/S_{\\rm on}=(1-E_1E_2)/(1+E_1E_2)"
+        "latex": "\\left.\\frac{S_{\\rm band}}{S_{\\rm on}}\\right|_{\\alpha=90^\\circ}=\\frac{1-E_1E_2}{1+E_1E_2}"
       }
     ],
     "symbols": {
@@ -5175,7 +5199,7 @@
       "Δφ": "rad（度数式では°）",
       "n": "整数"
     },
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "diagram": [
       "離調位相",
@@ -5545,6 +5569,161 @@
         "mri-64"
       ],
       "middle": "時間重心はM1/M0（M0≠0）。同幅矩形で総面積0なら二次補正項は相殺。"
+    }
+  },
+  {
+    "id": "mri-81",
+    "category": "DWI",
+    "title": "急性期脳梗塞とDWI-FLAIR mismatch",
+    "formula": "S_b=M_0e^{-TE/T_2}e^{-bADC}",
+    "explanation": "虚血によるATP低下、イオンポンプ障害、細胞膨化と微細構造変化によりADCが低下する。DWI高信号・ADC低信号は急性虚血を支持するが特異的ではない。DWI陽性かつFLAIRに明瞭な対応高信号がない場合は発症早期を示唆する。4.5時間以内の可能性を推定する指標であり、単独で発症時刻や治療適応を確定しない。",
+    "example": "同一M0、TE80ms、b1000 s/mm²。正常T2=80ms、ADC=0.0008なら信号16.5%。浮腫T2=90ms、ADC=0.0004なら27.6%。説明用設定値。",
+    "updated": "2026-12-11",
+    "status": "一般化した学習解説・理論モデル",
+    "source": "https://doi.org/10.1016/S1474-4422(11)70192-2 ; https://doi.org/10.1056/NEJMoa1804355",
+    "latex": [
+      "S_b=M_0e^{-TE/T_2}e^{-bADC}"
+    ],
+    "diagram": [
+      "虚血・ATP低下",
+      "細胞性浮腫と微細構造変化",
+      "ADC低下・DWI高信号",
+      "FLAIRと比較して早期を推定"
+    ],
+    "steps": [
+      {
+        "text": "基礎信号",
+        "latex": "S_0=M_0e^{-TE/T_2}"
+      },
+      {
+        "text": "拡散減衰",
+        "latex": "S_b=S_0e^{-bADC}"
+      },
+      {
+        "text": "比を取る",
+        "latex": "S_b/S_0=e^{-bADC}"
+      },
+      {
+        "text": "対数からADC",
+        "latex": "ADC=-\\ln(S_b/S_0)/b"
+      }
+    ],
+    "figure": {
+      "title": "DWI信号のT2・ADC依存性（模式）",
+      "x": "相対b値",
+      "y": "相対信号",
+      "kind": "shine"
+    },
+    "learning": {
+      "intro": "DWIとADCを組み合わせ、FLAIRも比較して虚血病変を評価する。",
+      "goal": "急性虚血の信号と発症時期推定の限界を理解",
+      "why": "発症時刻不明例の画像評価",
+      "middle": "DWIはT2とADCの両方に依存する。FLAIRの変化は時間差があるが個人差もある。",
+      "conditions": "単指数拡散、同一TE、理想信号モデル。mismatchは確率的指標。",
+      "clinical": "DWI/ADC/FLAIRと臨床情報を併読する。",
+      "misconception": "mismatchは正確な時計ではない。",
+      "quiz": {
+        "q": "DWI高信号かつADC高値は何を考える？",
+        "a": "T2シャインスルーなど。"
+      },
+      "prerequisites": [
+        "mri-20",
+        "mri-22",
+        "mri-56"
+      ],
+      "related": [
+        "mri-22",
+        "mri-56"
+      ]
+    },
+    "symbols": {
+      "ADC": "見かけの拡散係数 mm²/s",
+      "b": "拡散強調度 s/mm²",
+      "TE,T2": "ms",
+      "M0": "基準磁化"
+    }
+  },
+  {
+    "id": "mri-82",
+    "category": "アーチファクト",
+    "title": "SWI・微小脳出血と位相マスク",
+    "formula": "S_{\\rm SWI}=M P^n",
+    "latex": [
+      "S_{\\rm SWI}=M P^n"
+    ],
+    "explanation": "微小脳出血は過去の出血に伴うヘモジデリンなどの鉄沈着を反映することが多い。急性血腫のデオキシヘモグロビンも磁化率効果を持つ。GREでは静的磁場差による位相分散が残る。従来型SWIは3D GREの絶対値画像と背景位相を除いた位相マスクを組み合わせる。符号規約と処理は実装依存。ブルーミングにより低信号範囲は実寸より大きくなり得る。",
+    "example": "P=0.6、n=4なら0.1296M。位相差は一定離調50Hz、TE20msで2π rad（折り返し前）。",
+    "source": "https://doi.org/10.1002/mrm.20198 ; https://doi.org/10.1016/S1474-4422(09)70013-4",
+    "updated": "2026-12-11",
+    "status": "一般化した学習解説・理論モデル",
+    "diagram": [
+      "3D GRE複素信号",
+      "絶対値画像と位相画像に分離",
+      "背景位相除去・マスク生成",
+      "絶対値×マスクのn乗"
+    ],
+    "steps": [
+      {
+        "text": "局所離調",
+        "latex": "\\Delta\\omega=\\gamma\\Delta B"
+      },
+      {
+        "text": "位相蓄積（符号規約による）",
+        "latex": "\\Delta\\phi=\\Delta\\omega TE"
+      },
+      {
+        "text": "複素信号の絶対値と位相",
+        "latex": "S=M e^{i\\phi}"
+      },
+      {
+        "text": "背景位相を除き0〜1のマスクを生成",
+        "latex": "0\\le P\\le1"
+      },
+      {
+        "text": "マスクを反復乗算",
+        "latex": "S_{\\rm SWI}=MP^n"
+      },
+      {
+        "text": "計算例",
+        "latex": "0.6^4=0.1296"
+      }
+    ],
+    "figure": {
+      "title": "磁化率による局所磁場変化（模式）",
+      "x": "位置",
+      "y": "局所磁場偏差",
+      "kind": "suscept"
+    },
+    "learning": {
+      "intro": "微小出血や静脈を磁化率と位相の情報で強調する。",
+      "goal": "SWI処理とブルーミングを理解",
+      "why": "微小出血検出と偽陽性の理解",
+      "middle": "位相マスクを絶対値画像に乗算する従来型SWI。石灰化なども低信号となり得る。",
+      "conditions": "従来型SWIの代表的処理。位相符号・マスクは実装依存。",
+      "clinical": "微小出血の低信号径を実寸とみなさない。",
+      "misconception": "微小出血の慢性沈着物は主にヘモジデリンであり、急性期デオキシHbと区別する。",
+      "quiz": {
+        "q": "P=0.5、n=4の信号比は？",
+        "a": "0.0625"
+      },
+      "prerequisites": [
+        "mri-6",
+        "mri-31",
+        "mri-40"
+      ],
+      "related": [
+        "mri-31",
+        "mri-40"
+      ]
+    },
+    "symbols": {
+      "M": "絶対値信号",
+      "P": "無次元位相マスク",
+      "n": "乗算回数",
+      "ΔB": "T",
+      "TE": "s",
+      "γ": "rad/s/T",
+      "Δφ": "rad"
     }
   }
 ]
