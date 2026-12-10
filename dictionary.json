@@ -529,7 +529,8 @@
         "mri-5",
         "mri-8",
         "mri-9",
-        "mri-10"
+        "mri-10",
+        "mri-79"
       ]
     },
     "symbols": {
@@ -760,9 +761,9 @@
     "title": "SPGRの定常信号・Ernst角（spoiled GRE）",
     "formula": "S ∝ ρ sinα(1−E₁)/(1−E₁cosα) × e^(−TE/T₂*)； E₁=e^(−TR/T₁)； cosαE=E₁",
     "explanation": "残留横磁化が十分にスポイルされ、同じTR・FAの励起を繰り返して定常状態に達した場合の式。通常のGRE全般やbSSFPには適用できない。TEまでのT2*減衰を単一指数で近似し、M0がプロトン密度ρに比例すると仮定する。Ernst角は特定組織の信号を最大にする角度で、組織間コントラストを最大にする角度とは限らない。",
-    "example": "TR=20 ms、T1=1000 msなら E₁=exp(−0.02)≈0.9802、Ernst角≈11.42°。短TRでは小さな角度が最適になりやすい。",
-    "updated": "2026-12-09",
-    "status": "学習履歴を基に再構成・補足",
+    "example": "TR=20 ms、T1=500 msならErnst角16.10°、T1=2000 msなら8.09°。固定TE・完全スポイル。",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "source": "https://doi.org/10.1063/1.1719961",
     "latex": [
       "S\\propto\\rho\\frac{(1-E_1)\\sin\\alpha}{1-E_1\\cos\\alpha}e^{-TE/T_2^*}",
@@ -821,7 +822,7 @@
       "goal": "SPGRの定常信号・Ernst角（spoiled GRE）の基本原理を理解する",
       "sim": 4,
       "why": "定常状態で信号を最大化する",
-      "conditions": "短TR・完全スポイル・一定FA",
+      "conditions": "完全スポイル、一定TR・FA、定常状態。厳密式に短TR条件は不要。",
       "clinical": "FAを上げすぎると飽和する",
       "misconception": "Ernst角は全組織で同じではない",
       "quiz": {
@@ -1039,7 +1040,8 @@
         "mri-16",
         "mri-21",
         "mri-23",
-        "mri-27"
+        "mri-27",
+        "mri-80"
       ]
     }
   },
@@ -1420,9 +1422,9 @@
     "title": "b値",
     "formula": "b=γ²G²δ²(Δ−δ/3)",
     "explanation": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。",
-    "example": "GはT/m、δとΔは秒、結果はs/m²。s/mm²へは10⁶で割る。",
-    "updated": "2026-12-09",
-    "status": "学習履歴を基に再構成・補足",
+    "example": "G=30 mT/m、δ=20 ms、Δ=40 ms → b=858.8 s/mm²（概算）。Gを2倍で4倍、δとΔを同時に2倍で8倍。b=1000、ADC=0.0008 mm²/sならS/S0=e^−0.8=44.93%。",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "source": "https://doi.org/10.1063/1.1695690",
     "latex": [
       "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
@@ -1434,20 +1436,44 @@
     ],
     "steps": [
       {
-        "text": "出発式・定義",
+        "text": "実効勾配を積分",
+        "latex": "q(t)=\\gamma\\int_0^tG_{\\rm eff}(u)du"
+      },
+      {
+        "text": "第一勾配",
         "latex": "q(t)=\\gamma Gt\\quad(0\\le t\\le\\delta)"
       },
       {
-        "text": "条件を代入または成分を分離",
-        "latex": "b=\\gamma^2G^2[\\int_0^\\delta t^2dt+\\delta^2(\\Delta-\\delta)+\\int_0^\\delta t^2dt]"
+        "text": "待機区間",
+        "latex": "q(t)=\\gamma G\\delta\\quad(\\delta\\le t\\le\\Delta)"
       },
       {
-        "text": "式を整理",
-        "latex": "b=\\gamma^2G^2[2\\delta^3/3+\\delta^2\\Delta-\\delta^3]"
+        "text": "第二勾配",
+        "latex": "q(t)=\\gamma G(\\Delta+\\delta-t)\\quad(\\Delta\\le t\\le\\Delta+\\delta)"
       },
       {
-        "text": "代入・計算を続ける",
+        "text": "b値の定義",
+        "latex": "b=\\int q(t)^2dt"
+      },
+      {
+        "text": "第一・第三区間の積分",
+        "latex": "b_1=b_3=\\gamma^2G^2\\delta^3/3"
+      },
+      {
+        "text": "中央区間",
+        "latex": "b_2=\\gamma^2G^2\\delta^2(\\Delta-\\delta)"
+      },
+      {
+        "text": "合計",
+        "latex": "b=\\gamma^2G^2[2\\delta^3/3+\\delta^2(\\Delta-\\delta)]"
+      },
+      {
+        "text": "整理",
         "latex": "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
+      },
+      {
+        "text": "信号残存率",
+        "latex": "S/S_0=e^{-bADC}"
       }
     ],
     "figure": {
@@ -1462,7 +1488,7 @@
       "sim": 7,
       "why": "拡散感度を設定する",
       "conditions": "矩形PGSE・有効勾配",
-      "clinical": "勾配増加でb増加、TE制約に注意",
+      "clinical": "高b値は拡散コントラストを強調するがSNR低下、TE延長、ノイズフロアによるADC過小評価に注意。",
       "misconception": "bは勾配強度だけで決まらない",
       "quiz": {
         "q": "Gを2倍にすると？",
@@ -1782,7 +1808,8 @@
       "middle": "短TRのGREで背景を抑え、撮像範囲外から入る未飽和血液を高信号にする。",
       "related": [
         "mri-28",
-        "mri-77"
+        "mri-77",
+        "mri-80"
       ]
     }
   },
@@ -1909,7 +1936,8 @@
       "middle": "傾斜磁場は位置に比例する磁場差を作る。静止スピンは正負の等面積パルスを同じ位置で受けるため位相が相殺される。等速移動するスピンは後のパルスを異なる位置で受けるため位相が残る。実際には一次モーメントの異なる2取得の位相差を利用する。背景位相の完全相殺は理想条件であり、渦電流や加速度による誤差が残り得る。",
       "related": [
         "mri-47",
-        "mri-78"
+        "mri-78",
+        "mri-80"
       ]
     }
   },
@@ -1976,18 +2004,18 @@
     "title": "ASL・CBF",
     "formula": "CBF=6000λΔM e^(PLD/T₁b)/(2αM₀T₁b(1−e^(−τ/T₁b)))",
     "explanation": "標準的pCASL単一コンパートメントモデル。動脈血を内因性トレーサとして標識し、ラベル・コントロール差から灌流を推定。",
-    "example": "λはmL/g、時間は秒、αは標識効率、CBFはmL/100g/min。PLDは標識後待ち時間、τは標識時間。到達時間・モデル仮定に注意。",
-    "updated": "2026-12-09",
-    "status": "学習履歴を基に再構成・補足",
+    "example": "CBF 50 mL/100g/min、組織200gなら100 mL/min。PLD=1.8 s、血液T1=1.65 sならPLD中の標識差残存率33.6%。",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "source": "https://doi.org/10.1002/mrm.25197",
     "latex": [
       "CBF=\\frac{6000\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0 T_{1b}(1-e^{-\\tau/T_{1b}})}"
     ],
     "diagram": [
-      "動脈血を標識",
-      "待機",
-      "差分",
-      "灌流量"
+      "動脈血の水素核磁化を標識（τ）",
+      "標識終了後の待機（PLD）",
+      "Control−Labelで背景を相殺",
+      "灌流差分からCBFを推定"
     ],
     "steps": [
       {
@@ -2024,7 +2052,7 @@
         "mri-4",
         "mri-13"
       ],
-      "middle": "標準的pCASL単一コンパートメントモデル。動脈血を内因性トレーサとして標識し、ラベル・コントロール差から灌流を推定。",
+      "middle": "標準的pCASL単一コンパートメントモデル。動脈血を内因性トレーサとして標識し、ラベル・コントロール差から灌流を推定。 PLDは標識終了から収集開始まで、τは標識時間、ATTは標識面から組織への到達時間。PLD不足では組織CBF過小評価や血管内高信号が起こり得る。長すぎるPLDはT1減衰でSNRを低下させる。",
       "related": [
         "mri-28"
       ]
@@ -4021,10 +4049,10 @@
     "title": "FSEの再収束角・ETLとSAR上限",
     "formula": "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}",
     "explanation": "同一RF形状・時間・被写体・スライス数・TR。RFエネルギーは角度二乗。単一SE再収束成分sin²(α/2)とは別。SARは単位質量当たり吸収電力で総エネルギーとは別。",
-    "example": "TR3 s、N256、NEX2、ETL8/16、FA180/120°。時間192/96 s。120°エネルギー44.44%、単一SE再収束75%。90°基準総エネルギー33/29.44、SAR比0.8923。ETL倍増時上限127.28°。",
+    "example": "同一TR・RF形状・幅：90°励起＋180°×12と90°励起＋120°×24。再収束のみの比=8/9、励起込み=(90²+24×120²)/(90²+12×180²)=131/147=89.12%。理想撮像時間は半分。",
     "source": "https://doi.org/10.1002/jmri.24542",
-    "updated": "2026-12-09",
-    "status": "第5日目の直接参照可能な解説から追加",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "latex": [
       "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}"
     ],
@@ -4171,22 +4199,46 @@
     "title": "SSFP・bSSFP：基礎演習",
     "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
     "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
-    "example": "GE FIESTA、Siemens TrueFISP、Philips balanced FFE、Canon True SSFP（出題時の表記）。 90°、T1/T2=4000/2000 msのCSFは33.3%、1500/200 msの血液は11.8%、1000/40 msの筋肉は3.85%（同一M0、説明用）。模式図：SPGR RF→横磁化抑制→RF、bSSFP RF→横磁化保持→RF。",
+    "example": "TR=4 ms、FA=90°、短TR近似：CSF T1/T2=4000/2000 ms →33.33%、白質800/80→9.09%、筋1200/40→3.23%。同一M0。",
     "source": "https://doi.org/10.1007/s00330-003-1957-x",
-    "updated": "2026-12-09",
-    "status": "解説収録",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "latex": [
       "\\int_0^{TR}G_i(t)dt=0\\quad(i=x,y,z)",
       "S\\approx M_0\\frac{\\sin\\alpha}{1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)}"
     ],
     "steps": [
       {
-        "text": "傾斜磁場による位相",
-        "latex": "\\phi=\\gamma x\\int_0^{TR}G_x(t)dt=0"
+        "text": "E1、E2を定義",
+        "latex": "E_i=e^{-TR/T_i}"
       },
       {
-        "text": "定常信号（TE=TR/2）",
-        "latex": "S=\\frac{M_0\\sqrt{E_2}(1-E_1)\\sin\\alpha}{1-E_1E_2+(E_2-E_1)\\cos\\alpha}"
+        "text": "RF直前をy,z、直後をu,vとする",
+        "latex": "u=y\\cos\\alpha+z\\sin\\alpha,\\quad v=-y\\sin\\alpha+z\\cos\\alpha"
+      },
+      {
+        "text": "次のRF座標系は180度反転。定常状態",
+        "latex": "y=-E_2u,\\quad z=E_1v+M_0(1-E_1)"
+      },
+      {
+        "text": "代入して整理",
+        "latex": "u(1+E_2\\cos\\alpha)=z\\sin\\alpha"
+      },
+      {
+        "text": "縦磁化の式",
+        "latex": "z(1-E_1\\cos\\alpha)=E_1E_2u\\sin\\alpha+M_0(1-E_1)"
+      },
+      {
+        "text": "両辺にsinαを掛けてzを消去",
+        "latex": "u[(1+E_2\\cos\\alpha)(1-E_1\\cos\\alpha)-E_1E_2\\sin^2\\alpha]=M_0(1-E_1)\\sin\\alpha"
+      },
+      {
+        "text": "三角恒等式で整理",
+        "latex": "u=\\frac{M_0(1-E_1)\\sin\\alpha}{1-E_1E_2+(E_2-E_1)\\cos\\alpha}"
+      },
+      {
+        "text": "TE=TR/2の減衰",
+        "latex": "S=\\sqrt{E_2}u"
       },
       {
         "text": "短TR近似",
@@ -4201,8 +4253,8 @@
         "latex": "S\\approx M_0\\sin\\alpha/[1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)]"
       },
       {
-        "text": "フリップ角90°の場合",
-        "latex": "S/M_0=T_2/(T_1+T_2)"
+        "text": "90度の短TR近似",
+        "latex": "S/M_0\\approx T_2/(T_1+T_2)"
       }
     ],
     "symbols": {
@@ -4231,7 +4283,7 @@
       "intro": "横磁化を残したままRFを繰り返し、傾斜磁場を平衡化して信号を得ます。",
       "goal": "SSFP・bSSFP：基礎演習の基本原理を理解する",
       "why": "bSSFP信号を理解する",
-      "conditions": "定常状態・共鳴・平衡勾配",
+      "conditions": "静止スピン、共鳴、理想瞬時RF、0/180°交互位相、三軸平衡、定常状態、TE=TR/2。短TR近似はTR≪T1,T2。",
       "clinical": "高いT2/T1の組織が明るくなりやすい",
       "misconception": "勾配平衡は流速補償を保証しない",
       "quiz": {
@@ -4244,7 +4296,8 @@
       ],
       "middle": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
       "related": [
-        "mri-76"
+        "mri-76",
+        "mri-79"
       ]
     }
   },
@@ -4738,7 +4791,9 @@
         "mri-38"
       ],
       "middle": "y軸回転後の横磁化を再収束・非再収束の数学的成分に分解する。別々のプロトン集団ではない。縦磁化成分は後続RFで刺激エコーに寄与し得る。",
-      "related": []
+      "related": [
+        "mri-79"
+      ]
     }
   },
   {
@@ -5018,7 +5073,7 @@
       "\\Delta f_n=(2n+1)/(2TR),\\quad \\Delta f_{\\rm band}=1/TR"
     ],
     "explanation": "通常の0/180°交互RF位相、一定離調、定常状態の信号低下帯域。180°フリップ角の再収束とは異なる。シミング、TR短縮、中心周波数調整、位相サイクル合成で軽減。帯域幅拡大はTR短縮を可能にするがSNR低下。",
-    "example": "TR4 ms、50 Hzで72°=1.257 rad、最初の帯域±125 Hz、間隔250 Hz。TR2 msで±250 Hz、間隔500 Hz。模式図：低下帯域 −375｜−125｜125｜375 Hz。",
+    "example": "TR=5 ms、離調80 Hz →2.513 rad=144°。最寄りバンド中心±100 Hz、間隔200 Hz。TR=2.5 msなら±200 Hz、間隔400 Hz。",
     "source": "https://doi.org/10.1007/s00330-003-1957-x",
     "steps": [
       {
@@ -5040,6 +5095,14 @@
       {
         "text": "隣接差",
         "latex": "\\Delta f_{n+1}-\\Delta f_n=1/TR"
+      },
+      {
+        "text": "バンド中心の信号",
+        "latex": "S_{\\rm band}=\\frac{M_0\\sqrt{E_2}(1-E_1)\\sin\\alpha}{1+E_1E_2-(E_1+E_2)\\cos\\alpha}"
+      },
+      {
+        "text": "90度での共鳴信号との比",
+        "latex": "S_{\\rm band}/S_{\\rm on}=(1-E_1E_2)/(1+E_1E_2)"
       }
     ],
     "symbols": {
@@ -5048,8 +5111,8 @@
       "Δφ": "rad（度数式では°）",
       "n": "整数"
     },
-    "updated": "2026-12-09",
-    "status": "学習解説から収録",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "diagram": [
       "離調位相",
       "周期的信号低下",
@@ -5066,7 +5129,7 @@
       "goal": "bSSFPのバンディングと周波数周期の基本原理を理解する",
       "why": "bSSFPの帯状偽像を理解する",
       "conditions": "標準交互RF位相・定常状態",
-      "clinical": "短TRやシムで改善",
+      "clinical": "TR短縮、B0シミング、中心周波数調整、位相サイクル合成。合成は撮像時間増加に注意。",
       "misconception": "勾配平衡でB0離調が消えるわけではない",
       "quiz": {
         "q": "TR半分なら帯間隔は？",
@@ -5251,6 +5314,173 @@
       ],
       "middle": "演習：静止スピンと移動スピンの双極性勾配による位相差、VENC100 cm/sで速度50および150 cm/sの位相、位相折返し、高VENCと低速精度、断面積0.5 cm²・平均速度40 cm/sの流量を考える。一定速度、単方向、位相差の校正済みモデル。",
       "related": []
+    }
+  },
+  {
+    "id": "mri-79",
+    "category": "RF・安全",
+    "title": "RF回転行列と磁化の大きさの保存",
+    "formula": "My′=My cosα+Mz sinα； Mz′=−My sinα+Mz cosα",
+    "explanation": "x軸周り、+zから+yへの回転を正とする。理想RFは磁化の向きを変えるが大きさは保存する。加法定理から回転行列を導出できる。",
+    "example": "My=40、Mz=80：90°で(80,−40)、180°で(−40,−80)。大きさはいずれも√8000=89.44。",
+    "source": "Bernstein et al., Handbook of MRI Pulse Sequences (2004); Weigel, https://doi.org/10.1002/jmri.24619",
+    "updated": "2026-12-10",
+    "status": "学習内容から新規登録・理論モデル",
+    "latex": [
+      "|\\mathbf M'|=|\\mathbf M|"
+    ],
+    "steps": [
+      {
+        "text": "回転前",
+        "latex": "M_y=M\\sin\\theta,\\quad M_z=M\\cos\\theta"
+      },
+      {
+        "text": "加法定理",
+        "latex": "M_y'=M\\sin(\\theta+\\alpha)=M_y\\cos\\alpha+M_z\\sin\\alpha"
+      },
+      {
+        "text": "縦成分",
+        "latex": "M_z'=M\\cos(\\theta+\\alpha)=M_z\\cos\\alpha-M_y\\sin\\alpha"
+      },
+      {
+        "text": "行列表示",
+        "latex": "\\begin{pmatrix}M_y'\\\\M_z'\\end{pmatrix}=\\begin{pmatrix}\\cos\\alpha&\\sin\\alpha\\\\-\\sin\\alpha&\\cos\\alpha\\end{pmatrix}\\begin{pmatrix}M_y\\\\M_z\\end{pmatrix}"
+      },
+      {
+        "text": "二乗和で交差項が相殺",
+        "latex": "M_y'^2+M_z'^2=(M_y^2+M_z^2)(\\cos^2\\alpha+\\sin^2\\alpha)"
+      },
+      {
+        "text": "大きさの保存",
+        "latex": "|\\mathbf M'|=|\\mathbf M|"
+      }
+    ],
+    "symbols": {
+      "My": "横磁化成分（A/m）",
+      "Mz": "縦磁化成分（A/m）",
+      "α": "回転角（rad）"
+    },
+    "diagram": [
+      "縦・横成分に分解",
+      "同じ角度だけ回転",
+      "各軸成分を合計",
+      "二乗和は保存"
+    ],
+    "figure": {
+      "title": "RFによる磁化の回転",
+      "x": "横磁化",
+      "y": "縦磁化",
+      "kind": "rotation"
+    },
+    "learning": {
+      "intro": "磁化を矢印と考えると、RFは矢印の向きを変えます。",
+      "goal": "回転行列を加法定理から導く",
+      "why": "RFと緩和を区別する",
+      "conditions": "瞬時RF、緩和無視、指定符号規約",
+      "clinical": "bSSFPやFSEの磁化計算",
+      "misconception": "各成分の変化は全磁化の大きさの変化を意味しない",
+      "quiz": {
+        "q": "90°で(40,80)は？",
+        "a": "(80,−40)、大きさ89.44"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "related": [
+        "mri-64",
+        "mri-71"
+      ],
+      "middle": "加法定理で各成分を求め、直交行列の性質でノルム保存を示す。"
+    }
+  },
+  {
+    "id": "mri-80",
+    "category": "RF・安全",
+    "title": "傾斜磁場の高次モーメントと時間的重心",
+    "formula": "Mn=∫tⁿG(t)dt； φ=γ(x₀M₀+vM₁+aM₂/2)",
+    "explanation": "0次は位置、1次は速度、2次は加速度に対応。矩形パルスの時間重心tcと幅wを使うとM2=A(tc²+w²/12)。",
+    "example": "+10,−20,+10 mT/mを各1ms：M0=0、M1=5−30+25=0、M2=(10−140+190)/3=20 mT·ms³/m。静止・等速運動は再収束する。",
+    "source": "Bernstein et al., Handbook of MRI Pulse Sequences (2004), Gradient Moment Nulling; https://mriquestions.com/flow-compensation.html",
+    "updated": "2026-12-10",
+    "status": "学習内容から新規登録・理論モデル",
+    "latex": [
+      "M_n=\\int t^nG(t)dt",
+      "M_2=A(t_c^2+w^2/12)"
+    ],
+    "steps": [
+      {
+        "text": "運動モデル",
+        "latex": "x(t)=x_0+vt+at^2/2"
+      },
+      {
+        "text": "位相積分",
+        "latex": "\\phi=\\gamma\\int G(t)x(t)dt"
+      },
+      {
+        "text": "モーメント定義",
+        "latex": "M_n=\\int t^nG(t)dt"
+      },
+      {
+        "text": "位相の分離",
+        "latex": "\\phi=\\gamma(x_0M_0+vM_1+aM_2/2)"
+      },
+      {
+        "text": "矩形パルスでt=tc+u",
+        "latex": "M_2=G\\int_{-w/2}^{w/2}(t_c^2+2t_cu+u^2)du"
+      },
+      {
+        "text": "奇関数項はゼロ",
+        "latex": "M_2=G(wt_c^2+w^3/12)"
+      },
+      {
+        "text": "面積A=Gw",
+        "latex": "M_2=A(t_c^2+w^2/12)"
+      },
+      {
+        "text": "三パルスの計算",
+        "latex": "M_2=10(0.5)^2-20(1.5)^2+10(2.5)^2=20"
+      }
+    ],
+    "symbols": {
+      "G": "傾斜磁場（T/m）",
+      "t": "時間（s）",
+      "A": "勾配面積（T·s/m）",
+      "Mn": "n次モーメント（T·s^(n+1)/m）",
+      "v": "速度（m/s）",
+      "a": "加速度（m/s²）"
+    },
+    "diagram": [
+      "勾配波形を時間で重み付け",
+      "0次・1次・2次を積分",
+      "位置・速度・加速度の位相を分離",
+      "M0=M1=0なら等速補正"
+    ],
+    "figure": {
+      "title": "勾配モーメントの概念",
+      "x": "時間",
+      "y": "実効勾配",
+      "kind": "bipolar"
+    },
+    "learning": {
+      "intro": "勾配の面積だけでなく印加時刻も位相に影響します。",
+      "goal": "高次モーメントと血流補正を理解する",
+      "why": "TOFの血流信号低下を理解する",
+      "conditions": "一次元・一定加速度・実効勾配。三軸補正は各軸独立。",
+      "clinical": "乱流や加速度は一次補正で完全には消えない",
+      "misconception": "M0=0だけでは等速補正にならない",
+      "quiz": {
+        "q": "M0=M1=0なら等速血流の残留勾配位相は？",
+        "a": "0"
+      },
+      "prerequisites": [
+        "mri-14",
+        "mri-27"
+      ],
+      "related": [
+        "mri-26",
+        "mri-64"
+      ],
+      "middle": "時間重心はM1/M0（M0≠0）。同幅矩形で総面積0なら二次補正項は相殺。"
     }
   }
 ]
