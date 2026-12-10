@@ -4,40 +4,94 @@
     "category": "基礎物理",
     "title": "ラーモア周波数",
     "formula": "ω₀ = γB₀； f₀ = γB₀/(2π)",
-    "explanation": "磁気モーメントに働くトルク dμ/dt = γμ×B から歳差運動が生じる。γは角周波数単位 rad/s/T。",
-    "example": "水素では γ/(2π)≈42.58 MHz/T。3 Tで127.74 MHz。",
-    "updated": "2026-12-09",
-    "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "explanation": "トルクとは角運動量を変化させる作用で、力そのものではない。磁気双極子のトルクは τ=μ×B。角運動量Jの運動方程式は dJ/dt=τ。陽子では磁気モーメントμ=γJなので、γ一定なら dμ/dt=γ dJ/dt=γμ×B が得られる。トルクはμとBの両方に垂直であり、理想的な一様静磁場中では磁気モーメントの大きさと縦成分は変化せず、横成分だけが回転する。これは古典的ベクトル模型（量子力学では期待値の運動）であり、陽子が文字通り回転する小球という意味ではない。",
+    "example": "陽子γ/(2π)≈42.577 MHz/T。1.5 Tで63.87 MHz、3 Tで127.73 MHz。3 Tの周期は約7.83 ns。μとBの角度90°でトルク最大、0°または180°でゼロ。",
+    "updated": "2026-12-10",
+    "status": "トルクからの導出を18段階に拡充・古典模型と固有スピンを区別",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; Bernstein et al., Handbook of MRI Pulse Sequences (2004), basic spin physics; Bloch, Nuclear Induction, https://doi.org/10.1103/PhysRev.70.460",
     "latex": [
       "\\omega_0=\\gamma B_0,\\quad f_0=\\frac{\\gamma B_0}{2\\pi}"
     ],
     "steps": [
       {
-        "text": "トルクの運動方程式",
-        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\mu\\times\\mathbf B"
+        "text": "力によるトルクの定義（位置ベクトルrと力Fの外積）",
+        "latex": "\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F,\\quad |\\boldsymbol\\tau|=rF\\sin\\theta"
       },
       {
-        "text": "Bをz方向に置き成分に分解",
-        "latex": "\\dot\\mu_x=\\gamma B_0\\mu_y,\\quad\\dot\\mu_y=-\\gamma B_0\\mu_x"
+        "text": "角運動量の定義（古典的な点粒子の例。陽子のスピンは固有角運動量）",
+        "latex": "\\mathbf J=\\mathbf r\\times\\mathbf p"
       },
       {
-        "text": "第一式を再微分",
+        "text": "時間微分する。p=mv、F=dp/dt、vとpは平行",
+        "latex": "\\frac{d\\mathbf J}{dt}=\\mathbf v\\times\\mathbf p+\\mathbf r\\times\\frac{d\\mathbf p}{dt}=\\mathbf r\\times\\mathbf F=\\boldsymbol\\tau"
+      },
+      {
+        "text": "磁気双極子のポテンシャルエネルギー。θはμとBの角度",
+        "latex": "U=-\\boldsymbol\\mu\\cdot\\mathbf B=-\\mu B\\cos\\theta"
+      },
+      {
+        "text": "角度を増やす向きのトルク成分はエネルギーの負の微分",
+        "latex": "\\tau_\\theta=-\\frac{dU}{d\\theta}=-\\mu B\\sin\\theta"
+      },
+      {
+        "text": "ベクトルとしての磁気トルク。右ねじの向き",
+        "latex": "\\boldsymbol\\tau=\\boldsymbol\\mu\\times\\mathbf B,\\quad |\\boldsymbol\\tau|=\\mu B\\sin\\theta"
+      },
+      {
+        "text": "陽子の磁気モーメントは固有角運動量に比例",
+        "latex": "\\boldsymbol\\mu=\\gamma\\mathbf J"
+      },
+      {
+        "text": "γは一定なので時間微分",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\frac{d\\mathbf J}{dt}"
+      },
+      {
+        "text": "角運動量の運動方程式と磁気トルクを代入",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\tau=\\gamma\\boldsymbol\\mu\\times\\mathbf B"
+      },
+      {
+        "text": "大きさの二乗を微分。外積はμに垂直なので内積はゼロ",
+        "latex": "\\frac{d|\\boldsymbol\\mu|^2}{dt}=2\\gamma\\boldsymbol\\mu\\cdot(\\boldsymbol\\mu\\times\\mathbf B)=0"
+      },
+      {
+        "text": "静磁場を+z方向に設定",
+        "latex": "\\mathbf B=(0,0,B_0),\\quad\\boldsymbol\\mu=(\\mu_x,\\mu_y,\\mu_z)"
+      },
+      {
+        "text": "外積を成分に展開",
+        "latex": "\\boldsymbol\\mu\\times\\mathbf B=(B_0\\mu_y,-B_0\\mu_x,0)"
+      },
+      {
+        "text": "各成分の微分方程式",
+        "latex": "\\dot\\mu_x=\\gamma B_0\\mu_y,\\quad\\dot\\mu_y=-\\gamma B_0\\mu_x,\\quad\\dot\\mu_z=0"
+      },
+      {
+        "text": "x成分を再微分しyの式を代入",
         "latex": "\\ddot\\mu_x=\\gamma B_0\\dot\\mu_y=-(\\gamma B_0)^2\\mu_x"
       },
       {
-        "text": "調和振動の角周波数の大きさ",
-        "latex": "\\omega_0=|\\gamma|B_0"
+        "text": "単振動の標準形と比較",
+        "latex": "\\ddot\\mu_x+\\omega_0^2\\mu_x=0,\\quad\\omega_0=|\\gamma|B_0"
       },
       {
-        "text": "一周期は2π rad",
-        "latex": "f_0=\\omega_0/(2\\pi)"
+        "text": "陽子γ>0、初期横磁化が+xの場合の解",
+        "latex": "\\mu_x=\\mu_\\perp\\cos(\\omega_0t),\\quad\\mu_y=-\\mu_\\perp\\sin(\\omega_0t)"
+      },
+      {
+        "text": "回転角速度ベクトルは−γB。周波数は正の大きさ",
+        "latex": "\\boldsymbol\\omega=-\\gamma\\mathbf B,\\quad f_0=\\frac{|\\gamma|B_0}{2\\pi}"
+      },
+      {
+        "text": "単位確認",
+        "latex": "(\\mathrm{rad/s/T})\\times\\mathrm T=\\mathrm{rad/s},\\quad f_0\\,[\\mathrm{Hz}]"
       }
     ],
     "diagram": [
-      "静磁場 B₀：上向き",
-      "磁気モーメントが傾く → トルクが作用",
-      "磁場の周囲を歳差運動"
+      "磁気モーメントμと静磁場B₀が傾いている",
+      "外積μ×B₀で垂直方向のトルクが生じる",
+      "角運動量Jの方向が変わる（dJ/dt=τ）",
+      "μ=γJなので磁気モーメントの方向も変わる",
+      "縦成分と大きさを保って横成分が歳差運動"
     ],
     "figure": {
       "title": "歳差運動",
@@ -49,12 +103,12 @@
       "intro": "磁場の中で水素の磁気モーメントはコマのように回ります。磁場が強いほど回転が速くなります。",
       "goal": "ラーモア周波数の基本原理を理解する",
       "why": "共鳴周波数を合わせて水素を励起・受信するため。",
-      "conditions": "磁場が一様で、陽子の磁気回転比を使用する。",
+      "conditions": "一様で時間一定の静磁場、γ一定、緩和・RF・相互作用を無視。周波数は正の大きさとして定義。",
       "clinical": "3Tでは約127.7 MHz。中心周波数の調整や脂肪抑制に関係する。",
       "misconception": "磁場が強いほど歳差周波数は高いが、磁化が必ず速く緩和するわけではない。",
       "quiz": {
-        "q": "1.5Tの陽子の周波数は？",
-        "a": "42.577×1.5＝63.87 MHz。"
+        "q": "磁気モーメントと静磁場が平行ならトルクは？ また横成分がある場合、トルクは磁気モーメントの大きさを変えるか？",
+        "a": "平行なら0。横成分があってもトルクはμに垂直なので大きさは保存される。"
       },
       "prerequisites": [],
       "related": [
@@ -63,13 +117,23 @@
         "mri-7",
         "mri-14",
         "mri-16"
-      ]
+      ],
+      "middle": "磁気モーメントμと角運動量Jはμ=γJで結ばれる。磁場中のエネルギーU=−μ·Bからトルクτ=μ×Bが生じ、dJ/dt=τに代入すると歳差運動方程式になる。トルクは磁気モーメントに垂直なので大きさを変えず、方向だけを変える。陽子ではγ>0、Bが+zなら+xから−yへ回る。"
     },
     "symbols": {
       "f_0": "歳差周波数（Hz）",
       "γ": "磁気回転比（rad/s/T）",
       "B_0": "静磁場（T）",
-      "ω_0": "角周波数（rad/s）"
+      "ω_0": "角周波数（rad/s）",
+      "τ": "トルク（N·m）",
+      "μ": "磁気モーメント（A·m² = J/T）",
+      "J": "角運動量（kg·m²/s = J·s）",
+      "U": "ポテンシャルエネルギー（J）",
+      "θ": "磁気モーメントと磁場の角度（rad）",
+      "r": "位置・腕の長さ（m）",
+      "F": "力（N）",
+      "p": "運動量（kg·m/s）",
+      "μx, μy, μz": "磁気モーメントの各成分（A·m²）"
     }
   },
   {
