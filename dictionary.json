@@ -609,11 +609,11 @@
     "category": "RF・安全",
     "title": "SAR",
     "formula": "SAR = σE_rms²/ρ",
-    "explanation": "電場によるジュール熱の単位質量当たり吸収電力。σはS/m、ρはkg/m³。条件を固定した近似でSAR∝B₀²、RF振幅²。",
+    "explanation": "電場によるジュール熱の単位質量当たり吸収電力。σはS/m、ρはkg/m³。条件を固定した近似でSAR∝B₀²、RF振幅²。 同じコイル・負荷・矩形RF形状を仮定すると吸収エネルギーはRF振幅の二乗の時間積分に比例する。TR半減で単位時間当たりのRF回数が倍増する。",
     "example": "1.5 T→3 Tで単純近似4倍だが実測はコイル・体格・パルス等に依存。3.2 W/kgは頭部平均SARの代表的上限であり全身値とは区別。",
-    "updated": "2026-12-09",
+    "updated": "2026-12-12",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1002/mrm.10659",
     "latex": [
       "\\mathrm{SAR}=\\frac{\\sigma E_{\\rm rms}^2}{\\rho}"
     ],
@@ -642,6 +642,18 @@
       {
         "text": "単位",
         "latex": "[SAR]=(\\mathrm{W/m^3})/(\\mathrm{kg/m^3})=\\mathrm{W/kg}"
+      },
+      {
+        "text": "矩形RFの角度と相対エネルギー",
+        "latex": "\\alpha=\\gamma B_1\\tau,\\quad E_{RF}\\propto B_1^2\\tau=\\alpha^2/(\\gamma^2\\tau)"
+      },
+      {
+        "text": "同一RF列を繰り返す平均SAR",
+        "latex": "\\mathrm{SAR}=E_{abs}/(m\\,TR)"
+      },
+      {
+        "text": "90度1回と同じ幅の180度8回",
+        "latex": "E_{rel}=1+8\\times4=33"
       }
     ],
     "figure": {
@@ -674,7 +686,10 @@
       "SAR": "比吸収率（W/kg）",
       "σ": "導電率（S/m）",
       "E_{rms}": "電場実効値（V/m）",
-      "ρ": "質量密度（kg/m³）"
+      "ρ": "質量密度（kg/m³）",
+      "E_abs": "1 TR当たり吸収エネルギー（J）",
+      "m": "質量（kg）",
+      "τ": "RF幅（s）"
     }
   },
   {
@@ -973,11 +988,11 @@
     "category": "シーケンス",
     "title": "反転回復・FLAIR・STIR",
     "formula": "Mz=M₀(1−2e^(−TI/T₁))； TInull=T₁ ln2",
-    "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。",
+    "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。 STIRはShort TI Inversion Recovery。造影によるT1短縮は濃度と縦緩和能の近似式で表せる。脂肪T1=280 msならTI=194.08 ms。造影病変が同じT1に近づくと抑制される。",
     "example": "T₁=4000 msならTI≈2773 ms。FLAIRは主に脳脊髄液、STIRは短T₁の脂肪を抑制。有限TRや読み出しにより最適TIは変化。",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1148/rg.341135130 ; https://doi.org/10.3174/ajnr.A5528",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1148/rg.341135130 ; https://doi.org/10.3174/ajnr.A5528 ; https://doi.org/10.1148/radiographics.19.2.g99mr03373",
     "latex": [
       "M_z=M_0(1-2e^{-TI/T_1})",
       "TI_{\\rm null}=T_1\\ln 2",
@@ -1011,6 +1026,14 @@
       {
         "text": "脂肪T1=250msのnull",
         "latex": "TI=250\\ln2=173.2868\\ \\mathrm{ms}"
+      },
+      {
+        "text": "縦緩和率の濃度依存",
+        "latex": "1/T_1=1/T_{1,0}+r_1C"
+      },
+      {
+        "text": "脂肪のnull",
+        "latex": "TI=280\\ln2=194.08\\,\\mathrm{ms}"
       }
     ],
     "diagram": [
@@ -1053,7 +1076,9 @@
       "Mz": "縦磁化",
       "TI": "反転から励起まで ms",
       "TE": "励起からエコーまで ms",
-      "T1,T2": "緩和時間 ms"
+      "T1,T2": "緩和時間 ms",
+      "r_1": "縦緩和能（L/mmol/s）",
+      "C": "造影剤濃度（mmol/L）"
     }
   },
   {
@@ -1501,11 +1526,11 @@
     "category": "DWI",
     "title": "b値",
     "formula": "b=γ²G²δ²(Δ−δ/3)",
-    "explanation": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。",
+    "explanation": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。 自由なガウス拡散では平均位相がゼロでも位相分散が残る。平衡化された有効勾配では部分積分により位相は−∫q dxとなる。独立なブラウン運動増分の分散を加算するとqの二乗が現れる。",
     "example": "G=30 mT/m、δ=20 ms、Δ=40 ms → b=858.8 s/mm²（概算）。Gを2倍で4倍、δとΔを同時に2倍で8倍。b=1000、ADC=0.0008 mm²/sならS/S0=e^−0.8=44.93%。",
-    "updated": "2026-12-10",
+    "updated": "2026-12-12",
     "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
-    "source": "https://doi.org/10.1063/1.1695690",
+    "source": "https://doi.org/10.1063/1.1695690 ; https://doi.org/10.1103/PhysRev.104.563",
     "latex": [
       "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
     ],
@@ -1554,6 +1579,18 @@
       {
         "text": "信号残存率",
         "latex": "S/S_0=e^{-bADC}"
+      },
+      {
+        "text": "ブラウン運動の増分",
+        "latex": "\\langle dx\\rangle=0,\\quad\\langle(dx)^2\\rangle=2Ddt"
+      },
+      {
+        "text": "境界q(0)=q(TE)=0で部分積分",
+        "latex": "\\phi=\\int x\\,dq=-\\int q\\,dx"
+      },
+      {
+        "text": "位相分散とガウス特性関数",
+        "latex": "\\operatorname{Var}(\\phi)=2D\\int q^2dt,\\quad S/S_0=e^{-\\operatorname{Var}(\\phi)/2}=e^{-bD}"
       }
     ],
     "figure": {
@@ -1580,6 +1617,10 @@
       ],
       "middle": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。",
       "related": []
+    },
+    "symbols": {
+      "q": "波数（rad/m）",
+      "D": "拡散係数（m²/s）"
     }
   },
   {
@@ -2028,11 +2069,11 @@
     "category": "MRA・灌流",
     "title": "Silent MRA",
     "formula": "ASL系ラベリング＋超短TEの差分読出し（代表的構成）",
-    "explanation": "血液信号をラベル・コントロールの差で抽出し、静音性の高い読出しを利用する。具体的実装はメーカー・機種依存。",
+    "explanation": "血液信号をラベル・コントロールの差で抽出し、静音性の高い読出しを利用する。具体的実装はメーカー・機種依存。 GE Silent MRAの代表的構成は動脈スピン標識（ASL）と超短TE（UTE）の3D radial読み出し。短TEは磁化率による位相分散を軽減するがRF遮蔽やラベル到達の問題は残る。",
     "example": "TOFとは異なるコントラスト機構。無音や全症例で優位という意味ではない。",
-    "updated": "2026-12-09",
+    "updated": "2026-12-12",
     "status": "学習履歴を基に再構成・補足",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://pubmed.ncbi.nlm.nih.gov/?term=Silent+MRA+stent+assisted+coil+embolization",
     "diagram": [
       "ラベル撮像",
       "コントロール撮像",
@@ -2051,6 +2092,14 @@
       {
         "text": "式を整理",
         "latex": "S_C-S_L=S_{blood,C}-S_{blood,L}"
+      },
+      {
+        "text": "背景が同じと仮定した差分",
+        "latex": "S_C-S_L=S_{blood,C}-S_{blood,L}"
+      },
+      {
+        "text": "T2*のみの比較、T2*=2 ms",
+        "latex": "e^{-3/2}=0.2231,\\quad e^{-0.016/2}=0.9920"
       }
     ],
     "figure": {
@@ -2078,7 +2127,8 @@
       "related": [
         "mri-48"
       ]
-    }
+    },
+    "symbols": {}
   },
   {
     "id": "mri-29",
@@ -5160,9 +5210,9 @@
     "latex": [
       "\\Delta f_n=(2n+1)/(2TR),\\quad \\Delta f_{\\rm band}=1/TR"
     ],
-    "explanation": "通常の0/180°交互RF位相、一定離調、定常状態の信号低下帯域。180°フリップ角の再収束とは異なる。シミング、TR短縮、中心周波数調整、位相サイクル合成で軽減。帯域幅拡大はTR短縮を可能にするがSNR低下。",
+    "explanation": "通常の0/180°交互RF位相、一定離調、定常状態の信号低下帯域。180°フリップ角の再収束とは異なる。シミング、TR短縮、中心周波数調整、位相サイクル合成で軽減。帯域幅拡大はTR短縮を可能にするがSNR低下。 最初のバンドまでの距離と隣接バンド間隔は異なる。TR=4 msでは最初のバンドは±125 Hz、間隔250 Hz。TR=2 msでは±250 Hz、間隔500 Hz。",
     "example": "TR=5 ms、離調80 Hz →2.513 rad=144°。最寄りバンド中心±100 Hz、間隔200 Hz。TR=2.5 msなら±200 Hz、間隔400 Hz。",
-    "source": "https://doi.org/10.1007/s00330-003-1957-x",
+    "source": "https://doi.org/10.1007/s00330-003-1957-x ; https://doi.org/10.1002/jmri.24163",
     "steps": [
       {
         "text": "ラーモア離調",
@@ -5191,6 +5241,14 @@
       {
         "text": "90度での共鳴信号との比",
         "latex": "\\left.\\frac{S_{\\rm band}}{S_{\\rm on}}\\right|_{\\alpha=90^\\circ}=\\frac{1-E_1E_2}{1+E_1E_2}"
+      },
+      {
+        "text": "1 TRの離調位相",
+        "latex": "\\phi=2\\pi\\Delta f\\,TR"
+      },
+      {
+        "text": "隣接バンドの差",
+        "latex": "\\Delta f_{n+1}-\\Delta f_n=1/TR"
       }
     ],
     "symbols": {
@@ -5199,7 +5257,7 @@
       "Δφ": "rad（度数式では°）",
       "n": "整数"
     },
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
     "diagram": [
       "離調位相",
@@ -5576,11 +5634,11 @@
     "category": "DWI",
     "title": "急性期脳梗塞とDWI-FLAIR mismatch",
     "formula": "S_b=M_0e^{-TE/T_2}e^{-bADC}",
-    "explanation": "虚血によるATP低下、イオンポンプ障害、細胞膨化と微細構造変化によりADCが低下する。DWI高信号・ADC低信号は急性虚血を支持するが特異的ではない。DWI陽性かつFLAIRに明瞭な対応高信号がない場合は発症早期を示唆する。4.5時間以内の可能性を推定する指標であり、単独で発症時刻や治療適応を確定しない。",
+    "explanation": "虚血によるATP低下、イオンポンプ障害、細胞膨化と微細構造変化によりADCが低下する。DWI高信号・ADC低信号は急性虚血を支持するが特異的ではない。DWI陽性かつFLAIRに明瞭な対応高信号がない場合は発症早期を示唆する。4.5時間以内の可能性を推定する指標であり、単独で発症時刻や治療適応を確定しない。 ADC偽正常化は発症後およそ1〜2週間にADCが正常組織と同程度になる現象で、組織回復を意味しない。再灌流などで時期は変動する。T2延長によってDWI高信号が残ることがあり、T2シャインスルーとは異なる概念である。静脈性浮腫なども含め病変は混在し得る。",
     "example": "同一M0、TE80ms、b1000 s/mm²。正常T2=80ms、ADC=0.0008なら信号16.5%。浮腫T2=90ms、ADC=0.0004なら27.6%。説明用設定値。",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "status": "一般化した学習解説・理論モデル",
-    "source": "https://doi.org/10.1016/S1474-4422(11)70192-2 ; https://doi.org/10.1056/NEJMoa1804355",
+    "source": "https://doi.org/10.1016/S1474-4422(11)70192-2 ; https://doi.org/10.1056/NEJMoa1804355 ; https://www.ajnr.org/content/22/4/637",
     "latex": [
       "S_b=M_0e^{-TE/T_2}e^{-bADC}"
     ],
@@ -5606,6 +5664,14 @@
       {
         "text": "対数からADC",
         "latex": "ADC=-\\ln(S_b/S_0)/b"
+      },
+      {
+        "text": "正常ADC 0.8、急性期0.4（単位10⁻³ mm²/s）、b=1000の残存比",
+        "latex": "e^{-0.8}=0.449,\\quad e^{-0.4}=0.670"
+      },
+      {
+        "text": "T2延長とADC偽正常化は別の現象",
+        "latex": "S_b=C e^{-TE/T_2}e^{-bADC}"
       }
     ],
     "figure": {
@@ -5651,10 +5717,10 @@
     "latex": [
       "S_{\\rm SWI}=M P^n"
     ],
-    "explanation": "微小脳出血は過去の出血に伴うヘモジデリンなどの鉄沈着を反映することが多い。急性血腫のデオキシヘモグロビンも磁化率効果を持つ。GREでは静的磁場差による位相分散が残る。従来型SWIは3D GREの絶対値画像と背景位相を除いた位相マスクを組み合わせる。符号規約と処理は実装依存。ブルーミングにより低信号範囲は実寸より大きくなり得る。",
+    "explanation": "微小脳出血は過去の出血に伴うヘモジデリンなどの鉄沈着を反映することが多い。急性血腫のデオキシヘモグロビンも磁化率効果を持つ。GREでは静的磁場差による位相分散が残る。従来型SWIは3D GREの絶対値画像と背景位相を除いた位相マスクを組み合わせる。符号規約と処理は実装依存。ブルーミングにより低信号範囲は実寸より大きくなり得る。 正常静脈血の主な磁化率コントラスト源はデオキシヘモグロビンであり、慢性微小出血のヘモジデリンとは区別する。一定局所磁場差で位相変化はTEに比例する。従来型SWIの一例では負位相をマスク化して4回乗算する。",
     "example": "P=0.6、n=4なら0.1296M。位相差は一定離調50Hz、TE20msで2π rad（折り返し前）。",
-    "source": "https://doi.org/10.1002/mrm.20198 ; https://doi.org/10.1016/S1474-4422(09)70013-4",
-    "updated": "2026-12-11",
+    "source": "https://doi.org/10.1002/mrm.20198 ; https://doi.org/10.1016/S1474-4422(09)70013-4 ; https://doi.org/10.1002/mrm.20198",
+    "updated": "2026-12-12",
     "status": "一般化した学習解説・理論モデル",
     "diagram": [
       "3D GRE複素信号",
@@ -5686,6 +5752,18 @@
       {
         "text": "計算例",
         "latex": "0.6^4=0.1296"
+      },
+      {
+        "text": "局所磁場差と位相（符号規約による）",
+        "latex": "\\Delta\\phi=\\gamma\\Delta B\\,TE"
+      },
+      {
+        "text": "負位相を抑制する規約の例",
+        "latex": "P=1+\\phi/\\pi\\quad(-\\pi\\leq\\phi\\leq0),\\quad P=1\\quad(0<\\phi\\leq\\pi)"
+      },
+      {
+        "text": "マスク0.5の4乗",
+        "latex": "S_{SWI}/M=0.5^4=0.0625"
       }
     ],
     "figure": {
@@ -5724,6 +5802,83 @@
       "TE": "s",
       "γ": "rad/s/T",
       "Δφ": "rad"
+    }
+  },
+  {
+    "id": "mri-83",
+    "category": "DWI",
+    "title": "DTI・拡散テンソルと転置行列・MD・FA",
+    "formula": "ADC(g)=gᵀDg； MD=(λ₁+λ₂+λ₃)/3",
+    "explanation": "DTI（Diffusion Tensor Imaging）は方向依存の拡散を対称3×3テンソルで近似する。白質では軸索膜などの微細構造により線維方向の拡散が大きい傾向がある。gは単位列ベクトル、gᵀは行と列を入れ替えた行ベクトル。独立な6成分の推定には最低6つの線形独立な拡散エンコードと別途b=0画像が必要。実用上はより多方向を用いる。",
+    "example": "固有値1.5, 0.4, 0.4（×10⁻³ mm²/s）ならMD=0.767×10⁻³ mm²/s、FA≈0.686。",
+    "updated": "2026-12-12",
+    "status": "新規",
+    "source": "https://doi.org/10.1016/S0006-3495(94)80775-1 ; https://doi.org/10.1006/jmrb.1996.0086",
+    "latex": [
+      "ADC(\\mathbf g)=\\mathbf g^T\\mathbf D\\mathbf g",
+      "MD=\\frac{\\lambda_1+\\lambda_2+\\lambda_3}{3}",
+      "FA=\\sqrt{\\frac32\\frac{\\sum_i(\\lambda_i-MD)^2}{\\sum_i\\lambda_i^2}}"
+    ],
+    "steps": [
+      {
+        "text": "転置：3行1列を1行3列に変える",
+        "latex": "\\mathbf g=(g_x,g_y,g_z)^T,\\quad\\mathbf g^T=(g_x,g_y,g_z)"
+      },
+      {
+        "text": "対称テンソルの二次形式を展開",
+        "latex": "ADC=g_x^2D_{xx}+g_y^2D_{yy}+g_z^2D_{zz}+2g_xg_yD_{xy}+2g_xg_zD_{xz}+2g_yg_zD_{yz}"
+      },
+      {
+        "text": "信号から方向別ADCを求める",
+        "latex": "-\\ln(S_b/S_0)/b=\\mathbf g^T\\mathbf D\\mathbf g"
+      },
+      {
+        "text": "45度xy方向と軸方向の測定から非対角成分を求める例",
+        "latex": "D_{xy}=ADC_{xy}-(D_{xx}+D_{yy})/2"
+      },
+      {
+        "text": "固有値と固有ベクトル",
+        "latex": "\\mathbf D\\mathbf v_i=\\lambda_i\\mathbf v_i"
+      },
+      {
+        "text": "理想一方向拡散で分散比は2/3、FAを1にする正規化係数は3/2",
+        "latex": "\\frac{\\sum_i(\\lambda_i-MD)^2}{\\sum_i\\lambda_i^2}=\\frac23"
+      }
+    ],
+    "diagram": [
+      "方向別DWIとb=0画像",
+      "対数信号から方向別ADC",
+      "6成分の対称テンソルを推定",
+      "固有値・固有ベクトルを計算",
+      "MD・FA・主拡散方向を表示"
+    ],
+    "learning": {
+      "intro": "水の動きやすさを方向別に測り、拡散の楕円体を推定する。",
+      "goal": "転置と二次形式、MDとFAを理解する",
+      "why": "白質の方向依存性を定量化する",
+      "conditions": "単一ガウス拡散テンソル、十分なSNR、独立な方向、FAは非ゼロのテンソルを仮定。交差線維では単一テンソルに限界。",
+      "clinical": "FA低下は非特異的。トラクトグラフィは軸索の直接描出ではない。",
+      "misconception": "3軸だけでは非対角成分を求められない。",
+      "quiz": {
+        "q": "等方性と理想一方向拡散のFAは？",
+        "a": "それぞれ0と1。"
+      },
+      "prerequisites": [
+        "mri-20",
+        "mri-21"
+      ],
+      "related": [
+        "mri-79"
+      ],
+      "middle": "1×3、3×3、3×1の積は1×1のスカラーとなる。"
+    },
+    "symbols": {
+      "g": "単位方向ベクトル（無次元）",
+      "D": "拡散テンソル（mm²/s）",
+      "λ_i": "固有値（mm²/s）",
+      "MD": "平均拡散係数（mm²/s）",
+      "FA": "異方性比（無次元）",
+      "b": "拡散感度（s/mm²）"
     }
   }
 ]
