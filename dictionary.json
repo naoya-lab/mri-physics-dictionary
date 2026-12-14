@@ -2772,17 +2772,21 @@
     "title": "RF熱傷と温度上昇",
     "formula": "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}",
     "latex": [
-      "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}"
+      "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}",
+      "\\Phi_B=\\int_A\\mathbf B\\cdot d\\mathbf A=BA\\cos\\theta",
+      "\\mathcal E=-d\\Phi_B/dt",
+      "Q=RI_{rms}^2t"
     ],
-    "explanation": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。",
-    "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。",
-    "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety",
-    "updated": "2026-12-12",
+    "explanation": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。 RF熱傷は閉ループの誘導だけでなく電場結合や導体のアンテナ効果でも起こる。全身平均SARが基準内でも局所熱傷は起こり得る。",
+    "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。 50 Ω、実効電流0.2 A、60 sなら120 J。電流2倍で熱量4倍。",
+    "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "updated": "2026-12-15",
     "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
     "diagram": [
       "RF吸収",
       "熱エネルギー",
-      "温度上昇"
+      "温度上昇",
+      "磁場B→面法線との角θ→垂直成分B cosθ→磁束→誘導起電力"
     ],
     "steps": [
       {
@@ -2800,6 +2804,18 @@
       {
         "text": "代入・計算を続ける",
         "latex": "\\Delta T=SAR\\,t/c"
+      },
+      {
+        "text": "一様磁場と平面ループでは面法線との角度を用いる",
+        "latex": "\\Phi_B=BA\\cos\\theta"
+      },
+      {
+        "text": "正弦磁場、固定ループの誘導起電力",
+        "latex": "\\mathcal E=-AB_{max}\\omega\\cos\\theta\\cos(\\omega t)"
+      },
+      {
+        "text": "ジュール熱",
+        "latex": "Q=RI_{rms}^2t"
       }
     ],
     "figure": {
@@ -2828,10 +2844,19 @@
     "symbols": {
       "ΔT": "温度上昇（K、差は℃と同じ）",
       "SAR": "比吸収率（W/kg）",
-      "t": "時間（s）",
+      "t": "時間 s",
       "c": "比熱容量（J/kg/K）",
-      "E": "吸収エネルギー（J）",
-      "m": "質量（kg）"
+      "E": "誘導起電力 V",
+      "m": "質量（kg）",
+      "PhiB": "磁束 Wb",
+      "B": "磁束密度 T",
+      "Bmax": "磁束密度振幅 T",
+      "A": "面積 m²",
+      "theta": "磁場と面法線の角 rad",
+      "omega": "角周波数 rad/s",
+      "Q": "熱量 J",
+      "R": "抵抗 Ω",
+      "Irms": "実効電流 A"
     }
   },
   {
@@ -6673,6 +6698,475 @@
       "prerequisites": [
         "mri-4",
         "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-90",
+    "category": "MRI造影剤",
+    "title": "乳房DCE・TIC・Toftsモデル",
+    "explanation": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+    "formula": "\\frac{dC_t}{dt}=K^{trans}C_p-k_{ep}C_t",
+    "latex": [
+      "\\frac{dC_t}{dt}=K^{trans}C_p-k_{ep}C_t",
+      "k_{ep}=K^{trans}/v_e",
+      "C_t(t)=K^{trans}\\int_0^t C_p(u)e^{-k_{ep}(t-u)}du"
+    ],
+    "steps": [
+      {
+        "text": "積分因子を掛ける",
+        "latex": "\\frac{d}{dt}(e^{k_{ep}t}C_t)=K^{trans}e^{k_{ep}t}C_p"
+      },
+      {
+        "text": "初期濃度ゼロで積分",
+        "latex": "e^{k_{ep}t}C_t=K^{trans}\\int_0^t e^{k_{ep}u}C_p(u)du"
+      },
+      {
+        "text": "積分変数uに対してtは定数",
+        "latex": "C_t=K^{trans}\\int_0^t C_p(u)e^{-k_{ep}(t-u)}du"
+      }
+    ],
+    "symbols": {
+      "Ct": "組織濃度 mmol/L",
+      "Cp": "血漿濃度 mmol/L",
+      "Ktrans": "移行定数 min⁻¹",
+      "kep": "逆移行定数 min⁻¹",
+      "ve": "血管外細胞外容積分率 無次元",
+      "t": "時間 min",
+      "u": "積分変数 min"
+    },
+    "diagram": [
+      "血漿→細胞外液：Ktrans",
+      "細胞外液→血漿：kep",
+      "造影前→早期→遅延相：TIC"
+    ],
+    "example": "信号100→250→175なら早期増強150%、ピーク比低下30%。",
+    "source": "https://doi.org/10.1148/radiology.211.1.r99ap38101; https://pubmed.ncbi.nlm.nih.gov/10508281/",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+      "goal": "乳房DCE・TIC・Toftsモデルを説明できる",
+      "why": "脂肪抑制3D T1 GRE、差分、DWIを併用。体動による差分偽像に注意。",
+      "middle": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+      "conditions": "標準Toftsは血漿容積項を省略し初期濃度ゼロ。信号と濃度は非線形。",
+      "clinical": "脂肪抑制3D T1 GRE、差分、DWIを併用。体動による差分偽像に注意。",
+      "misconception": "造影剤は癌細胞に選択的に取り込まれるわけではない。",
+      "quiz": {
+        "q": "積分の外の指数を中へ移せる理由は？",
+        "a": "積分変数uに対しtが定数だから。"
+      },
+      "related": [
+        "mri-87",
+        "mri-11",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-11"
+      ]
+    }
+  },
+  {
+    "id": "mri-91",
+    "category": "臨床MRI",
+    "title": "心臓Cine・駆出率と時間分解能",
+    "explanation": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+    "formula": "SV=EDV-ESV",
+    "latex": [
+      "SV=EDV-ESV",
+      "EF=100\\frac{SV}{EDV}",
+      "CO=SV\\cdot HR",
+      "T_{acq}\\approx TR\\cdot VPS"
+    ],
+    "steps": [
+      {
+        "text": "拡張末期から収縮末期を引く",
+        "latex": "SV=150-60=90"
+      },
+      {
+        "text": "駆出率",
+        "latex": "EF=100\\times90/150=60"
+      },
+      {
+        "text": "心拍出量",
+        "latex": "CO=90\\times75/1000=6.75"
+      }
+    ],
+    "symbols": {
+      "SV": "一回拍出量 mL",
+      "EDV": "拡張末期容積 mL",
+      "ESV": "収縮末期容積 mL",
+      "EF": "駆出率 %",
+      "CO": "心拍出量 L/min（換算後）",
+      "HR": "心拍数 min⁻¹",
+      "TR": "繰返し時間 ms",
+      "VPS": "セグメント当たりビュー数",
+      "Tacq": "収集時間窓 ms"
+    },
+    "diagram": [
+      "R波→拡張末期→収縮末期→次のR波",
+      "EDV最大→ESV最小"
+    ],
+    "example": "HR75、RR800 ms、20再構成相なら相間隔40 ms。TR3 ms、VPS8なら収集窓24 ms。",
+    "source": "https://doi.org/10.1186/s12968-020-00607-1; https://doi.org/10.1186/s12968-020-00610-6",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+      "goal": "心臓Cine・駆出率と時間分解能を説明できる",
+      "why": "短軸Cineで心室容積、壁運動を評価。",
+      "middle": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+      "conditions": "単純なセグメント収集近似。再構成相間隔と実効時間分解能は別。",
+      "clinical": "短軸Cineで心室容積、壁運動を評価。",
+      "misconception": "相数を増やすだけで実効時間分解能が向上するとは限らない。",
+      "quiz": {
+        "q": "EDV150、ESV60のEFは？",
+        "a": "60%。"
+      },
+      "related": [
+        "mri-64",
+        "mri-76",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-64",
+        "mri-76"
+      ]
+    }
+  },
+  {
+    "id": "mri-92",
+    "category": "臨床MRI",
+    "title": "前立腺MRI・PI-RADSとEPI歪み",
+    "explanation": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+    "formula": "ADC=-\\ln(S_b/S_0)/b",
+    "latex": [
+      "ADC=-\\ln(S_b/S_0)/b",
+      "|\\Delta y|=|\\Delta f|\\,ESP\\,FOV_y/R"
+    ],
+    "steps": [
+      {
+        "text": "隣接kyライン位相差",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f\\,ESP"
+      },
+      {
+        "text": "画素ずれの大きさ",
+        "latex": "|\\Delta p|=|\\Delta f|\\,ESP\\,N_y/R"
+      },
+      {
+        "text": "画素寸法を掛ける",
+        "latex": "|\\Delta y|=|\\Delta p|FOV_y/N_y"
+      }
+    ],
+    "symbols": {
+      "ADC": "mm²/s",
+      "b": "s/mm²",
+      "Sb": "拡散強調信号",
+      "S0": "b=0信号",
+      "Deltaf": "周波数ずれ Hz",
+      "ESP": "実収集エコー間隔 s",
+      "Ny": "位相方向行列数",
+      "R": "加速率 無次元",
+      "FOVy": "位相FOV mm",
+      "Deltay": "位置ずれ mm",
+      "Deltap": "画素ずれ pixel",
+      "Deltaphi": "位相差 rad"
+    },
+    "diagram": [
+      "直腸ガス→局所B0変化→EPI位相誤差→前立腺変形"
+    ],
+    "example": "100 Hz、ESP0.8 ms、FOV256 mm、R2なら10.24 mm。",
+    "source": "https://doi.org/10.1016/j.eururo.2019.02.033; https://mriquestions.com/epi-distortion.html",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+      "goal": "前立腺MRI・PI-RADSとEPI歪みを説明できる",
+      "why": "シム、短ESP、PI、縮小FOV。T1は出血確認、DCEはPZで補助的。",
+      "middle": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+      "conditions": "実ESPを使用。実効ESPならRで再除算しない。",
+      "clinical": "シム、短ESP、PI、縮小FOV。T1は出血確認、DCEはPZで補助的。",
+      "misconception": "TE短縮だけで幾何学的歪みが減るとは限らない。",
+      "quiz": {
+        "q": "PZの主評価は？",
+        "a": "DWI/ADC。"
+      },
+      "related": [
+        "mri-20",
+        "mri-23",
+        "mri-58"
+      ],
+      "prerequisites": [
+        "mri-20",
+        "mri-23"
+      ]
+    }
+  },
+  {
+    "id": "mri-93",
+    "category": "臨床MRI",
+    "title": "肩関節MRI・腱板と撮像断面",
+    "explanation": "腱板は棘上筋、棘下筋、小円筋、肩甲下筋。斜位冠状断は棘上筋に沿い、斜位矢状断は概ね直交する。",
+    "formula": "\\Delta x=FOV_x/N_x",
+    "latex": [
+      "\\Delta x=FOV_x/N_x",
+      "V=\\Delta x\\Delta y\\Delta z",
+      "SNR\\propto V"
+    ],
+    "steps": [
+      {
+        "text": "FOV160から120 mm、行列320",
+        "latex": "\\Delta x=160/320=0.5\\;mm"
+      },
+      {
+        "text": "変更後",
+        "latex": "\\Delta x'=120/320=0.375\\;mm"
+      },
+      {
+        "text": "両面内方向を縮小",
+        "latex": "V'/V=(0.375/0.5)^2=0.5625"
+      }
+    ],
+    "symbols": {
+      "FOVx": "撮像視野 mm",
+      "Nx": "行列数",
+      "Deltax": "画素幅 mm",
+      "Deltay": "画素高さ mm",
+      "Deltaz": "厚さ mm",
+      "V": "ボクセル体積 mm³",
+      "SNR": "信号雑音比 無次元"
+    },
+    "diagram": [
+      "斜位冠状断：棘上筋長軸",
+      "斜位矢状断：筋萎縮・脂肪浸潤",
+      "軸位：肩甲下筋・上腕二頭筋腱"
+    ],
+    "example": "厚さ3 mmで体積0.75→0.421875 mm³。",
+    "source": "https://acsearch.acr.org/docs/3101482/Narrative/; https://pubmed.ncbi.nlm.nih.gov/8020238/",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "腱板は棘上筋、棘下筋、小円筋、肩甲下筋。斜位冠状断は棘上筋に沿い、斜位矢状断は概ね直交する。",
+      "goal": "肩関節MRI・腱板と撮像断面を説明できる",
+      "why": "PD/T2脂肪抑制で断裂、非脂肪抑制T1で脂肪浸潤。",
+      "middle": "腱板は棘上筋、棘下筋、小円筋、肩甲下筋。斜位冠状断は棘上筋に沿い、斜位矢状断は概ね直交する。",
+      "conditions": "他の撮像条件、コイル感度等が同じ場合のSNR近似。",
+      "clinical": "PD/T2脂肪抑制で断裂、非脂肪抑制T1で脂肪浸潤。",
+      "misconception": "短TEのマジックアングルを断裂と誤認しない。",
+      "quiz": {
+        "q": "腱板の4筋は？",
+        "a": "棘上筋、棘下筋、小円筋、肩甲下筋。"
+      },
+      "related": [
+        "mri-24",
+        "mri-45",
+        "mri-86"
+      ],
+      "prerequisites": [
+        "mri-24",
+        "mri-45"
+      ]
+    }
+  },
+  {
+    "id": "mri-94",
+    "category": "臨床MRI",
+    "title": "大腿骨頭壊死・double line sign",
+    "explanation": "T1で蛇行する低信号境界、T2で内側高信号と外側低信号の二重線を認めることがある。壊死中心の脂肪信号は残り得る。",
+    "formula": "TI_{null}=T_{1fat}\\ln2",
+    "latex": [
+      "TI_{null}=T_{1fat}\\ln2",
+      "S\\propto M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "脂肪T1 260 ms",
+        "latex": "TI=260\\ln2=180.22\\;ms"
+      },
+      {
+        "text": "浮腫T1 1200 ms",
+        "latex": "M_z/M_0=1-2e^{-180.22/1200}\\approx-0.721"
+      }
+    ],
+    "symbols": {
+      "TI": "反転時間 ms",
+      "T1fat": "脂肪T1 ms",
+      "T1": "縦緩和時間 ms",
+      "T2": "横緩和時間 ms",
+      "TE": "エコー時間 ms",
+      "M0": "平衡磁化 A/m",
+      "Mz": "縦磁化 A/m",
+      "S": "信号 任意単位"
+    },
+    "diagram": [
+      "正常脂肪髄→壊死境界の低信号帯",
+      "T2：内側高信号／外側低信号"
+    ],
+    "example": "浮腫の励起前縦磁化は約−72.1%、絶対値72.1%。",
+    "source": "https://acsearch.acr.org/docs/69420/Narrative/",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "T1で蛇行する低信号境界、T2で内側高信号と外側低信号の二重線を認めることがある。壊死中心の脂肪信号は残り得る。",
+      "goal": "大腿骨頭壊死・double line signを説明できる",
+      "why": "両側冠状断T1・STIR、必要に応じ矢状断・軸位。",
+      "middle": "T1で蛇行する低信号境界、T2で内側高信号と外側低信号の二重線を認めることがある。壊死中心の脂肪信号は残り得る。",
+      "conditions": "完全反転、十分なTRの理想モデル。二重線は全例にない。",
+      "clinical": "両側冠状断T1・STIR、必要に応じ矢状断・軸位。",
+      "misconception": "壊死中心が必ずT1低信号になるわけではない。",
+      "quiz": {
+        "q": "double line signの内側は？",
+        "a": "典型的には高信号。"
+      },
+      "related": [
+        "mri-13",
+        "mri-51",
+        "mri-86"
+      ],
+      "prerequisites": [
+        "mri-13",
+        "mri-51"
+      ]
+    }
+  },
+  {
+    "id": "mri-95",
+    "category": "臨床MRI",
+    "title": "婦人科MRI・子宮筋腫と腺筋症",
+    "explanation": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+    "formula": "S=S_0e^{-TE/T_2}",
+    "latex": [
+      "S=S_0e^{-TE/T_2}",
+      "TE_{opt}=\\frac{\\ln(T_{2b}/T_{2a})}{1/T_{2a}-1/T_{2b}}"
+    ],
+    "steps": [
+      {
+        "text": "信号差",
+        "latex": "C=e^{-TE/T_{2b}}-e^{-TE/T_{2a}}"
+      },
+      {
+        "text": "微分ゼロ",
+        "latex": "\\frac{e^{-TE/T_{2a}}}{T_{2a}}=\\frac{e^{-TE/T_{2b}}}{T_{2b}}"
+      },
+      {
+        "text": "対数を取って整理",
+        "latex": "TE(1/T_{2a}-1/T_{2b})=\\ln(T_{2b}/T_{2a})"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2a": "短いT2 ms",
+      "T2b": "長いT2 ms",
+      "C": "正規化信号差"
+    },
+    "diagram": [
+      "内膜高→JZ低→外筋層中間",
+      "T1高信号→脂肪抑制T1で血液と脂肪を鑑別"
+    ],
+    "example": "T2 40/150 ms、TE100 msで8.21%/51.34%、理想最適TE72.1 ms。",
+    "source": "https://doi.org/10.1007/s00330-017-5157-5; https://doi.org/10.1007/s13244-017-0576-z",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+      "goal": "婦人科MRI・子宮筋腫と腺筋症を説明できる",
+      "why": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。",
+      "middle": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+      "conditions": "等しい初期信号、一定雑音、単純T2減衰。",
+      "clinical": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。",
+      "misconception": "STIRは脂肪特異的ではなく短T1出血も抑制し得る。",
+      "quiz": {
+        "q": "脂肪と出血を鑑別する撮像は？",
+        "a": "脂肪抑制T1（CHESSまたはDixon等）。"
+      },
+      "related": [
+        "mri-25",
+        "mri-57",
+        "mri-13"
+      ],
+      "prerequisites": [
+        "mri-25",
+        "mri-57"
+      ]
+    }
+  },
+  {
+    "id": "mri-96",
+    "category": "位置情報・k空間",
+    "title": "Radial・Spiral・傾斜磁場方向とatan2",
+    "explanation": "傾斜磁場は空間的な磁束密度変化率。k-spaceの瞬間移動方向はGxとGyの合成方向であり、Spiralでは原点からの位置角とは異なる。",
+    "formula": "G_x=\\partial B_z/\\partial x",
+    "latex": [
+      "G_x=\\partial B_z/\\partial x",
+      "\\dot{\\mathbf{k}}=\\frac{\\gamma}{2\\pi}(G_x,G_y)",
+      "\\theta=\\operatorname{atan2}(G_y,G_x)",
+      "G=\\sqrt{G_x^2+G_y^2}",
+      "SR=dG/dt"
+    ],
+    "steps": [
+      {
+        "text": "空間位相",
+        "latex": "\\phi(x,t)=\\gamma x\\int_0^t G_x(u)du"
+      },
+      {
+        "text": "空間周波数の定義",
+        "latex": "k_x=\\phi/(2\\pi x)"
+      },
+      {
+        "text": "時間微分",
+        "latex": "\\dot k_x=\\gamma G_x/(2\\pi)"
+      },
+      {
+        "text": "方向を求める",
+        "latex": "\\tan\\theta=G_y/G_x"
+      }
+    ],
+    "symbols": {
+      "Gx": "x傾斜磁場 T/m",
+      "Gy": "y傾斜磁場 T/m",
+      "G": "合成傾斜磁場 T/m",
+      "Bz": "磁束密度 T",
+      "x": "位置 m",
+      "gamma": "磁気回転比 rad/(s·T)",
+      "k": "空間周波数 cycles/m",
+      "theta": "方向角 rad",
+      "t": "時間 s",
+      "u": "積分変数 s",
+      "SR": "スルーレート T/(m·s)",
+      "phi": "位相 rad"
+    },
+    "diagram": [
+      "Gx横軸・Gy縦軸→合成ベクトル→x軸との角θ",
+      "Radial：一定方向の直線／Spiral：接線方向が連続変化",
+      "ADCオンの区間のみデータ収集"
+    ],
+    "example": "Gx20、Gy30 mT/mならθ56.31°、G36.06 mT/m。40 mT/mを0.2 msで立上げると200 T/m/s。",
+    "source": "https://mriquestions.com/k-space.html; https://mriquestions.com/radial-sampling.html; https://mriquestions.com/spiral-imaging.html",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "傾斜磁場は空間的な磁束密度変化率。k-spaceの瞬間移動方向はGxとGyの合成方向であり、Spiralでは原点からの位置角とは異なる。",
+      "goal": "Radial・Spiral・傾斜磁場方向とatan2を説明できる",
+      "why": "非直交軌道の再構成にはグリッディング等が必要。",
+      "middle": "傾斜磁場は空間的な磁束密度変化率。k-spaceの瞬間移動方向はGxとGyの合成方向であり、Spiralでは原点からの位置角とは異なる。",
+      "conditions": "理想線形傾斜磁場。再収束RFの位相反転は実効傾斜磁場で扱う。Gx=Gy=0では方向未定義。",
+      "clinical": "非直交軌道の再構成にはグリッディング等が必要。",
+      "misconception": "GはT/sではない。atan2は象限を区別する。",
+      "quiz": {
+        "q": "Gx−20、Gy20の角度は？",
+        "a": "135°。"
+      },
+      "related": [
+        "mri-14",
+        "mri-59",
+        "mri-80"
+      ],
+      "prerequisites": [
+        "mri-14",
+        "mri-59"
       ]
     }
   }
