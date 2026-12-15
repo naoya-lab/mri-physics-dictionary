@@ -2780,7 +2780,7 @@
     "explanation": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。 RF熱傷は閉ループの誘導だけでなく電場結合や導体のアンテナ効果でも起こる。全身平均SARが基準内でも局所熱傷は起こり得る。",
     "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。 50 Ω、実効電流0.2 A、60 sなら120 J。電流2倍で熱量4倍。",
     "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
     "diagram": [
       "RF吸収",
@@ -2816,6 +2816,10 @@
       {
         "text": "ジュール熱",
         "latex": "Q=RI_{rms}^2t"
+      },
+      {
+        "text": "積和公式は二項を含む。角度は面法線との空間角で固定。",
+        "latex": "\\cos\\theta\\cos(\\omega t)=\\tfrac12[\\cos(\\omega t+\\theta)+\\cos(\\omega t-\\theta)]"
       }
     ],
     "figure": {
@@ -7167,6 +7171,411 @@
       "prerequisites": [
         "mri-14",
         "mri-59"
+      ]
+    }
+  },
+  {
+    "id": "mri-97",
+    "category": "臨床MRI",
+    "title": "頸椎脊髄症・CSF拍動とフロー補償",
+    "explanation": "CSFはT1低信号・T2高信号。圧迫脊髄のT2高信号は浮腫、虚血、グリオーシス等を反映し得る。Cartesian収集の拍動によるライン間不整合は位相方向のゴーストを生む。",
+    "formula": "S/S_0=e^{-TE/T_2}",
+    "latex": [
+      "S/S_0=e^{-TE/T_2}",
+      "\\phi=\\gamma(x_0M_0+vM_1+aM_2/2)",
+      "M_n=\\int t^nG(t)dt"
+    ],
+    "steps": [
+      {
+        "text": "位置を展開",
+        "latex": "x(t)=x_0+vt+at^2/2"
+      },
+      {
+        "text": "位相に代入",
+        "latex": "\\phi=\\gamma\\int G(t)x(t)dt"
+      },
+      {
+        "text": "等速補償",
+        "latex": "M_1=0"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号 任意単位",
+      "TE": "エコー時間 ms",
+      "T2": "横緩和時間 ms",
+      "phi": "位相 rad",
+      "gamma": "磁気回転比 rad/(s T)",
+      "x0": "初期位置 m",
+      "v": "速度 m/s",
+      "a": "加速度 m/s²",
+      "Mn": "n次モーメント T s^(n+1)/m",
+      "G": "実効傾斜磁場 T/m",
+      "t": "時間 s",
+      "n": "次数 無次元"
+    },
+    "diagram": [
+      "SAG：圧迫レベルと長軸範囲→AX：左右・前後の圧迫",
+      "等時間の+G、−2G、+G→M0=M1=0",
+      "拍動→位相ライン不整合→位相方向ゴースト"
+    ],
+    "example": "TE120 ms、CSF T2=2000 msで94.18%、脊髄80 msで22.31%。",
+    "source": "https://acsearch.acr.org/docs/69484/Narrative/; https://mriquestions.com/gradient-moment-nulling.html",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "CSFはT1低信号・T2高信号。圧迫脊髄のT2高信号は浮腫、虚血、グリオーシス等を反映し得る。Cartesian収集の拍動によるライン間不整合は位相方向のゴーストを生む。",
+      "goal": "頸椎脊髄症・CSF拍動とフロー補償を説明できる",
+      "why": "心拍同期、GMN、条件に応じた飽和帯、位相方向変更を検討。位相方向変更はゴーストの移動であり除去ではない。",
+      "middle": "CSFはT1低信号・T2高信号。圧迫脊髄のT2高信号は浮腫、虚血、グリオーシス等を反映し得る。Cartesian収集の拍動によるライン間不整合は位相方向のゴーストを生む。",
+      "conditions": "単純指数減衰、等初期信号。GMNは等速成分を補償し加速度や信号変動は残る。",
+      "clinical": "心拍同期、GMN、条件に応じた飽和帯、位相方向変更を検討。位相方向変更はゴーストの移動であり除去ではない。",
+      "misconception": "T2高信号だけで可逆性は確定しない。",
+      "quiz": {
+        "q": "GMNでゼロにする速度依存項は？",
+        "a": "一次モーメントM1。"
+      },
+      "related": [
+        "mri-80",
+        "mri-5"
+      ],
+      "prerequisites": [
+        "mri-80",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-98",
+    "category": "臨床MRI",
+    "title": "IPMN・膵管交通と壁在結節",
+    "explanation": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+    "formula": "S/S_0=e^{-TE/T_2}",
+    "latex": [
+      "S/S_0=e^{-TE/T_2}",
+      "I_{MIP}(x,y)=\\max_z I(x,y,z)"
+    ],
+    "steps": [
+      {
+        "text": "膵液の減衰",
+        "latex": "e^{-750/1500}=0.60653"
+      },
+      {
+        "text": "膵実質の減衰",
+        "latex": "e^{-750/60}=3.7267\\times10^{-6}"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号 任意単位",
+      "TE": "エコー時間 ms",
+      "T2": "横緩和時間 ms",
+      "I": "画素信号 任意単位",
+      "IMIP": "最大値投影信号 任意単位",
+      "x": "位置",
+      "y": "位置",
+      "z": "投影方向位置"
+    },
+    "diagram": [
+      "主膵管＝幹、分枝＝枝",
+      "分枝型：枝の嚢胞状拡張と幹への交通",
+      "造影壁在結節と非造影粘液塊を比較"
+    ],
+    "example": "膵液60.65%、膵実質0.000373%。京都2024：主膵管径5–<10 mmは注意所見、10 mm以上は高リスク所見。造影壁在結節5 mm以上も高リスク。",
+    "source": "https://doi.org/10.1016/j.pan.2023.12.009; https://doi.org/10.1007/s13244-011-0129-9",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+      "goal": "IPMN・膵管交通と壁在結節を説明できる",
+      "why": "3D MRCP元画像と造影T1を併用。",
+      "middle": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+      "conditions": "単純T2モデル。交通が見えない場合もあり、径や結節だけで悪性を確定しない。",
+      "clinical": "3D MRCP元画像と造影T1を併用。",
+      "misconception": "嚢胞はMRCPで通常高信号。MIPでは小さな低信号結節が隠れ得る。",
+      "quiz": {
+        "q": "分枝型で確認したい交通は？",
+        "a": "嚢胞と主膵管の交通。"
+      },
+      "related": [
+        "mri-88",
+        "mri-5"
+      ],
+      "prerequisites": [
+        "mri-88",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-99",
+    "category": "臨床MRI",
+    "title": "腎腫瘍・細胞内脂質とケミカルシフト",
+    "explanation": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+    "formula": "S=W+Fe^{i\\theta}",
+    "latex": [
+      "S=W+Fe^{i\\theta}",
+      "|S|=\\sqrt{W^2+F^2+2WF\\cos\\theta}",
+      "S_{IP}=W+F,\\quad S_{OP}=|W-F|"
+    ],
+    "steps": [
+      {
+        "text": "実部と虚部",
+        "latex": "S=W+F\\cos\\theta+iF\\sin\\theta"
+      },
+      {
+        "text": "絶対値の二乗",
+        "latex": "|S|^2=(W+F\\cos\\theta)^2+F^2\\sin^2\\theta"
+      },
+      {
+        "text": "信号低下率",
+        "latex": "L=100(S_{IP}-S_{OP})/S_{IP}"
+      }
+    ],
+    "symbols": {
+      "S": "複素信号 任意単位",
+      "W": "水信号 任意単位",
+      "F": "脂肪信号 任意単位",
+      "i": "虚数単位",
+      "theta": "位相差 rad",
+      "SIP": "同位相信号 任意単位",
+      "SOP": "逆位相信号 任意単位",
+      "L": "低下率 %"
+    },
+    "diagram": [
+      "IP：水→＋脂肪→",
+      "OP：水→＋脂肪←",
+      "単純嚢胞：T1暗、T2明、造影後内部濃染なし"
+    ],
+    "example": "W80、F20ならIP100、OP60、低下40%。",
+    "source": "https://acsearch.acr.org/docs/69367/Narrative/; https://doi.org/10.1148/radiol.2019182646; https://doi.org/10.1148/radiology.153.1.6089263",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+      "goal": "腎腫瘍・細胞内脂質とケミカルシフトを説明できる",
+      "why": "腎腫瘤の造影パターン、IP/OP、サブトラクションを評価。",
+      "middle": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+      "conditions": "単一脂肪周波数、T2*減衰等を無視。",
+      "clinical": "腎腫瘤の造影パターン、IP/OP、サブトラクションを評価。",
+      "misconception": "信号低下率はPDFFではなく、組織型も確定しない。",
+      "quiz": {
+        "q": "単純嚢胞の内部造影は？",
+        "a": "なし。"
+      },
+      "related": [
+        "mri-25",
+        "mri-87"
+      ],
+      "prerequisites": [
+        "mri-25",
+        "mri-87"
+      ]
+    }
+  },
+  {
+    "id": "mri-100",
+    "category": "臨床MRI",
+    "title": "心筋T1・T2 MappingとMOLLI",
+    "explanation": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+    "formula": "M_z=M_0(1-2e^{-TI/T_1})",
+    "latex": [
+      "M_z=M_0(1-2e^{-TI/T_1})",
+      "S(TI)=A-Be^{-TI/T_1^*}",
+      "T_1\\approx T_1^*(B/A-1)"
+    ],
+    "steps": [
+      {
+        "text": "完全反転の初期条件",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "回復方程式",
+        "latex": "dM_z/dt=(M_0-M_z)/T_1"
+      },
+      {
+        "text": "複数TIの信号をフィット",
+        "latex": "S(TI)=A-Be^{-TI/T_1^*}"
+      },
+      {
+        "text": "見かけのT1を補正",
+        "latex": "T_1\\approx T_1^*(B/A-1)"
+      }
+    ],
+    "symbols": {
+      "Mz": "縦磁化 A/m",
+      "M0": "平衡磁化 A/m",
+      "TI": "反転時間 ms",
+      "T1": "縦緩和時間 ms",
+      "T2": "横緩和時間 ms",
+      "T1*": "見かけの縦緩和時間 ms",
+      "S": "符号付き信号 任意単位",
+      "A": "漸近信号 任意単位",
+      "B": "振幅係数 任意単位",
+      "t": "時間 ms"
+    },
+    "diagram": [
+      "横軸TI(ms)、縦軸符号付き信号",
+      "反転直後負→ゼロ交差→正の平衡",
+      "複数測定点→曲線フィット→T1マップ"
+    ],
+    "example": "理想T1=1000 msならnull=693.15 ms。",
+    "source": "https://doi.org/10.1002/mrm.20110; https://doi.org/10.1186/s12968-017-0389-8; https://doi.org/10.1016/j.jacc.2018.09.072",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+      "goal": "心筋T1・T2 MappingとMOLLIを説明できる",
+      "why": "装置・磁場・シーケンス別の基準値を使用。",
+      "middle": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+      "conditions": "理想IRは完全反転・十分な回復。Look-Locker補正は近似で心拍数、T2、読み出し等に依存。",
+      "clinical": "装置・磁場・シーケンス別の基準値を使用。",
+      "misconception": "特定組織をnullにするためではなく回復曲線を推定する。",
+      "quiz": {
+        "q": "急性心筋浮腫のT1とT2は？",
+        "a": "ともに延長傾向。"
+      },
+      "related": [
+        "mri-13",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-13",
+        "mri-89"
+      ]
+    }
+  },
+  {
+    "id": "mri-101",
+    "category": "MRI造影剤",
+    "title": "心筋ECV・細胞外容積分画",
+    "explanation": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+    "formula": "ECV=(1-Hct)\\frac{\\Delta R_{1,myo}}{\\Delta R_{1,blood}}",
+    "latex": [
+      "ECV=(1-Hct)\\frac{\\Delta R_{1,myo}}{\\Delta R_{1,blood}}",
+      "\\Delta R_1=1/T_{1,post}-1/T_{1,pre}"
+    ],
+    "steps": [
+      {
+        "text": "緩和能の関係",
+        "latex": "\\Delta R_1=r_1C"
+      },
+      {
+        "text": "平衡近似の心筋濃度",
+        "latex": "C_{myo}=ECV\\,C_p"
+      },
+      {
+        "text": "血液濃度",
+        "latex": "C_{blood}=(1-Hct)C_p"
+      },
+      {
+        "text": "比を取る",
+        "latex": "\\Delta R_{1,myo}/\\Delta R_{1,blood}\\approx ECV/(1-Hct)"
+      }
+    ],
+    "symbols": {
+      "ECV": "細胞外容積分画 無次元",
+      "Hct": "ヘマトクリット 無次元",
+      "R1": "縦緩和率 s^-1",
+      "T1": "縦緩和時間 s",
+      "r1": "縦緩和能 L/(mmol s)",
+      "C": "濃度 mmol/L",
+      "Cp": "血漿濃度 mmol/L",
+      "Cmyo": "心筋平均濃度 mmol/L",
+      "Cblood": "血液平均濃度 mmol/L"
+    },
+    "diagram": [
+      "血液＝赤血球＋血漿",
+      "造影剤は主に血漿・心筋細胞外へ分布",
+      "R1変化の比×血漿分画→ECV"
+    ],
+    "example": "心筋1000→500 ms、血液1500→300 ms、Hct0.4ならΔR1=1、2.6667 s^-1、ECV22.5%。",
+    "source": "https://doi.org/10.1186/s12968-017-0389-8",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+      "goal": "心筋ECV・細胞外容積分画を説明できる",
+      "why": "線維化や浮腫、アミロイド沈着で増加し得る。",
+      "middle": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+      "conditions": "細胞外液性造影剤、分布平衡近似、緩和能等しい近似、水交換等の影響を簡略化。",
+      "clinical": "線維化や浮腫、アミロイド沈着で増加し得る。",
+      "misconception": "ECVは血流量でも線維化に特異的な指標でもない。",
+      "quiz": {
+        "q": "Hct40%の血漿分画は？",
+        "a": "0.6。"
+      },
+      "related": [
+        "mri-87",
+        "mri-100"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-100"
+      ]
+    }
+  },
+  {
+    "id": "mri-102",
+    "category": "MRI造影剤",
+    "title": "NSF・ガドリニウムキレートと腎機能",
+    "explanation": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+    "formula": "R_1=1/T_{1,0}+r_1C",
+    "latex": [
+      "R_1=1/T_{1,0}+r_1C",
+      "T_1=(R_{1,0}+r_1C)^{-1}",
+      "dT_1/dC=-r_1T_1^2"
+    ],
+    "steps": [
+      {
+        "text": "造影前T1を秒に変換",
+        "latex": "T_{1,0}=1.2\\,s"
+      },
+      {
+        "text": "緩和率を加算",
+        "latex": "R_1=1/1.2+4\\times0.5=2.8333\\,s^{-1}"
+      },
+      {
+        "text": "逆数",
+        "latex": "T_1=0.35294\\,s"
+      }
+    ],
+    "symbols": {
+      "R1": "縦緩和率 s^-1",
+      "R10": "造影前縦緩和率 s^-1",
+      "T1": "造影後縦緩和時間 s",
+      "T10": "造影前縦緩和時間 s",
+      "r1": "縦緩和能 L/(mmol s)",
+      "C": "組織濃度 mmol/L"
+    },
+    "diagram": [
+      "Gdイオン→配位子で保持→遊離を抑制",
+      "腎機能低下→排泄遅延→薬剤依存のNSFリスク",
+      "直鎖型と環状型は構造分類、臨床リスク分類とは別"
+    ],
+    "example": "T1=352.94 ms。eGFR25ではAKIの有無、薬剤、必要性、添付文書、施設基準を医師と確認。",
+    "source": "https://doi.org/10.1148/radiol.2020202903; https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual; https://www.pmda.go.jp/PmdaSearch/iyakuSearch/",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+      "goal": "NSF・ガドリニウムキレートと腎機能を説明できる",
+      "why": "低リスク薬剤でも個別判断。技師単独で減量しない。補液によるNSF予防は確立していない。",
+      "middle": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+      "conditions": "緩和能一定の理想モデル。NSF機序は未解明部分がある。",
+      "clinical": "低リスク薬剤でも個別判断。技師単独で減量しない。補液によるNSF予防は確立していない。",
+      "misconception": "eGFR30未満を一律禁忌としない。薬剤別添付文書と施設基準を優先。",
+      "quiz": {
+        "q": "NSFの日本語名は？",
+        "a": "腎性全身性線維症。"
+      },
+      "related": [
+        "mri-87",
+        "mri-85"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-85"
       ]
     }
   }
