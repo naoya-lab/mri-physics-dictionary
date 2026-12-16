@@ -7578,5 +7578,354 @@
         "mri-85"
       ]
     }
+  },
+  {
+    "id": "mri-103",
+    "category": "臨床MRI",
+    "title": "膝半月板・断裂と空間分解能",
+    "explanation": "内側半月板は関節包・深層MCLとの結合により可動性が小さい。正常半月板は密なコラーゲンと短いT2により低信号。関節面に達する信号や形態異常を複数断面で確認する。",
+    "formula": "S/S_0=e^{-TE/T_2}",
+    "latex": [
+      "S/S_0=e^{-TE/T_2}",
+      "V=\\Delta x\\Delta y\\Delta z",
+      "SNR\\propto V\\sqrt{NEX}"
+    ],
+    "steps": [
+      {
+        "text": "画素幅",
+        "latex": "\\Delta x=160/320=0.5\\,mm"
+      },
+      {
+        "text": "厚さ変更の体積比",
+        "latex": "V_2/V_1=2/3"
+      },
+      {
+        "text": "SNR補償",
+        "latex": "NEX_2/NEX_1=(3/2)^2=2.25"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2": "横緩和時間 ms",
+      "V": "ボクセル体積 mm³",
+      "NEX": "加算回数",
+      "SNR": "信号雑音比",
+      "dx": "画素幅 mm",
+      "dy": "画素高 mm",
+      "dz": "厚さ mm"
+    },
+    "diagram": [
+      "内側C字／外側O字に近い形",
+      "矢状断：前角・後角／冠状断：体部・逸脱",
+      "バケツ柄断裂：転位片が顆間窩に入りdouble PCL signを示し得る"
+    ],
+    "example": "厚さ3→2 mm、他条件一定ならSNR約0.667倍。",
+    "source": "https://doi.org/10.1148/radiology.163.3.3575714; https://acsearch.acr.org/docs/69419/Narrative/",
+    "updated": "2026-12-17",
+    "status": "新規",
+    "learning": {
+      "intro": "内側半月板は関節包・深層MCLとの結合により可動性が小さい。正常半月板は密なコラーゲンと短いT2により低信号。関節面に達する信号や形態異常を複数断面で確認する。",
+      "goal": "膝半月板・断裂と空間分解能を説明できる",
+      "why": "PD/PD-FS、T2FSなどを複数断面で評価。",
+      "middle": "内側半月板は関節包・深層MCLとの結合により可動性が小さい。正常半月板は密なコラーゲンと短いT2により低信号。関節面に達する信号や形態異常を複数断面で確認する。",
+      "conditions": "SNR比は他条件一定の近似。信号が関節面に達する所見は複数画像や形態と併せて判断。",
+      "clinical": "PD/PD-FS、T2FSなどを複数断面で評価。",
+      "misconception": "内部高信号のみで断裂と断定しない。",
+      "quiz": {
+        "q": "正常半月板が低信号の理由は？",
+        "a": "短いT2と密なコラーゲン。"
+      },
+      "related": [
+        "mri-24",
+        "mri-45",
+        "mri-86"
+      ],
+      "prerequisites": [
+        "mri-24",
+        "mri-45",
+        "mri-86"
+      ]
+    }
+  },
+  {
+    "id": "mri-104",
+    "category": "臨床MRI",
+    "title": "アキレス腱・部分断裂とUTE",
+    "explanation": "腓腹筋・ヒラメ筋から踵骨へ付着する腱。正常腱は通常T1/T2とも低信号。UTEは短T2*成分の減衰前に収集する。",
+    "formula": "S/S_0=e^{-TE/T_2^*}",
+    "latex": [
+      "S/S_0=e^{-TE/T_2^*}",
+      "S_{UTE}/S_{GRE}=e^{(TE_{GRE}-TE_{UTE})/T_2^*}"
+    ],
+    "steps": [
+      {
+        "text": "通常GRE",
+        "latex": "e^{-5/2}=0.082085"
+      },
+      {
+        "text": "UTE",
+        "latex": "e^{-0.05/2}=0.97531"
+      },
+      {
+        "text": "比",
+        "latex": "e^{2.475}\\approx11.88"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2star": "実効横緩和時間 ms"
+    },
+    "diagram": [
+      "腓腹筋＋ヒラメ筋→アキレス腱→踵骨",
+      "部分断裂：残存線維あり／完全断裂：連続性途絶",
+      "UTE：RF励起→中心付近からradial収集"
+    ],
+    "example": "T2*=2 ms、TE5/0.05 msで8.21/97.53%。",
+    "source": "https://doi.org/10.1097/00004728-200311000-00001; https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/",
+    "updated": "2026-12-17",
+    "status": "新規",
+    "learning": {
+      "intro": "腓腹筋・ヒラメ筋から踵骨へ付着する腱。正常腱は通常T1/T2とも低信号。UTEは短T2*成分の減衰前に収集する。",
+      "goal": "アキレス腱・部分断裂とUTEを説明できる",
+      "why": "矢状断・軸位、T1/PDと液体強調脂肪抑制。UTEは通常の断裂診断に必須ではない。",
+      "middle": "腓腹筋・ヒラメ筋から踵骨へ付着する腱。正常腱は通常T1/T2とも低信号。UTEは短T2*成分の減衰前に収集する。",
+      "conditions": "単一指数、同じ初期信号を仮定。信号比はSNR比ではない。",
+      "clinical": "矢状断・軸位、T1/PDと液体強調脂肪抑制。UTEは通常の断裂診断に必須ではない。",
+      "misconception": "T1強調でも短T2により腱は低信号。",
+      "quiz": {
+        "q": "UTEの利点は？",
+        "a": "短T2*成分を減衰前に取得。"
+      },
+      "related": [
+        "mri-6",
+        "mri-10",
+        "mri-48"
+      ],
+      "prerequisites": [
+        "mri-6",
+        "mri-10",
+        "mri-48"
+      ]
+    }
+  },
+  {
+    "id": "mri-105",
+    "category": "臨床MRI",
+    "title": "肝PDFF・IDEAL-IQと水脂肪分離",
+    "explanation": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+    "formula": "PDFF=100F/(W+F)",
+    "latex": [
+      "PDFF=100F/(W+F)",
+      "S(t)=[W+F\\sum_p a_p e^{i2\\pi f_pt}]e^{-R_2^*t}e^{i2\\pi\\Delta f_0t}",
+      "J=\\sum_n|S_{meas,n}-S_{model,n}|^2"
+    ],
+    "steps": [
+      {
+        "text": "単一ピークの複素信号",
+        "latex": "S=W+Fe^{i\\theta}"
+      },
+      {
+        "text": "絶対値",
+        "latex": "|S|=\\sqrt{W^2+F^2+2WF\\cos\\theta}"
+      },
+      {
+        "text": "水優位の理想2点法",
+        "latex": "F=(S_{IP}-S_{OP})/2"
+      },
+      {
+        "text": "脂肪分画",
+        "latex": "PDFF=100(S_{IP}-S_{OP})/(2S_{IP})"
+      }
+    ],
+    "symbols": {
+      "W": "水成分 任意単位",
+      "F": "脂肪成分 任意単位",
+      "t": "TE s",
+      "ap": "脂肪ピーク相対割合 無次元",
+      "fp": "周波数差 Hz",
+      "R2star": "実効横緩和率 s^-1",
+      "df0": "B0オフセット Hz",
+      "theta": "相対位相 rad",
+      "J": "残差平方和"
+    },
+    "diagram": [
+      "RF→複数TE→水脂肪・R2*・B0推定",
+      "水75＋脂肪25：IP100、OP50",
+      "PDFF25%／信号低下率50%"
+    ],
+    "example": "W75 F25ならPDFF25%。",
+    "source": "https://doi.org/10.1002/jmri.22580; https://doi.org/10.1002/mrm.20624; https://doi.org/10.1002/mrm.21737",
+    "updated": "2026-12-17",
+    "status": "新規",
+    "learning": {
+      "intro": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+      "goal": "肝PDFF・IDEAL-IQと水脂肪分離を説明できる",
+      "why": "IDEAL-IQで脂肪分画とR2*などを評価。",
+      "middle": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+      "conditions": "一般的信号モデルでGE独自実装の完全再現ではない。2点式は水優位、単一ピーク、補正済み信号。",
+      "clinical": "IDEAL-IQで脂肪分画とR2*などを評価。",
+      "misconception": "反転するのは周波数ではなく相対位相。PDFFは重量分画ではない。",
+      "quiz": {
+        "q": "T1バイアスを抑える方法は？",
+        "a": "低フリップ角など。"
+      },
+      "related": [
+        "mri-11",
+        "mri-25",
+        "mri-99"
+      ],
+      "prerequisites": [
+        "mri-11",
+        "mri-25",
+        "mri-99"
+      ]
+    }
+  },
+  {
+    "id": "mri-106",
+    "category": "臨床MRI",
+    "title": "マルチエコーGRE・心筋鉄沈着T2* Mapping",
+    "explanation": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+    "formula": "S(TE)=S_0e^{-TE/T_2^*}",
+    "latex": [
+      "S(TE)=S_0e^{-TE/T_2^*}",
+      "R_2^*=1/T_2^*",
+      "T_2^*=(TE_2-TE_1)/\\ln(S_1/S_2)"
+    ],
+    "steps": [
+      {
+        "text": "信号比",
+        "latex": "S_1/S_2=e^{(TE_2-TE_1)/T_2^*}"
+      },
+      {
+        "text": "自然対数",
+        "latex": "\\ln(S_1/S_2)=(TE_2-TE_1)/T_2^*"
+      },
+      {
+        "text": "直線化",
+        "latex": "\\ln S=\\ln S_0-TE/T_2^*"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 msまたはs",
+      "T2star": "実効横緩和時間 TEと同単位",
+      "R2star": "実効横緩和率 s^-1（T2*を秒で計算）"
+    },
+    "diagram": [
+      "RF→Gx正負交互→TE1,TE2,TE3…",
+      "各TEのk-spaceへ同じkyラインを格納する例",
+      "鉄沈着→局所磁場差→位相分散→T2*短縮"
+    ],
+    "example": "TE2/10 ms、信号80/40ならT2*=8/ln2=11.5416 ms。40/8 msならR2*=25/125 s^-1。",
+    "source": "https://doi.org/10.1053/euhj.2001.2822; https://doi.org/10.1186/s12968-020-00607-1",
+    "updated": "2026-12-17",
+    "status": "新規",
+    "learning": {
+      "intro": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+      "goal": "マルチエコーGRE・心筋鉄沈着T2* Mappingを説明できる",
+      "why": "1.5T心筋鉄評価では20 ms未満が鉄沈着の目安、10 ms未満は高度。3Tへ直接適用しない。",
+      "middle": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+      "conditions": "単一指数・同一初期信号。実測ではノイズフロア、動き、磁場不均一に注意。",
+      "clinical": "1.5T心筋鉄評価では20 ms未満が鉄沈着の目安、10 ms未満は高度。3Tへ直接適用しない。",
+      "misconception": "通常FSEは異なるエコーを同一画像の異なるkyに使用する。GREはT2*でありT2ではない。",
+      "quiz": {
+        "q": "T2*が8 msならR2*は？",
+        "a": "125 s^-1。"
+      },
+      "related": [
+        "mri-6",
+        "mri-12",
+        "mri-40",
+        "mri-100"
+      ],
+      "prerequisites": [
+        "mri-6",
+        "mri-12",
+        "mri-40",
+        "mri-100"
+      ]
+    }
+  },
+  {
+    "id": "mri-107",
+    "category": "臨床MRI",
+    "title": "超伝導MRI・クエンチと磁場エネルギー",
+    "explanation": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+    "formula": "E=LI^2/2",
+    "latex": [
+      "E=LI^2/2",
+      "P=RI^2",
+      "I(t)=I_0e^{-Rt/L}",
+      "E(t)=E_0e^{-2Rt/L}"
+    ],
+    "steps": [
+      {
+        "text": "磁束鎖交数",
+        "latex": "\\lambda=LI"
+      },
+      {
+        "text": "端子電圧",
+        "latex": "V=L\\,dI/dt"
+      },
+      {
+        "text": "エネルギー積分",
+        "latex": "E=\\int_0^I Li\\,di=LI^2/2"
+      },
+      {
+        "text": "一定抵抗RLモデル",
+        "latex": "L\\,dI/dt+RI=0"
+      },
+      {
+        "text": "変数分離",
+        "latex": "\\ln(I/I_0)=-Rt/L"
+      }
+    ],
+    "symbols": {
+      "E": "磁場エネルギー J",
+      "L": "インダクタンス H",
+      "I": "電流 A",
+      "I0": "初期電流 A",
+      "R": "抵抗 Ω",
+      "P": "電力 W",
+      "V": "電圧 V",
+      "lambda": "磁束鎖交数 Wb",
+      "t": "時間 s"
+    },
+    "diagram": [
+      "超伝導→常伝導→抵抗→ジュール熱→磁場減衰",
+      "EPO：電源停止、静磁場は原則残る",
+      "磁場緊急停止：磁場減衰／クエンチ管：ガス排出"
+    ],
+    "example": "L100 H、I500 Aなら12.5 MJ。電流2倍で4倍。ヘリウム沸点4.22 K（約−269℃、大気圧）。",
+    "source": "https://www.acr.org/Clinical-Resources/Radiology-Safety/MR-Safety; https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440597&Mask=4",
+    "updated": "2026-12-17",
+    "status": "新規",
+    "learning": {
+      "intro": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+      "goal": "超伝導MRI・クエンチと磁場エネルギーを説明できる",
+      "why": "ヘリウム漏出は酸欠・凍傷・圧力上昇等の危険。施設手順と装置固有の緊急操作を確認。",
+      "middle": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+      "conditions": "一定L・Rの教育モデル。実機のクエンチ時間を予測できない。",
+      "clinical": "ヘリウム漏出は酸欠・凍傷・圧力上昇等の危険。施設手順と装置固有の緊急操作を確認。",
+      "misconception": "電源停止で静磁場は消えない。クエンチ後も残留磁場に注意。",
+      "quiz": {
+        "q": "電流2倍でエネルギーは？",
+        "a": "4倍。"
+      },
+      "related": [
+        "mri-37",
+        "mri-85"
+      ],
+      "prerequisites": [
+        "mri-37",
+        "mri-85"
+      ]
+    }
   }
 ]
