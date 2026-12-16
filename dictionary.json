@@ -7647,6 +7647,15 @@
         "mri-45",
         "mri-86"
       ]
+    },
+    "clinicalGuide": {
+      "anatomy": "内側半月板はC字状、外側はO字に近い。前角・体部・後角に分ける。",
+      "planning": "仰臥位、膝専用コイル。Sagは顆部を基準、Corは大腿骨顆後縁に概ね平行、Axは関節面を含める。",
+      "protocol": "Sag PD/PD-FS：前後角、Cor PD-FS：体部・逸脱、Ax PD-FS：放射状断裂・転位片。",
+      "findings": "正常は低信号。関節面に達する線状高信号や形態欠損、顆間窩の転位片を確認。",
+      "pitfalls": "内部高信号のみでは断裂と断定しない。術後変化、血管、部分容積に注意。",
+      "reference": "https://doi.org/10.1148/radiology.163.3.3575714",
+      "figure": "meniscus"
     }
   },
   {
@@ -7710,6 +7719,15 @@
         "mri-10",
         "mri-48"
       ]
+    },
+    "clinicalGuide": {
+      "anatomy": "腓腹筋・ヒラメ筋から踵骨後面へ連続する。",
+      "planning": "足関節専用コイル、無理な背屈を避け、筋腱移行部から踵骨付着部まで含める。",
+      "protocol": "Sag T1/PD：連続性・離開、Sag/Ax T2FSまたはPD-FS：浮腫・残存線維。",
+      "findings": "正常は低信号。部分断裂は一部線維残存、完全断裂は全幅の連続性途絶と液体・血腫を伴い得る。",
+      "pitfalls": "マジックアングル、腱症、部分容積に注意。長TEと複数断面で確認。",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/",
+      "figure": "achilles"
     }
   },
   {
@@ -7783,6 +7801,15 @@
         "mri-25",
         "mri-99"
       ]
+    },
+    "clinicalGuide": {
+      "anatomy": "肝実質の水・脂肪成分を分離し、PDFFとR2*を定量する。",
+      "planning": "肝全体を含む軸位3D収集。息止めを練習し、血管・胆管・肝辺縁を避けてROIを置く。",
+      "protocol": "低FAマルチエコーGRE（GE IDEAL-IQ）。Water/Fat、PDFF、R2*を確認。",
+      "findings": "脂肪肝ではPDFF上昇。鉄沈着ではR2*上昇し得る。",
+      "pitfalls": "強い鉄沈着、呼吸ずれ、脂肪水入れ替わり、ノイズに注意。単純OP低下率はPDFFではない。",
+      "reference": "https://doi.org/10.1002/jmri.22580",
+      "figure": "pdff"
     }
   },
   {
@@ -7850,6 +7877,15 @@
         "mri-40",
         "mri-100"
       ]
+    },
+    "clinicalGuide": {
+      "anatomy": "左室短軸の心室中隔を主な測定部位とする。",
+      "planning": "心電同期、息止め、短軸断面を設定。中隔ROIは血液や心外膜脂肪を避ける。",
+      "protocol": "マルチエコーGRE、短い初回TE。各TE画像とフィットの品質を確認。",
+      "findings": "鉄沈着でT2*短縮、R2*増加。1.5Tの基準を3Tへ直接適用しない。",
+      "pitfalls": "呼吸・心拍動、肺との境界の磁化率、低信号ノイズフロアに注意。",
+      "reference": "https://doi.org/10.1186/s12968-020-00607-1",
+      "figure": "heart"
     }
   },
   {
