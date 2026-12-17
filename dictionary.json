@@ -7892,7 +7892,7 @@
     "id": "mri-107",
     "category": "臨床MRI",
     "title": "超伝導MRI・クエンチと磁場エネルギー",
-    "explanation": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+    "explanation": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。 マイスナー効果も超伝導の特徴だがNbTiは第二種で混合状態では磁束が侵入する。",
     "formula": "E=LI^2/2",
     "latex": [
       "E=LI^2/2",
@@ -7920,6 +7920,10 @@
       {
         "text": "変数分離",
         "latex": "\\ln(I/I_0)=-Rt/L"
+      },
+      {
+        "text": "エネルギー残存率",
+        "latex": "E/E_0=(I/I_0)^2=e^{-2t/\\tau},\\quad\\tau=L/R"
       }
     ],
     "symbols": {
@@ -7931,16 +7935,17 @@
       "P": "電力 W",
       "V": "電圧 V",
       "lambda": "磁束鎖交数 Wb",
-      "t": "時間 s"
+      "t": "時間 s",
+      "tau": "時定数 s"
     },
     "diagram": [
       "超伝導→常伝導→抵抗→ジュール熱→磁場減衰",
       "EPO：電源停止、静磁場は原則残る",
       "磁場緊急停止：磁場減衰／クエンチ管：ガス排出"
     ],
-    "example": "L100 H、I500 Aなら12.5 MJ。電流2倍で4倍。ヘリウム沸点4.22 K（約−269℃、大気圧）。",
+    "example": "L100 H、I500 Aなら12.5 MJ。電流2倍で4倍。ヘリウム沸点4.22 K（約−269℃、大気圧）。 L80 H、R4 Ω、I600 Aでは14.4 MJ、時定数20 s、20 s後の電流220.73 A、エネルギー残存13.53%。",
     "source": "https://www.acr.org/Clinical-Resources/Radiology-Safety/MR-Safety; https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440597&Mask=4",
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "status": "新規",
     "learning": {
       "intro": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
@@ -7962,6 +7967,162 @@
         "mri-37",
         "mri-85"
       ]
+    }
+  },
+  {
+    "id": "mri-108",
+    "category": "臨床MRI",
+    "title": "手関節MRI・TFCC損傷とFOV",
+    "explanation": "尺側の三角線維軟骨複合体は荷重分散と遠位橈尺関節の安定化を担う。正常関節円板は短T2で低信号。",
+    "formula": "V=(FOV_x/N_x)(FOV_y/N_y)\\Delta z",
+    "latex": [
+      "V=(FOV_x/N_x)(FOV_y/N_y)\\Delta z",
+      "SNR\\propto V\\sqrt{NEX}",
+      "NEX_2/NEX_1=(V_1/V_2)^2"
+    ],
+    "steps": [
+      {
+        "text": "画素幅",
+        "latex": "120/320=0.375,\\quad80/320=0.25\\;mm"
+      },
+      {
+        "text": "体積",
+        "latex": "V_1=0.28125,\\quad V_2=0.125\\;mm^3"
+      },
+      {
+        "text": "SNR比",
+        "latex": "V_2/V_1=4/9"
+      },
+      {
+        "text": "加算補償",
+        "latex": "(9/4)^2=5.0625"
+      }
+    ],
+    "symbols": {
+      "V": "体積 mm³",
+      "FOV": "撮像範囲 mm",
+      "N": "行列数",
+      "dz": "厚さ mm",
+      "NEX": "加算回数",
+      "SNR": "信号雑音比"
+    },
+    "diagram": [
+      "冠状断：橈骨—関節円板—尺骨付着部",
+      "正常：連続する低信号／断裂：液体信号を伴う欠損",
+      "軸位：橈尺靱帯・ECU腱"
+    ],
+    "example": "FOV120→80 mm、320²、厚さ2 mm。整数加算で元以上のSNRには6。",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594018/; https://doi.org/10.1007/s00256-026-05219-x",
+    "updated": "2026-12-18",
+    "status": "新規",
+    "learning": {
+      "intro": "尺側の三角線維軟骨複合体は荷重分散と遠位橈尺関節の安定化を担う。正常関節円板は短T2で低信号。",
+      "goal": "手関節MRI・TFCC損傷とFOVを説明できる",
+      "why": "Cor PD/PD-FS、Ax PD-FS、Sag T2FS。FOV80–120 mm、厚さ2–3 mmは例。GE CUBEは追加候補。",
+      "middle": "尺側の三角線維軟骨複合体は荷重分散と遠位橈尺関節の安定化を担う。正常関節円板は短T2で低信号。",
+      "conditions": "他条件一定、独立雑音、同一コイル感度の近似。",
+      "clinical": "正常円板は低信号。断裂は液体信号を伴う欠損や付着部の連続性消失。",
+      "misconception": "変性やligamentum subcruentumの正常中間信号を断裂と誤認しない。末梢断裂は検出困難。",
+      "quiz": {
+        "q": "FOVを縦横2/3にしたとき同じSNRに必要なNEX比は？",
+        "a": "81/16=5.0625。"
+      },
+      "related": [
+        "mri-17",
+        "mri-45",
+        "mri-103"
+      ],
+      "prerequisites": [
+        "mri-17",
+        "mri-45",
+        "mri-103"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "尺側の関節円板、掌背側橈尺靱帯、尺骨付着部。",
+      "planning": "専用コイル、前腕中間位を基本に無理なく固定。冠状断は橈尺骨と手根骨を含める。",
+      "protocol": "Cor PD/PD-FS、Ax PD-FS、Sag T2FS。FOV80–120 mm、厚さ2–3 mmは例。GE CUBEは追加候補。",
+      "findings": "正常円板は低信号。断裂は液体信号を伴う欠損や付着部の連続性消失。",
+      "pitfalls": "変性やligamentum subcruentumの正常中間信号を断裂と誤認しない。末梢断裂は検出困難。",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5594018/"
+    }
+  },
+  {
+    "id": "mri-109",
+    "category": "臨床MRI",
+    "title": "肝血管腫・求心性造影と最適TE",
+    "explanation": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+    "formula": "S=S_0e^{-TE/T_2}",
+    "latex": [
+      "S=S_0e^{-TE/T_2}",
+      "S_H/S_L=e^{TE(1/T_{2L}-1/T_{2H})}",
+      "TE_{opt}=\\frac{\\ln(T_{2H}/T_{2L})}{1/T_{2L}-1/T_{2H}}"
+    ],
+    "steps": [
+      {
+        "text": "信号差",
+        "latex": "C=S_0(e^{-TE/T_{2H}}-e^{-TE/T_{2L}})"
+      },
+      {
+        "text": "微分",
+        "latex": "C'=S_0(-e^{-TE/T_{2H}}/T_{2H}+e^{-TE/T_{2L}}/T_{2L})"
+      },
+      {
+        "text": "停留条件",
+        "latex": "T_{2H}/T_{2L}=e^{TE(1/T_{2L}-1/T_{2H})}"
+      },
+      {
+        "text": "代入",
+        "latex": "TE_{opt}=\\ln4/0.015=92.42\\;ms"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2H": "血管腫T2 ms",
+      "T2L": "肝実質T2 ms",
+      "C": "信号差"
+    },
+    "diagram": [
+      "単純：T1低信号・T2高信号",
+      "動脈相：辺縁結節状→門脈相：中心へ→遅延相：持続",
+      "DWI高信号でもADC高値ならT2 shine-throughを考慮"
+    ],
+    "example": "T2肝50、血管腫200 ms。TE80で20.19/67.03%、TE160で4.08/44.93%。",
+    "source": "https://doi.org/10.1016/j.jhep.2016.04.001",
+    "updated": "2026-12-18",
+    "status": "新規",
+    "learning": {
+      "intro": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+      "goal": "肝血管腫・求心性造影と最適TEを説明できる",
+      "why": "T2WI・強いT2強調、DWI/ADC、造影脂肪抑制3D T1（GE LAVA等）。",
+      "middle": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+      "conditions": "同じ初期信号、単一指数、一定雑音の教育モデル。実機最適TEではない。",
+      "clinical": "典型例はT2著明高信号、辺縁不連続結節状濃染と求心性充填。",
+      "misconception": "硬化性血管腫や急速濃染型は非典型。EOBでは偽性washoutに注意。ADC単独で良悪性確定不可。",
+      "quiz": {
+        "q": "信号比最大と信号差最大は同じか？",
+        "a": "異なる。長TEでは両信号が減衰する。"
+      },
+      "related": [
+        "mri-22",
+        "mri-57",
+        "mri-84"
+      ],
+      "prerequisites": [
+        "mri-22",
+        "mri-57",
+        "mri-84"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "肝実質内の拡張血管腔と線維性隔壁。",
+      "planning": "肝全体を軸位で収集、息止め練習。",
+      "protocol": "T2WI・強いT2強調、DWI/ADC、造影脂肪抑制3D T1（GE LAVA等）。",
+      "findings": "典型例はT2著明高信号、辺縁不連続結節状濃染と求心性充填。",
+      "pitfalls": "硬化性血管腫や急速濃染型は非典型。EOBでは偽性washoutに注意。ADC単独で良悪性確定不可。",
+      "reference": "https://doi.org/10.1016/j.jhep.2016.04.001"
     }
   }
 ]
