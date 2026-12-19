@@ -8128,7 +8128,7 @@
   {
     "title": "下垂体MRI・微小腺腫と造影速度",
     "category": "臨床MRI",
-    "explanation": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
+    "explanation": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。 後葉高信号は神経分泌顆粒・ニューロフィジン等との関連が考えられ、脂肪組織そのものではない。正常前葉の有窓性毛細血管は通常の脳実質のBBBと異なる。",
     "latex": [
       "R_1=1/T_1=1/T_{1,0}+r_1C",
       "T_1=(1/T_{1,0}+r_1C)^{-1}"
@@ -8152,30 +8152,33 @@
     "diagram": [
       "視交叉（上）→下垂体茎→前葉・後葉（下）",
       "造影早期：正常前葉明るい／腺腫相対的に暗い",
-      "後期：信号差が縮小する場合あり"
+      "後期：信号差が縮小する場合あり",
+      "矢状断：視床下部→下垂体茎→後葉（T1高信号）、前葉はその前方、蝶形骨洞は下方",
+      "冠状断：海綿静脈洞｜前葉・腺腫｜海綿静脈洞、上方に視交叉",
+      "鼻側網膜線維の交差→視交叉圧迫→両耳側視野欠損"
     ],
     "example": "造影前1000 ms、r1=4、濃度0.75と0.25で250と500 ms。",
-    "source": "https://www.ncbi.nlm.nih.gov/books/NBK279161/",
+    "source": "https://www.ncbi.nlm.nih.gov/books/NBK279161/; https://pmc.ncbi.nlm.nih.gov/articles/PMC8332091/",
     "clinicalGuide": {
-      "anatomy": "トルコ鞍内の前葉・後葉、上方の視交叉、側方の海綿静脈洞。",
+      "anatomy": "トルコ鞍内の前葉・後葉、上方の視交叉、側方の海綿静脈洞。 鼻側網膜由来の線維は視交叉で交差し、圧迫で両耳側視野欠損を生じ得る。",
       "planning": "Sag位置決めから鞍全体を含む薄いCor、正中を含むSag。",
       "protocol": "単純Cor/Sag T1、Cor T2 FSE、必要時dynamic Cor T1、造影後Cor/Sag T1。FOV160–180 mm、厚さ2–3 mmは例。GE SPGR系も候補。",
       "findings": "正常後葉T1高信号、微小腺腫は早期相対的低信号。",
-      "pitfalls": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。",
+      "pitfalls": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。 後葉高信号の欠如は正常変異でも生じる。腺腫が早く造影される例もあり、早期低信号は必須所見ではない。",
       "reference": "https://www.ncbi.nlm.nih.gov/books/NBK279161/"
     },
     "id": "mri-110",
     "formula": "R_1=1/T_1=1/T_{1,0}+r_1C",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "status": "新規",
     "learning": {
       "intro": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
       "goal": "下垂体MRI・微小腺腫と造影速度を説明できる",
       "why": "単純Cor/Sag T1、Cor T2 FSE、必要時dynamic Cor T1、造影後Cor/Sag T1。FOV160–180 mm、厚さ2–3 mmは例。GE SPGR系も候補。",
-      "middle": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
+      "middle": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。 後葉高信号は神経分泌顆粒・ニューロフィジン等との関連が考えられ、脂肪組織そのものではない。正常前葉の有窓性毛細血管は通常の脳実質のBBBと異なる。",
       "conditions": "同一初期T1、一定緩和能の近似。信号はTR、FA、TEにも依存。",
       "clinical": "正常後葉T1高信号、微小腺腫は早期相対的低信号。",
-      "misconception": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。",
+      "misconception": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。 後葉高信号の欠如は正常変異でも生じる。腺腫が早く造影される例もあり、早期低信号は必須所見ではない。",
       "quiz": {
         "q": "微小腺腫のダイナミック撮像の目的は？",
         "a": "正常前葉との早期造影差を捉える。"
@@ -8267,7 +8270,9 @@
       "B_z=B_0+xG_x(t)",
       "\\partial B_z/\\partial t=x\\,dG_x/dt",
       "\\mathcal E=-d\\Phi_B/dt",
-      "|E|=(r/2)|dB/dt|"
+      "|E|=(r/2)|dB/dt|",
+      "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l",
+      "dW=q\\mathbf E\\cdot d\\mathbf l"
     ],
     "steps": [
       {
@@ -8277,6 +8282,18 @@
       {
         "text": "一様磁場に垂直な円形経路",
         "latex": "\\Phi_B=\\pi r^2B"
+      },
+      {
+        "text": "電荷に作用する力と微小仕事",
+        "latex": "\\mathbf F=q\\mathbf E,\\quad dW=q\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "固定閉経路で単位電荷あたりの仕事を積算",
+        "latex": "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l=-d\\Phi_B/dt"
+      },
+      {
+        "text": "接線方向の電場が一定の場合のみ円周長を掛けられる",
+        "latex": "\\oint_C E\\,dl=2\\pi rE"
       },
       {
         "text": "円周方向の一様電場",
@@ -8294,25 +8311,32 @@
       "x": "位置 m",
       "r": "半径 m",
       "E": "電場 V/m",
-      "Phi": "磁束 Wb"
+      "Phi": "磁束 Wb",
+      "q": "電荷 C",
+      "W": "仕事 J",
+      "dl": "微小変位 m",
+      "ℰ": "誘導起電力 V",
+      "dB/dt": "磁束密度時間変化率 T/s"
     },
     "diagram": [
       "急速な傾斜磁場変化→誘導電場→神経興奮",
       "40 mT/mへ0.2 ms：急勾配／0.8 ms：緩勾配",
-      "PNS：神経刺激／SAR：RF吸収・発熱"
+      "PNS：神経刺激／SAR：RF吸収・発熱",
+      "閉経路を微小区間に分割→電場の接線成分×区間長→一周分を加算",
+      "電場と進行方向が平行：正／直交：ゼロ／逆向き：負"
     ],
-    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。",
-    "source": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。 別例：30 mT/mを0.3 msで立ち上げると100 T/m/s。x=0.15 mで15 T/s、半径0.08 mの一様磁場近似では0.6 V/m、起電力の大きさ約0.302 V。",
+    "source": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
     "id": "mri-112",
     "formula": "SR=dG/dt",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "status": "新規",
     "learning": {
       "intro": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
       "goal": "末梢神経刺激PNS・傾斜磁場と誘導電場を説明できる",
       "why": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
-      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
-      "conditions": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
+      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。 線積分は経路に沿う電場成分の積算であり、単位はV/m×m=V。静電場の閉経路積分はゼロだが、誘導電場では一般にゼロではない。",
+      "conditions": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。 固定経路、円筒対称の一様磁場変化を仮定。実際の傾斜磁場の空間分布にそのまま適用できない。",
       "clinical": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。",
       "misconception": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
       "quiz": {
