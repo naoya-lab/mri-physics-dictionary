@@ -8124,5 +8124,203 @@
       "pitfalls": "硬化性血管腫や急速濃染型は非典型。EOBでは偽性washoutに注意。ADC単独で良悪性確定不可。",
       "reference": "https://doi.org/10.1016/j.jhep.2016.04.001"
     }
+  },
+  {
+    "title": "下垂体MRI・微小腺腫と造影速度",
+    "category": "臨床MRI",
+    "explanation": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
+    "latex": [
+      "R_1=1/T_1=1/T_{1,0}+r_1C",
+      "T_1=(1/T_{1,0}+r_1C)^{-1}"
+    ],
+    "steps": [
+      {
+        "text": "秒に統一して正常前葉を計算",
+        "latex": "T_1=(1+4\\times0.75)^{-1}=0.25\\;s"
+      },
+      {
+        "text": "腺腫",
+        "latex": "T_1=(1+4\\times0.25)^{-1}=0.5\\;s"
+      }
+    ],
+    "symbols": {
+      "T1": "縦緩和時間 s",
+      "R1": "縦緩和率 s⁻¹",
+      "r1": "縦緩和能 L/(mmol s)",
+      "C": "濃度 mmol/L"
+    },
+    "diagram": [
+      "視交叉（上）→下垂体茎→前葉・後葉（下）",
+      "造影早期：正常前葉明るい／腺腫相対的に暗い",
+      "後期：信号差が縮小する場合あり"
+    ],
+    "example": "造影前1000 ms、r1=4、濃度0.75と0.25で250と500 ms。",
+    "source": "https://www.ncbi.nlm.nih.gov/books/NBK279161/",
+    "clinicalGuide": {
+      "anatomy": "トルコ鞍内の前葉・後葉、上方の視交叉、側方の海綿静脈洞。",
+      "planning": "Sag位置決めから鞍全体を含む薄いCor、正中を含むSag。",
+      "protocol": "単純Cor/Sag T1、Cor T2 FSE、必要時dynamic Cor T1、造影後Cor/Sag T1。FOV160–180 mm、厚さ2–3 mmは例。GE SPGR系も候補。",
+      "findings": "正常後葉T1高信号、微小腺腫は早期相対的低信号。",
+      "pitfalls": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。",
+      "reference": "https://www.ncbi.nlm.nih.gov/books/NBK279161/"
+    },
+    "id": "mri-110",
+    "formula": "R_1=1/T_1=1/T_{1,0}+r_1C",
+    "updated": "2026-12-19",
+    "status": "新規",
+    "learning": {
+      "intro": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
+      "goal": "下垂体MRI・微小腺腫と造影速度を説明できる",
+      "why": "単純Cor/Sag T1、Cor T2 FSE、必要時dynamic Cor T1、造影後Cor/Sag T1。FOV160–180 mm、厚さ2–3 mmは例。GE SPGR系も候補。",
+      "middle": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。",
+      "conditions": "同一初期T1、一定緩和能の近似。信号はTR、FA、TEにも依存。",
+      "clinical": "正常後葉T1高信号、微小腺腫は早期相対的低信号。",
+      "misconception": "造影パターンは多様。磁化率、部分容積、正常変異に注意。造影適応・安全確認。",
+      "quiz": {
+        "q": "微小腺腫のダイナミック撮像の目的は？",
+        "a": "正常前葉との早期造影差を捉える。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "title": "心筋Perfusion・飽和回復と心筋血流予備能",
+    "category": "臨床MRI",
+    "explanation": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+    "latex": [
+      "dM_z/dt=(M_0-M_z)/T_1",
+      "M_z=M_0(1-e^{-TS/T_1})",
+      "MPR=MBF_{stress}/MBF_{rest}"
+    ],
+    "steps": [
+      {
+        "text": "理想飽和直後",
+        "latex": "M_z(0)=0"
+      },
+      {
+        "text": "変数分離",
+        "latex": "dM_z/(M_0-M_z)=dt/T_1"
+      },
+      {
+        "text": "積分",
+        "latex": "-\\ln(1-M_z/M_0)=t/T_1"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-e^{-TS/T_1}"
+      },
+      {
+        "text": "血流予備能",
+        "latex": "2.8/0.8=3.5,\\quad1.2/0.8=1.5"
+      }
+    ],
+    "symbols": {
+      "Mz": "縦磁化 A/m",
+      "M0": "平衡磁化 A/m",
+      "TS": "飽和回復時間 ms",
+      "T1": "縦緩和時間 ms",
+      "MBF": "心筋血流 mL/min/g",
+      "MPR": "無次元"
+    },
+    "diagram": [
+      "心電図同期→飽和→回復→高速読み出し",
+      "左室内腔→心筋への初回通過",
+      "負荷正常：均一濃染／虚血：心内膜下低信号"
+    ],
+    "example": "TS100 ms、T1 300/600 msで回復率28.35/15.35%、比1.85。",
+    "source": "https://doi.org/10.1186/s12968-020-00607-1",
+    "clinicalGuide": {
+      "anatomy": "左室心筋、心内膜下、冠動脈支配領域。",
+      "planning": "左室長軸から短軸の心基部・中央・心尖部を設定。",
+      "protocol": "ECG同期、飽和回復高速T1 GRE等、負荷・必要時安静、LGE併用。GEの対応Perfusionシーケンスは機種確認。",
+      "findings": "負荷のみ灌流欠損、LGEなしは可逆性虚血を示唆。",
+      "pitfalls": "dark rim artifact、体動、造影信号非線形性。負荷薬の禁忌・監視・緊急対応を施設手順で確認。",
+      "reference": "https://doi.org/10.1186/s12968-020-00607-1"
+    },
+    "id": "mri-111",
+    "formula": "dM_z/dt=(M_0-M_z)/T_1",
+    "updated": "2026-12-19",
+    "status": "新規",
+    "learning": {
+      "intro": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+      "goal": "心筋Perfusion・飽和回復と心筋血流予備能を説明できる",
+      "why": "ECG同期、飽和回復高速T1 GRE等、負荷・必要時安静、LGE併用。GEの対応Perfusionシーケンスは機種確認。",
+      "middle": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+      "conditions": "完全飽和、読み出し前の回復モデル。実際の信号やMBF定量には追加モデルが必要。",
+      "clinical": "負荷のみ灌流欠損、LGEなしは可逆性虚血を示唆。",
+      "misconception": "dark rim artifact、体動、造影信号非線形性。負荷薬の禁忌・監視・緊急対応を施設手順で確認。",
+      "quiz": {
+        "q": "LGEとPerfusionの違いは？",
+        "a": "LGEは組織障害、Perfusionは血液供給を主に評価。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "title": "末梢神経刺激PNS・傾斜磁場と誘導電場",
+    "category": "RF・安全",
+    "explanation": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+    "latex": [
+      "SR=dG/dt",
+      "B_z=B_0+xG_x(t)",
+      "\\partial B_z/\\partial t=x\\,dG_x/dt",
+      "\\mathcal E=-d\\Phi_B/dt",
+      "|E|=(r/2)|dB/dt|"
+    ],
+    "steps": [
+      {
+        "text": "固定位置で静磁場一定",
+        "latex": "\\partial B_z/\\partial t=xSR"
+      },
+      {
+        "text": "一様磁場に垂直な円形経路",
+        "latex": "\\Phi_B=\\pi r^2B"
+      },
+      {
+        "text": "円周方向の一様電場",
+        "latex": "2\\pi rE=-\\pi r^2dB/dt"
+      },
+      {
+        "text": "大きさ",
+        "latex": "|E|=r|dB/dt|/2"
+      }
+    ],
+    "symbols": {
+      "SR": "スルーレート T/m/s",
+      "G": "傾斜磁場 T/m",
+      "B": "磁束密度 T",
+      "x": "位置 m",
+      "r": "半径 m",
+      "E": "電場 V/m",
+      "Phi": "磁束 Wb"
+    },
+    "diagram": [
+      "急速な傾斜磁場変化→誘導電場→神経興奮",
+      "40 mT/mへ0.2 ms：急勾配／0.8 ms：緩勾配",
+      "PNS：神経刺激／SAR：RF吸収・発熱"
+    ],
+    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。",
+    "source": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "id": "mri-112",
+    "formula": "SR=dG/dt",
+    "updated": "2026-12-19",
+    "status": "新規",
+    "learning": {
+      "intro": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+      "goal": "末梢神経刺激PNS・傾斜磁場と誘導電場を説明できる",
+      "why": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+      "conditions": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
+      "clinical": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。",
+      "misconception": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
+      "quiz": {
+        "q": "患者が筋収縮を訴えたら？",
+        "a": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
   }
 ]
