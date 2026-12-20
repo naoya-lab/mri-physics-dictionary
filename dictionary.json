@@ -2583,30 +2583,39 @@
     "title": "折り返しとナイキスト条件",
     "formula": "\\Delta k\\leq\\frac1{L}",
     "latex": [
-      "\\Delta k\\leq\\frac1{L}"
+      "\\Delta k\\leq\\frac1{L}",
+      "FOV_y=1/\\Delta k_y",
+      "\\Delta y=FOV_y/N_y",
+      "e^{-i2\\pi n\\Delta k_y(y+FOV_y)}=e^{-i2\\pi n\\Delta k_y y}"
     ],
-    "explanation": "被写体の空間範囲Lを超えない周期的複製を避けるには再構成FOV≥Lが必要。",
-    "example": "FOV 200 mmに240 mmの被写体があると折り返し得る。",
-    "source": "https://www.cis.rit.edu/htbooks/mri/",
-    "updated": "2026-12-12",
+    "explanation": "等間隔Cartesian収集では画像はFOV周期で複製される。受信信号の支持範囲がFOVを超えると重なりが生じ得る。画素サイズ自体は原因ではない。",
+    "example": "FOV 200→100 mm、N=200固定でΔk=5→10 m⁻¹、画素1→0.5 mm。収集FOVを400 mm、N=400にすれば画素1 mmを維持し中央200 mmを表示できる。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/; https://pmc.ncbi.nlm.nih.gov/articles/PMC4613875/; https://pmc.ncbi.nlm.nih.gov/articles/PMC9081950/; https://mriquestions.com/phase-oversampling.html",
+    "updated": "2026-12-21",
     "status": "関連学習履歴から再構成・補足",
     "diagram": [
       "離散k空間",
       "画像周期",
-      "被写体が周期を超えると折返し"
+      "被写体が周期を超えると折返し",
+      "位置yとy+FOVは全整数ラインで同じ位相",
+      "No Phase Wrap：収集FOV拡大→位相ライン追加→中央を切り出す"
     ],
     "steps": [
       {
-        "text": "出発式・定義",
-        "latex": "FOV=1/\\Delta k"
+        "text": "等間隔の位相エンコード",
+        "latex": "k_y=n\\Delta k_y,\\quad n\\in\\mathbb Z"
       },
       {
-        "text": "条件を代入または成分を分離",
-        "latex": "FOV\\ge L"
+        "text": "位置を1/Δkだけ移動した位相項",
+        "latex": "e^{-i2\\pi n\\Delta k_y(y+1/\\Delta k_y)}=e^{-i2\\pi n\\Delta k_y y}e^{-i2\\pi n}"
       },
       {
-        "text": "式を整理",
-        "latex": "\\Delta k\\le1/L"
+        "text": "整数周期は同じ位相",
+        "latex": "e^{-i2\\pi n}=1"
+      },
+      {
+        "text": "区別できる周期と被写体幅の条件",
+        "latex": "FOV_y=1/\\Delta k_y\\ge L"
       }
     ],
     "figure": {
@@ -2620,24 +2629,27 @@
       "goal": "折り返しとナイキスト条件の基本原理を理解する",
       "why": "折返しを防ぐ",
       "conditions": "Cartesian等間隔サンプリング",
-      "clinical": "位相FOV拡大やオーバーサンプリング",
-      "misconception": "折返しは単なるぼけではない",
+      "clinical": "位相FOV拡大、位相方向変更、外側信号の飽和、局所コイル、位相オーバーサンプリング。3Dではスライスエンコード方向も注意。",
+      "misconception": "BW増加や低磁場化は磁化率対策であり、通常の位相折り返しの直接対策ではない。",
       "quiz": {
-        "q": "FOVが被写体より小さいと？",
-        "a": "折返しリスク"
+        "q": "位相FOVを半分にするとΔkyは？ No Phase Wrapの原理は？",
+        "a": "Δkyは2倍。収集FOVを広げ、必要な中央範囲を切り出す。"
       },
       "prerequisites": [
         "mri-15"
       ],
-      "middle": "被写体の空間範囲Lを超えない周期的複製を避けるには再構成FOV≥Lが必要。",
+      "middle": "等間隔Cartesian収集では画像はFOV周期で複製される。受信信号の支持範囲がFOVを超えると重なりが生じ得る。画素サイズ自体は原因ではない。",
       "related": [
         "mri-60"
-      ]
+      ],
+      "ge": "No Phase Wrapは位相方向の収集FOVを拡大する。分解能維持にはライン追加が必要。NEXや部分収集の調整は機種依存。"
     },
     "symbols": {
       "Δk": "空間周波数間隔（cycles/mm）",
       "L": "対象物の幅（mm）",
-      "FOV": "視野（mm）"
+      "FOV": "視野（mm）",
+      "Ny": "位相画素数（無次元）",
+      "y": "位置（mまたはmm、Δkと整合）"
     }
   },
   {
@@ -8342,6 +8354,209 @@
       "quiz": {
         "q": "患者が筋収縮を訴えたら？",
         "a": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-113",
+    "category": "臨床MRI",
+    "title": "距骨骨軟骨損傷・足関節MRI",
+    "explanation": "関節軟骨と軟骨下骨の損傷。骨髄浮腫はT1低信号、T2脂肪抑制高信号。",
+    "formula": "V=\\Delta x\\Delta y\\Delta z",
+    "latex": [
+      "V=\\Delta x\\Delta y\\Delta z"
+    ],
+    "steps": [
+      {
+        "text": "関連する物理量の定義",
+        "latex": "V=\\Delta x\\Delta y\\Delta z"
+      }
+    ],
+    "symbols": {
+      "V": "体積 mm³",
+      "Δx,Δy,Δz": "各方向寸法 mm"
+    },
+    "diagram": [
+      "距骨滑車→軟骨→軟骨下骨／損傷時は欠損と浮腫"
+    ],
+    "example": "画素0.5×0.5 mm、厚2 mmで0.5 mm³。",
+    "source": "https://doi.org/10.5334/jbr-btr.1377",
+    "updated": "2026-12-21",
+    "status": "新規",
+    "clinicalGuide": {
+      "anatomy": "距骨は脛骨・腓骨・踵骨・舟状骨と関節を形成。",
+      "planning": "Sag/Corで距骨滑車、Axで周囲靱帯。",
+      "protocol": "T1 FSE、PD FS/T2 FS、必要時STIR。FOV120–160 mm、厚2–3 mmは例。",
+      "findings": "正常：軟骨・軟骨下骨が連続。異常：欠損、骨髄浮腫、骨軟骨片。",
+      "pitfalls": "骨片周囲の液体信号は不安定性を示唆するが確定しない。専用コイル、金属安全確認。",
+      "reference": "https://doi.org/10.5334/jbr-btr.1377"
+    },
+    "learning": {
+      "intro": "関節軟骨と軟骨下骨の損傷。骨髄浮腫はT1低信号、T2脂肪抑制高信号。",
+      "goal": "距骨骨軟骨損傷・足関節MRIを説明できる",
+      "why": "Sag/Corで距骨滑車、Axで周囲靱帯。",
+      "middle": "関節軟骨と軟骨下骨の損傷。骨髄浮腫はT1低信号、T2脂肪抑制高信号。",
+      "conditions": "直方体ボクセルの公称体積。",
+      "clinical": "正常：軟骨・軟骨下骨が連続。異常：欠損、骨髄浮腫、骨軟骨片。",
+      "misconception": "骨片周囲の液体信号は不安定性を示唆するが確定しない。専用コイル、金属安全確認。",
+      "quiz": {
+        "q": "骨片と母床間の液体信号は何を示唆？",
+        "a": "不安定性。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-114",
+    "category": "臨床MRI",
+    "title": "直腸癌MRI・深達度と斜位断",
+    "explanation": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
+    "formula": "S=S_0e^{-b\\,ADC}",
+    "latex": [
+      "S=S_0e^{-b\\,ADC}"
+    ],
+    "steps": [
+      {
+        "text": "関連する物理量の定義",
+        "latex": "S=S_0e^{-b\\,ADC}"
+      }
+    ],
+    "symbols": {
+      "S,S0": "信号値",
+      "b": "s/mm²",
+      "ADC": "mm²/s"
+    },
+    "diagram": [
+      "内腔→粘膜下層→固有筋層→直腸間膜脂肪／T3は筋層を越える"
+    ],
+    "example": "b=1000、ADC=0.001 mm²/sならS/S0=0.368。",
+    "source": "https://doi.org/10.1007/s00330-017-5026-2",
+    "updated": "2026-12-21",
+    "status": "新規",
+    "clinicalGuide": {
+      "anatomy": "固有筋層T2低信号、周囲脂肪高信号、直腸間膜筋膜低信号。",
+      "planning": "Sagで腫瘍を確認し局所長軸に垂直な斜位Ax。下部は括約筋に沿うCorも。",
+      "protocol": "非脂肪抑制高分解能T2 FSE、DWI/ADC。厚3 mm以下、面内1 mm未満は目安。",
+      "findings": "正常：筋層連続。T3：筋層外へ腫瘍進展。一般にDWI高、ADC低。",
+      "pitfalls": "線維化・粘液癌・部分容積に注意。造影は必須ではない。安全確認。",
+      "reference": "https://doi.org/10.1007/s00330-017-5026-2"
+    },
+    "learning": {
+      "intro": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
+      "goal": "直腸癌MRI・深達度と斜位断を説明できる",
+      "why": "Sagで腫瘍を確認し局所長軸に垂直な斜位Ax。下部は括約筋に沿うCorも。",
+      "middle": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
+      "conditions": "単指数拡散、同一初期信号を仮定。",
+      "clinical": "正常：筋層連続。T3：筋層外へ腫瘍進展。一般にDWI高、ADC低。",
+      "misconception": "線維化・粘液癌・部分容積に注意。造影は必須ではない。安全確認。",
+      "quiz": {
+        "q": "筋層を越えて脂肪へ浸潤する分類は？",
+        "a": "T3。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-115",
+    "category": "臨床MRI",
+    "title": "三叉神経痛・神経血管圧迫MRI",
+    "explanation": "第5脳神経。V1眼神経、V2上顎神経、V3下顎神経。代表的原因血管は上小脳動脈。",
+    "formula": "\\Delta f_{band}=1/TR",
+    "latex": [
+      "\\Delta f_{band}=1/TR"
+    ],
+    "steps": [
+      {
+        "text": "関連する物理量の定義",
+        "latex": "\\Delta f_{band}=1/TR"
+      }
+    ],
+    "symbols": {
+      "TR": "秒",
+      "Δf": "Hz"
+    },
+    "diagram": [
+      "橋→神経根→三叉神経節→V1/V2/V3／血管圧迫で変形"
+    ],
+    "example": "TR=4 msならバンド間隔250 Hz、最初±125 Hz。",
+    "source": "https://doi.org/10.1111/ene.13950",
+    "updated": "2026-12-21",
+    "status": "新規",
+    "clinicalGuide": {
+      "anatomy": "橋の神経根進入部、三叉神経、上小脳動脈。",
+      "planning": "橋からMeckel腔まで薄い3D収集、任意断面MPR。",
+      "protocol": "GE 3D FIESTA、3D TOF、T2/FLAIR、必要時DWI・造影T1。等方0.4–0.8 mmは例。",
+      "findings": "正常：高信号CSF中の低信号神経。異常：血管接触に伴う神経変形・萎縮。",
+      "pitfalls": "接触のみで症候性と断定しない。バンディング、腫瘍・脱髄も確認。",
+      "reference": "https://doi.org/10.1111/ene.13950"
+    },
+    "learning": {
+      "intro": "第5脳神経。V1眼神経、V2上顎神経、V3下顎神経。代表的原因血管は上小脳動脈。",
+      "goal": "三叉神経痛・神経血管圧迫MRIを説明できる",
+      "why": "橋からMeckel腔まで薄い3D収集、任意断面MPR。",
+      "middle": "第5脳神経。V1眼神経、V2上顎神経、V3下顎神経。代表的原因血管は上小脳動脈。",
+      "conditions": "通常の180°交互RF位相、オンレゾナンス中心。",
+      "clinical": "正常：高信号CSF中の低信号神経。異常：血管接触に伴う神経変形・萎縮。",
+      "misconception": "接触のみで症候性と断定しない。バンディング、腫瘍・脱髄も確認。",
+      "quiz": {
+        "q": "代表的圧迫血管は？",
+        "a": "上小脳動脈。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-116",
+    "category": "臨床MRI",
+    "title": "脊髄腫瘍・存在部位と造影MRI",
+    "explanation": "髄内は脊髄内部、硬膜内髄外は硬膜内かつ脊髄外、硬膜外は硬膜外。",
+    "formula": "R_1=1/T_{1,0}+r_1C",
+    "latex": [
+      "R_1=1/T_{1,0}+r_1C"
+    ],
+    "steps": [
+      {
+        "text": "関連する物理量の定義",
+        "latex": "R_1=1/T_{1,0}+r_1C"
+      }
+    ],
+    "symbols": {
+      "R1": "s⁻¹",
+      "T1,0": "秒",
+      "r1": "L/(mmol s)",
+      "C": "mmol/L"
+    },
+    "diagram": [
+      "中心：脊髄／周囲：CSF／境界：硬膜／外側：硬膜外腔"
+    ],
+    "example": "T1=1 s、r1=4、C=0.25なら造影後0.5 s。",
+    "source": "https://acsearch.acr.org/docs/69484/Narrative/",
+    "updated": "2026-12-21",
+    "status": "新規",
+    "clinicalGuide": {
+      "anatomy": "脊髄→くも膜下腔（CSF）→硬膜→硬膜外腔→骨。",
+      "planning": "Sagで上下範囲、Axで存在区画と圧排方向。",
+      "protocol": "T1/T2 FSE、STIR、必要時造影T1 FS。厚3 mm前後は例、部位に応じ調整。",
+      "findings": "上衣腫は主に髄内、神経鞘腫・髄膜腫は主に硬膜内髄外、椎体転移の硬膜外進展。",
+      "pitfalls": "例外あり。脊髄T2高信号は浮腫・グリオーシス等。圧迫は迅速評価、造影安全確認。",
+      "reference": "https://acsearch.acr.org/docs/69484/Narrative/"
+    },
+    "learning": {
+      "intro": "髄内は脊髄内部、硬膜内髄外は硬膜内かつ脊髄外、硬膜外は硬膜外。",
+      "goal": "脊髄腫瘍・存在部位と造影MRIを説明できる",
+      "why": "Sagで上下範囲、Axで存在区画と圧排方向。",
+      "middle": "髄内は脊髄内部、硬膜内髄外は硬膜内かつ脊髄外、硬膜外は硬膜外。",
+      "conditions": "一定緩和能・濃度の近似。",
+      "clinical": "上衣腫は主に髄内、神経鞘腫・髄膜腫は主に硬膜内髄外、椎体転移の硬膜外進展。",
+      "misconception": "例外あり。脊髄T2高信号は浮腫・グリオーシス等。圧迫は迅速評価、造影安全確認。",
+      "quiz": {
+        "q": "神経鞘腫の代表的区画は？",
+        "a": "硬膜内髄外。"
       },
       "related": [],
       "prerequisites": []
