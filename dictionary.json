@@ -8561,5 +8561,111 @@
       "related": [],
       "prerequisites": []
     }
+  },
+  {
+    "id": "mri-117",
+    "category": "RF・安全",
+    "title": "ファラデーの電磁誘導の法則",
+    "aliases": [
+      "ファラデーの法則",
+      "電磁誘導",
+      "Faraday's law",
+      "Faraday law",
+      "レンツの法則",
+      "磁束",
+      "誘導起電力",
+      "電場の線積分",
+      "誘導電場",
+      "電流密度"
+    ],
+    "formula": "\\mathcal E=-\\frac{d\\Phi_B}{dt}",
+    "latex": [
+      "\\Phi_B=\\int_A\\mathbf B\\cdot d\\mathbf A",
+      "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l=-\\frac{d\\Phi_B}{dt}",
+      "|E|=\\frac r2\\left|\\frac{dB}{dt}\\right|",
+      "\\mathbf J=\\sigma\\mathbf E"
+    ],
+    "explanation": "固定閉経路を貫く磁束の時間変化が誘導起電力を生む。負号はレンツの法則を表す。起電力は単位電荷当たりの仕事であり、電場とは異なる。",
+    "steps": [
+      {
+        "text": "磁束：一様磁場と平面の面法線の角度θ",
+        "latex": "\\Phi_B=BA\\cos\\theta"
+      },
+      {
+        "text": "電荷に働く力と微小仕事",
+        "latex": "\\mathbf F=q\\mathbf E,\\quad dW=q\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "固定閉経路の単位電荷当たりの仕事",
+        "latex": "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "ファラデーの法則",
+        "latex": "\\mathcal E=-d\\Phi_B/dt"
+      },
+      {
+        "text": "垂直な一様磁場と固定円形経路",
+        "latex": "\\Phi_B=\\pi r^2 B"
+      },
+      {
+        "text": "円対称で接線方向の電場が一定",
+        "latex": "\\oint_C E\\,dl=2\\pi rE"
+      },
+      {
+        "text": "磁束の時間微分を代入",
+        "latex": "2\\pi rE=-\\pi r^2 dB/dt"
+      },
+      {
+        "text": "両辺を2πrで割り絶対値を取る",
+        "latex": "|E|=(r/2)|dB/dt|"
+      },
+      {
+        "text": "等方的オーム性導体の電流密度",
+        "latex": "\\mathbf J=\\sigma\\mathbf E"
+      }
+    ],
+    "symbols": {
+      "ℰ": "誘導起電力 V",
+      "ΦB": "磁束 Wb",
+      "B": "磁束密度 T",
+      "E": "電場 V/m",
+      "r": "半径 m",
+      "A": "面積 m²",
+      "θ": "面法線との角度 rad",
+      "q": "電荷 C",
+      "W": "仕事 J",
+      "dl": "微小変位 m",
+      "J": "電流密度 A/m²",
+      "σ": "電気伝導率 S/m",
+      "t": "時間 s"
+    },
+    "example": "半径0.1 m、垂直な一様磁場の変化率30 T/sなら電場1.5 V/m、起電力の大きさ0.942 V。σ=0.2 S/mの仮想等方導体では電流密度0.3 A/m²。人体の実測値ではない。",
+    "diagram": [
+      "磁場の時間変化→磁束変化→誘導起電力",
+      "円の面積πr²→磁束",
+      "円周2πr→接線電場の線積分",
+      "誘導電場→電流密度→神経刺激や発熱"
+    ],
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
+    "updated": "2026-12-21",
+    "status": "新規",
+    "learning": {
+      "intro": "磁場の変化は電場を生じさせる。",
+      "goal": "磁束・起電力・電場を区別し円形経路の式を導出する",
+      "why": "PNSとRF熱傷の物理的背景を理解する",
+      "conditions": "固定経路。円形の式は垂直な一様磁場と円対称な接線電場に限定。実際の人体や傾斜磁場分布、PNS閾値の予測には使えない。移動経路では運動起電力も考慮する。",
+      "clinical": "PNSは傾斜磁場変化、RF熱傷はRF電磁場との結合などが原因。全身SARだけで局所熱傷は予測できない。",
+      "misconception": "起電力の単位はV、電場はV/m、電流密度はA/m²。負号は磁束変化を妨げる向きを表す。",
+      "middle": "線積分は経路に沿う電場成分の積算。円周と面積の比からr/2が得られる。",
+      "quiz": {
+        "q": "半径0.1 m、磁場変化率30 T/sの理想円形モデルの電場は？",
+        "a": "1.5 V/m"
+      },
+      "related": [
+        "mri-37",
+        "mri-112"
+      ],
+      "prerequisites": []
+    }
   }
 ]
