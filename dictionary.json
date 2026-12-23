@@ -8848,14 +8848,14 @@
       "冠状断：付着部と側副靱帯",
       "横断像：横断面と合併損傷"
     ],
-    "source": "https://acsearch.acr.org/docs/69419/Narrative/; https://doi.org/10.1148/radiology.181.2.1924785",
+    "source": "https://acsearch.acr.org/docs/69419/Narrative/; https://doi.org/10.1148/radiology.181.2.1924785; https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/; https://pmc.ncbi.nlm.nih.gov/articles/PMC6105474/",
     "updated": "2026-12-23",
     "status": "新規",
     "learning": {
       "intro": "後十字靱帯は脛骨の後方移動を制動する。前十字靱帯は前方移動を制動する。",
       "goal": "PCLの解剖・機能・損傷所見・撮像断面を説明する",
       "why": "矢状断PDまたはT2系で走行を確認し、脂肪抑制PD/T2で浮腫や合併損傷を評価する。",
-      "clinical": "膝をコイル内で安定させ、矢状断を大腿骨顆に合わせ、冠状断・横断像を併用する。GEではFSE系のPD脂肪抑制・T2脂肪抑制などを施設条件に応じて使用する。慢性損傷では連続性が残る場合もあるため形態・臨床所見を併せる。",
+      "clinical": "膝をコイル内で安定させ、矢状断を大腿骨顆に合わせ、冠状断・横断像を併用する。GEではFSE系のPD脂肪抑制・T2脂肪抑制などを施設条件に応じて使用する。慢性損傷では連続性が残る場合もあるため形態・臨床所見を併せる。 原典の図24は正常PCL、図27は完全断裂の実MRI。日本語対応：posterior cruciate ligament＝後十字靱帯、femoral condyle＝大腿骨顆、tibia＝脛骨。",
       "conditions": "単一指数・同一初期信号の理想モデル。短TEのマジックアングルや部分容積に注意。",
       "misconception": "PCLは前方ではなく後方移動を制動する。高信号だけで断裂を確定しない。",
       "quiz": {
@@ -8872,6 +8872,14 @@
         "mri-86",
         "mri-24"
       ]
+    },
+    "clinicalGuide": {
+      "anatomy": "大腿骨内側顆外側面と脛骨後方顆間部を結ぶ。前外側束・後内側束からなる。",
+      "planning": "膝専用コイル。矢状断は大腿骨顆後縁に概ね直交、冠状断は概ね平行。PCL全長と付着部を含める。",
+      "protocol": "矢状断PD/T2脂肪抑制、冠状断・横断PD脂肪抑制、非脂肪抑制画像も併用。",
+      "findings": "正常は均一な低信号。損傷では肥厚、内部高信号、線維途絶、付着部剥離を確認。",
+      "pitfalls": "double PCL signは半月板転位片による所見。慢性損傷では連続性があっても機能不全を否定できない。",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/"
     }
   }
 ]
