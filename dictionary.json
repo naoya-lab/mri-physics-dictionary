@@ -7090,9 +7090,9 @@
       "内膜高→JZ低→外筋層中間",
       "T1高信号→脂肪抑制T1で血液と脂肪を鑑別"
     ],
-    "example": "T2 40/150 ms、TE100 msで8.21%/51.34%、理想最適TE72.1 ms。",
-    "source": "https://doi.org/10.1007/s00330-017-5157-5; https://doi.org/10.1007/s13244-017-0576-z",
-    "updated": "2026-12-15",
+    "example": "T2 40/150 ms、TE100 msで8.21%/51.34%、理想最適TE72.1 ms。 S0=100、雑音SD4、内膜T2=150 ms、接合帯40 ms。TE60:67.03/22.31、CNR11.18。TE120:44.93/4.98、CNR9.99。最適TE=40×150/(150−40)×ln(150/40)=72.10 ms（mri-57参照）。",
+    "source": "https://doi.org/10.1007/s00330-017-5157-5; https://doi.org/10.1007/s13244-017-0576-z; https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/",
+    "updated": "2026-12-24",
     "status": "新規",
     "learning": {
       "intro": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
@@ -7100,7 +7100,7 @@
       "why": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。",
       "middle": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
       "conditions": "等しい初期信号、一定雑音、単純T2減衰。",
-      "clinical": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。",
+      "clinical": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。 腺筋症は内膜腺と間質が筋層内に存在し、境界不明瞭な接合帯肥厚や小嚢胞を示す。筋腫は平滑筋由来の良性腫瘍で典型的に境界明瞭な結節。接合帯は内側筋層。矢状断T2で内膜・筋層・接合帯、体部長軸に直交する斜位横断で病変分布、T1脂肪抑制で出血成分を評価。",
       "misconception": "STIRは脂肪特異的ではなく短T1出血も抑制し得る。",
       "quiz": {
         "q": "脂肪と出血を鑑別する撮像は？",
@@ -7114,6 +7114,20 @@
       "prerequisites": [
         "mri-25",
         "mri-57"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "子宮内膜、接合帯（内側筋層）、外側筋層、子宮頸部。",
+      "planning": "子宮長軸に沿う矢状断と体部長軸に直交する斜位横断。",
+      "protocol": "T2 FSE、T1脂肪抑制またはDixon水画像。施設条件に応じ追加撮像。",
+      "findings": "内膜T2高、接合帯低、外側筋層中間。腺筋症は不明瞭な肥厚、筋腫は明瞭な結節が典型。",
+      "pitfalls": "接合帯12 mm以上のみで確定しない。月経周期、一過性子宮収縮、筋腫変性に注意。",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/",
+      "imageReferences": [
+        {
+          "label": "腺筋症のMRI画像総説（原典）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/"
+        }
       ]
     }
   },
