@@ -8721,7 +8721,7 @@
     "diagram": [
       "RF照射→二乗→時間平均→平方根"
     ],
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "status": "新規",
     "learning": {
       "intro": "RF送信磁場の共回転成分の二乗平均平方根。SARは吸収電力であり別の指標。",
@@ -8793,7 +8793,7 @@
     "diagram": [
       "複数TE画像→画素別減衰フィット→T2値マップ"
     ],
-    "updated": "2026-12-23",
+    "updated": "2026-12-24",
     "status": "新規",
     "learning": {
       "intro": "複数TEの信号減衰から画素ごとのT2を推定する。軟骨変性で延長する傾向があるが特異的ではない。",
@@ -8879,7 +8879,13 @@
       "protocol": "矢状断PD/T2脂肪抑制、冠状断・横断PD脂肪抑制、非脂肪抑制画像も併用。",
       "findings": "正常は均一な低信号。損傷では肥厚、内部高信号、線維途絶、付着部剥離を確認。",
       "pitfalls": "double PCL signは半月板転位片による所見。慢性損傷では連続性があっても機能不全を否定できない。",
-      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/"
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/",
+      "imageReferences": [
+        {
+          "label": "膝関節MRI総説：正常・損傷PCLの原典",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/"
+        }
+      ]
     }
   },
   {
@@ -8897,7 +8903,7 @@
       "斜位矢状断：関節窩全周の補助評価"
     ],
     "example": "バンカート損傷は前下方関節唇、SLAP損傷は上方関節唇、ヒルサックス損傷は上腕骨頭後外側の陥没損傷。",
-    "source": "https://acsearch.acr.org/docs/3101482/Narrative/",
+    "source": "https://acsearch.acr.org/docs/3101482/Narrative/; https://pmc.ncbi.nlm.nih.gov/articles/PMC6110058/; https://pmc.ncbi.nlm.nih.gov/articles/PMC5646151/",
     "updated": "2026-12-24",
     "status": "新規",
     "learning": {
@@ -8925,8 +8931,22 @@
       "planning": "肩専用コイル。横断像と関節窩・腱板に合わせた斜位冠状断、斜位矢状断。",
       "protocol": "PD/T2脂肪抑制を複数断面。直接MR関節造影ではT1脂肪抑制を併用。",
       "findings": "断裂線、剥離、転位、傍関節唇嚢胞、骨頭陥没を評価。",
-      "pitfalls": "上方関節唇の正常変異を断裂と混同しない。",
-      "reference": "https://acsearch.acr.org/docs/3101482/Narrative/"
+      "pitfalls": "上方関節唇の正常変異を断裂と混同しない。 上方関節唇下陥凹、前上方関節唇下孔、Buford complex（前上方関節唇欠如と肥厚した中関節上腕靱帯）に注意。",
+      "reference": "https://acsearch.acr.org/docs/3101482/Narrative/",
+      "imageReferences": [
+        {
+          "label": "正常関節唇（図2）・SLAP損傷（図5〜8）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6110058/"
+        },
+        {
+          "label": "肩関節不安定症・バンカート損傷の画像",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5646151/"
+        },
+        {
+          "label": "正常関節唇とSLAP損傷の比較・T2 Mapping（図3）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10179291/"
+        }
+      ]
     }
   }
 ]
