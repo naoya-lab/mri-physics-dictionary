@@ -8359,19 +8359,19 @@
       "閉経路を微小区間に分割→電場の接線成分×区間長→一周分を加算",
       "電場と進行方向が平行：正／直交：ゼロ／逆向き：負"
     ],
-    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。 別例：30 mT/mを0.3 msで立ち上げると100 T/m/s。x=0.15 mで15 T/s、半径0.08 mの一様磁場近似では0.6 V/m、起電力の大きさ約0.302 V。",
+    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。 別例：30 mT/mを0.3 msで立ち上げると100 T/m/s。x=0.15 mで15 T/s、半径0.08 mの一様磁場近似では0.6 V/m、起電力の大きさ約0.302 V。 40 mT/mを0.2/0.5 msで立ち上げると200/80 T/(m·s)。後者は前者の40%。",
     "source": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
     "id": "mri-112",
     "formula": "SR=dG/dt",
-    "updated": "2026-12-20",
+    "updated": "2026-12-24",
     "status": "新規",
     "learning": {
       "intro": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
       "goal": "末梢神経刺激PNS・傾斜磁場と誘導電場を説明できる",
       "why": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
-      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。 線積分は経路に沿う電場成分の積算であり、単位はV/m×m=V。静電場の閉経路積分はゼロだが、誘導電場では一般にゼロではない。",
+      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。 線積分は経路に沿う電場成分の積算であり、単位はV/m×m=V。静電場の閉経路積分はゼロだが、誘導電場では一般にゼロではない。 Gx=∂Bz/∂x、SRx=∂Gx/∂t。誘導電場による膜電位変化が刺激閾値を超えると活動電位が発生する。PNSはRF吸収によるSARとは異なる。",
       "conditions": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。 固定経路、円筒対称の一様磁場変化を仮定。実際の傾斜磁場の空間分布にそのまま適用できない。",
-      "clinical": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。",
+      "clinical": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。 EPIの高速極性反転ではPNSが問題になり得る。刺激は波形・持続時間・コイル形状等に依存。騒音は静磁場中のコイル電流に働くローレンツ力 F=I L×B0 による機械振動。",
       "misconception": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
       "quiz": {
         "q": "患者が筋収縮を訴えたら？",
@@ -8661,15 +8661,15 @@
       "σ": "電気伝導率 S/m",
       "t": "時間 s"
     },
-    "example": "半径0.1 m、垂直な一様磁場の変化率30 T/sなら電場1.5 V/m、起電力の大きさ0.942 V。σ=0.2 S/mの仮想等方導体では電流密度0.3 A/m²。人体の実測値ではない。",
+    "example": "半径0.1 m、垂直な一様磁場の変化率30 T/sなら電場1.5 V/m、起電力の大きさ0.942 V。σ=0.2 S/mの仮想等方導体では電流密度0.3 A/m²。人体の実測値ではない。 半径0.1 m、0.01 Tを0.5 msで変化させる一様磁場モデル：面積0.031416 m²、変化率20 T/s、起電力0.62832 V、円周電場1 V/m。半径2倍で起電力4倍、電場2倍。",
     "diagram": [
       "磁場の時間変化→磁束変化→誘導起電力",
       "円の面積πr²→磁束",
       "円周2πr→接線電場の線積分",
       "誘導電場→電流密度→神経刺激や発熱"
     ],
-    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
-    "updated": "2026-12-21",
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields; https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks",
+    "updated": "2026-12-24",
     "status": "新規",
     "learning": {
       "intro": "磁場の変化は電場を生じさせる。",
