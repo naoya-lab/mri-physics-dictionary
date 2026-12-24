@@ -1329,8 +1329,8 @@
     "title": "SNR・加算・帯域幅",
     "formula": "SNR∝V √(NEX/BW)",
     "explanation": "独立雑音の加算では信号がN倍、雑音標準偏差が√N倍。白色雑音では帯域幅の平方根に比例する雑音。",
-    "example": "NEXを4倍でSNR2倍。BWを2倍でSNR約70.7%。他条件一定、BW定義を固定。",
-    "updated": "2026-12-24",
+    "example": "NEXを4倍でSNR2倍。BWを2倍でSNR約70.7%。他条件一定、BW定義を固定。 FOV160 mm、320×320、厚さ3→2 mm、NEX一定：画素0.5 mm、体積0.75→0.50 mm³、理想SNR比66.7%。スライス方向の部分容積低減とSNR低下の交換条件。",
+    "updated": "2026-12-25",
     "status": "学習履歴を基に再構成・補足",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
@@ -8863,13 +8863,13 @@
       "横断像：横断面と合併損傷"
     ],
     "source": "https://acsearch.acr.org/docs/69419/Narrative/; https://doi.org/10.1148/radiology.181.2.1924785; https://pmc.ncbi.nlm.nih.gov/articles/PMC7571514/; https://pmc.ncbi.nlm.nih.gov/articles/PMC6105474/",
-    "updated": "2026-12-24",
+    "updated": "2026-12-25",
     "status": "新規",
     "learning": {
       "intro": "後十字靱帯は脛骨の後方移動を制動する。前十字靱帯は前方移動を制動する。",
       "goal": "PCLの解剖・機能・損傷所見・撮像断面を説明する",
       "why": "矢状断PDまたはT2系で走行を確認し、脂肪抑制PD/T2で浮腫や合併損傷を評価する。",
-      "clinical": "膝をコイル内で安定させ、矢状断を大腿骨顆に合わせ、冠状断・横断像を併用する。GEではFSE系のPD脂肪抑制・T2脂肪抑制などを施設条件に応じて使用する。慢性損傷では連続性が残る場合もあるため形態・臨床所見を併せる。 原典の図24は正常PCL、図27は完全断裂の実MRI。日本語対応：posterior cruciate ligament＝後十字靱帯、femoral condyle＝大腿骨顆、tibia＝脛骨。 PCLは大腿骨内側顆の外側面、ACLは外側顆の内側面に付着。回旋安定性にも寄与するが主な制動はPCLが脛骨後方、ACLが前方。ダブルPCLサインは典型的に内側半月板バケツ柄断裂の転位片。",
+      "clinical": "膝をコイル内で安定させ、矢状断を大腿骨顆に合わせ、冠状断・横断像を併用する。GEではFSE系のPD脂肪抑制・T2脂肪抑制などを施設条件に応じて使用する。慢性損傷では連続性が残る場合もあるため形態・臨床所見を併せる。 原典の図24は正常PCL、図27は完全断裂の実MRI。日本語対応：posterior cruciate ligament＝後十字靱帯、femoral condyle＝大腿骨顆、tibia＝脛骨。 PCLは大腿骨内側顆の外側面、ACLは外側顆の内側面に付着。回旋安定性にも寄与するが主な制動はPCLが脛骨後方、ACLが前方。ダブルPCLサインは典型的に内側半月板バケツ柄断裂の転位片。 基本矢状断は横断像上の大腿骨後顆線に垂直、斜位は靱帯走行に合わせ調整。冠状断で側副靱帯・半月板・付着部を評価。PD FSEは長TR・比較的短い実効TEでT1/T2強調を抑え解剖とSNRを確保し、脂肪抑制で浮腫を見やすくする。長TEでマジックアングル高信号は減弱しやすいが単独で鑑別しない。参考条件（施設固有値ではない）：PD FSE TR2500–5000 ms、実効TE15–35 ms、T2 FSE脂肪抑制 TR3000–6000 ms、TE60–100 ms。",
       "conditions": "単一指数・同一初期信号の理想モデル。短TEのマジックアングルや部分容積に注意。",
       "misconception": "PCLは前方ではなく後方移動を制動する。高信号だけで断裂を確定しない。",
       "quiz": {
@@ -8880,7 +8880,9 @@
         "mri-86",
         "mri-24",
         "mri-57",
-        "mri-103"
+        "mri-103",
+        "mri-17",
+        "mri-36"
       ],
       "prerequisites": [
         "mri-86",
