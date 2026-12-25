@@ -32,3 +32,13 @@ a{color:#08747b;text-underline-offset:3px}input[type=range]{accent-color:var(--a
 @media(min-width:700px){#cats{grid-template-columns:repeat(3,minmax(0,1fr))}article{padding:22px}main{padding:26px 24px}}
 @media(hover:hover){button:not(:disabled):hover{border-color:#65a8ad;box-shadow:0 3px 9px #17364d10}#cats button:not([aria-pressed=true]):hover{background:#f0fafa}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+#list table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem;overflow-wrap:anywhere}
+#list td,#list th{padding:6px 3px;border-bottom:1px solid #aac1ce;text-align:left}
+#list th{background:#edf5f7}
+#list figure{margin:12px 0}
+#list svg:not(.katex svg),#list canvas{display:block;width:100%;max-width:420px;margin:auto;height:auto}
+#list figure svg[viewBox="0 0 120 100"]{max-width:210px}
+#list .formula{padding:8px;font-size:16px;white-space:normal}
+.formula .katex-display>.katex>.katex-html{white-space:normal;line-height:1.9}
+.formula .katex-html>.base{white-space:nowrap}
+.formula.final{border-left:4px solid #107491}
