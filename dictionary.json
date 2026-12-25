@@ -1329,7 +1329,7 @@
     "title": "SNR・加算・帯域幅",
     "formula": "SNR∝V √(NEX/BW)",
     "explanation": "独立雑音の加算では信号がN倍、雑音標準偏差が√N倍。白色雑音では帯域幅の平方根に比例する雑音。",
-    "example": "NEXを4倍でSNR2倍。BWを2倍でSNR約70.7%。他条件一定、BW定義を固定。 FOV160 mm、320×320、厚さ3→2 mm、NEX一定：画素0.5 mm、体積0.75→0.50 mm³、理想SNR比66.7%。スライス方向の部分容積低減とSNR低下の交換条件。",
+    "example": "NEXを4倍でSNR2倍。BWを2倍でSNR約70.7%。他条件一定、BW定義を固定。 FOV160 mm、320×320、厚さ3→2 mm、NEX一定：画素0.5 mm、体積0.75→0.50 mm³、理想SNR比66.7%。スライス方向の部分容積低減とSNR低下の交換条件。 股関節高分解能例：FOV180/160 mm、matrix320/400、厚3/2 mm、NEX各2。画素0.5625/0.4 mm、体積0.94921875/0.32 mm³、SNR比0.3371。同等SNRのNEX=2×(0.94921875/0.32)²=17.598（整数18）。他条件一定の理想式。",
     "updated": "2026-12-25",
     "status": "学習履歴を基に再構成・補足",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
@@ -8963,6 +8963,53 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10179291/"
         }
       ]
+    }
+  },
+  {
+    "id": "mri-122",
+    "category": "臨床MRI",
+    "title": "股関節MRI・関節唇損傷とFAI",
+    "explanation": "寛骨臼縁の線維軟骨である関節唇は関節安定性、関節液の密閉、荷重分散に寄与する。Cam形態は骨頭頸部移行部の非球形化、Pincer形態は寛骨臼の過剰被覆。",
+    "formula": "",
+    "latex": [],
+    "steps": [],
+    "symbols": {},
+    "diagram": [
+      "冠状断：上方関節唇",
+      "斜位横断：大腿骨頸部長軸に平行",
+      "放射状断面：頸部長軸周囲の評価"
+    ],
+    "example": "正常関節唇は低信号、液体を含む断裂線や傍関節唇嚢胞は液体強調像で高信号を示し得る。",
+    "source": "https://acsearch.acr.org/docs/69425/Narrative/",
+    "updated": "2026-12-25",
+    "status": "新規",
+    "learning": {
+      "intro": "股関節唇と骨形態を評価する。",
+      "goal": "Cam/Pincer形態と撮像断面を区別する。",
+      "why": "関節唇・軟骨損傷の機序を理解する。",
+      "clinical": "PD/T2 FSE脂肪抑制、直接MR関節造影ではT1脂肪抑制。斜位横断や放射状撮像で骨頭頸部移行部と関節唇を評価。",
+      "conditions": "画像形態のみで症候性FAIを診断しない。α角は断面・測定法依存。",
+      "misconception": "非造影T1脂肪抑制を直接MR関節造影と混同しない。",
+      "quiz": {
+        "q": "CamとPincerの異常部位は？",
+        "a": "大腿骨頭頸部移行部と寛骨臼過剰被覆。"
+      },
+      "related": [
+        "mri-121",
+        "mri-17",
+        "mri-12"
+      ],
+      "prerequisites": [
+        "mri-12"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "寛骨臼、関節唇、大腿骨頭・頸部、関節軟骨。",
+      "planning": "冠状・矢状・頸部長軸に沿う斜位横断。必要時放射状撮像。",
+      "protocol": "小FOV PD/T2 FSE脂肪抑制、T1、適応に応じ直接MR関節造影T1脂肪抑制。GE CUBEは3D FSEの選択肢。",
+      "findings": "断裂線、剥離、傍関節唇嚢胞、軟骨損傷、骨形態。",
+      "pitfalls": "正常変異、部分容積、無症候性骨形態。",
+      "reference": "https://acsearch.acr.org/docs/69425/Narrative/"
     }
   }
 ]
