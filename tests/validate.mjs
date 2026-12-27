@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const read=p=>fs.readFileSync(p,'utf8');
+const manifest=JSON.parse(read('data/manifest.json'));
+const entries=manifest.files.flatMap(p=>{const rows=JSON.parse(read(p));const key=p.split('/').pop().replace('.json','');assert(rows.every(x=>manifest.categoryGroups[key].includes(x.category)),p);return rows;});
+assert(entries.length>0);assert.equal(new Set(entries.map(x=>x.id)).size,entries.length);assert(entries.every(x=>/^mri-\\d+$/.test(x.id)&&x.title&&x.category));
+const ids=new Set(entries.map(x=>x.id));for(const x of entries)for(const id of [...(Array.isArray(x.related)?x.related:[]),...(Array.isArray(x.learning?.related)?x.learning.related:[])])if(typeof id==='string'&&/^mri-\\d+$/.test(id))assert(ids.has(id),x.id+' -> '+id);
+const scripts=[...read('index.html').matchAll(/<script src="\\.\\/([^"?]+)(?:\\?[^" ]*)?"/g)].map(x=>x[1]);new vm.Script(scripts.map(read).join('\\n;\\n'));
+console.log('Validated '+entries.length+' entries and '+scripts.length+' scripts');
