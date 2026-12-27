@@ -1074,6 +1074,11 @@
         "latex": "\\dot D=-D/T_1"
       },
       {
+        "title": "変数分離と積分",
+        "text": "Dがゼロでない区間で両辺をDで割り、初期値から積分する。符号は指数解で保存される。",
+        "latex": "\\int_{D(0)}^{D(t)}\\frac{dD}{D}=-\\int_0^t\\frac{dt'}{T_1}\\quad\\Rightarrow\\quad\\ln|D(t)/D(0)|=-t/T_1"
+      },
+      {
         "title": "縦磁化の回復解",
         "text": "D=M_z−M_0 と置き、初期値D(0)を用いて変数分離する。D=0は定常解。",
         "latex": "D(t)=D(0)e^{-t/T_1},\\quad M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
