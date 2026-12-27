@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "files": [
+    "data/math.json",
+    "data/physics.json",
+    "data/sequences.json",
+    "data/imaging.json",
+    "data/safety.json",
+    "data/clinical-neuro.json",
+    "data/clinical-msk.json",
+    "data/clinical-body.json"
+  ],
+  "categoryGroups": {
+    "math": [
+      "数学基礎"
+    ],
+    "physics": [
+      "基礎物理",
+      "緩和"
+    ],
+    "sequences": [
+      "RFパルス",
+      "基本シーケンス",
+      "脂肪抑制",
+      "画像コントラスト",
+      "DWI",
+      "MRA・灌流",
+      "定量MRI"
+    ],
+    "imaging": [
+      "k空間",
+      "撮像条件",
+      "画像再構成",
+      "アーチファクト"
+    ],
+    "safety": [
+      "RF・安全",
+      "MRI造影剤"
+    ],
+    "clinical-neuro": [
+      "脳・頭頸部",
+      "脊椎・末梢神経"
+    ],
+    "clinical-msk": [
+      "運動器"
+    ],
+    "clinical-body": [
+      "腹部",
+      "骨盤",
+      "心臓",
+      "乳房"
+    ]
+  }
+}
