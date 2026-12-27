@@ -1,0 +1,2964 @@
+[
+  {
+    "id": "mri-7",
+    "category": "RFパルス",
+    "title": "フリップ角",
+    "formula": "α = γ∫B₁⁺(t)dt",
+    "explanation": "共鳴条件の回転座標系で横方向RF磁場により磁化が回転。一定位相の矩形パルスならα=γB₁⁺τ。",
+    "example": "1 msの90°パルスに必要なB₁⁺は約5.87 μT。αはrad。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\alpha=\\gamma\\int B_1^+(t)\\,dt"
+    ],
+    "steps": [
+      {
+        "text": "回転座標系での角速度",
+        "latex": "\\omega_1=\\gamma B_1^+(t)"
+      },
+      {
+        "text": "微小回転角",
+        "latex": "d\\alpha=\\omega_1dt"
+      },
+      {
+        "text": "積分",
+        "latex": "\\alpha=\\gamma\\int_0^\\tau B_1^+(t)dt"
+      },
+      {
+        "text": "矩形RFなら定数を外へ",
+        "latex": "\\alpha=\\gamma B_1^+\\int_0^\\tau dt=\\gamma B_1^+\\tau"
+      },
+      {
+        "text": "90°に必要な振幅",
+        "latex": "B_1^+=\\frac{\\pi}{2\\gamma\\tau}"
+      }
+    ],
+    "diagram": [
+      "縦磁化 ↑",
+      "共鳴RFの横磁場 B₁⁺ → 回転",
+      "縦成分 M₀cosα、横成分 M₀sinα"
+    ],
+    "figure": {
+      "title": "RFフリップ角",
+      "x": "縦磁化",
+      "y": "横磁化",
+      "kind": "rotation"
+    },
+    "learning": {
+      "intro": "RF磁場を加える時間や強さによって磁化を倒す角度を調整します。",
+      "goal": "フリップ角の基本原理を理解する",
+      "sim": 8,
+      "why": "励起角や再収束角が信号とRF負荷に与える影響を理解するため。",
+      "conditions": "共鳴条件、一定RF位相、緩和無視、B1+は共回転成分。",
+      "clinical": "GREでは角度とTRで信号が変化し、FSEでは再収束角がSARやエコー経路に影響する。",
+      "misconception": "RFの周波数を2倍にしても角度が2倍になるとは限らない。",
+      "quiz": {
+        "q": "矩形RFの振幅を2倍にすると角度は？",
+        "a": "同じ時間・共鳴条件なら2倍。"
+      },
+      "prerequisites": [
+        "mri-1"
+      ],
+      "related": [
+        "mri-4",
+        "mri-5",
+        "mri-8",
+        "mri-9",
+        "mri-10",
+        "mri-79"
+      ]
+    },
+    "symbols": {
+      "α": "フリップ角（rad）",
+      "γ": "磁気回転比（rad/s/T）",
+      "B_1^+": "共回転RF磁場（T）",
+      "τ": "RF印加時間（s）"
+    }
+  },
+  {
+    "id": "mri-9",
+    "category": "RFパルス",
+    "title": "RFスポイリング",
+    "formula": "φₙ = φ₀ + n(n+1)Δφ/2",
+    "explanation": "各RFパルスの位相増分を段階的に変え、受信位相も対応させて残留横磁化の寄与を抑える。添字の起点には流儀がある。",
+    "example": "勾配スポイリングと併用。完全な横磁化消失を保証する式ではない。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\phi_n=\\phi_0+\\frac{n(n+1)}2\\Delta\\phi"
+    ],
+    "diagram": [
+      "RF位相を毎回変える",
+      "位相増分も毎回変える",
+      "受信位相は現在のRFに追従 → 過去の経路を抑制"
+    ],
+    "steps": [
+      {
+        "text": "n回目の増分",
+        "latex": "\\phi_n-\\phi_{n-1}=n\\Delta\\phi"
+      },
+      {
+        "text": "全増分を加算",
+        "latex": "\\phi_n=\\phi_0+\\Delta\\phi\\sum_{j=1}^n j"
+      },
+      {
+        "text": "等差数列を逆順と足す",
+        "latex": "2\\sum_{j=1}^n j=n(n+1)"
+      },
+      {
+        "text": "回数に対して二次的に増えます。",
+        "latex": "\\phi_n=\\phi_0+\\frac{n(n+1)}2\\Delta\\phi",
+        "title": "対にした和を2で割って元の総和に戻し、位相増分を掛けて初期位相に足します"
+      }
+    ],
+    "figure": {
+      "title": "RF位相増分",
+      "x": "RF番号",
+      "y": "累積位相（規格化）",
+      "kind": "square"
+    },
+    "learning": {
+      "intro": "RFの位相を毎回変え、以前の励起から残った信号が揃いにくくなるようにします。",
+      "goal": "RFスポイリングの基本原理を理解する",
+      "why": "SPGRで過去の横磁化経路を抑える理由を理解するため。",
+      "conditions": "二次位相増分方式の例。受信位相と傾斜磁場スポイリングも関与する。",
+      "clinical": "GEのSPGRはRFスポイリングを利用する代表的な名称。詳細設定は装置・版に依存する。",
+      "misconception": "RFスポイリングは単純に全ての横磁化を物理的にゼロにする操作ではない。",
+      "quiz": {
+        "q": "増分117°、初期位相0°なら2回目の累積位相は？",
+        "a": "351°（117+234）。"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "related": [
+        "mri-11",
+        "mri-75"
+      ]
+    },
+    "symbols": {
+      "φ_n": "n回目RF位相（degまたはrad）",
+      "Δφ": "位相増分の増分（同じ角度単位）",
+      "n": "RF番号（無次元）"
+    }
+  },
+  {
+    "id": "mri-10",
+    "category": "基本シーケンス",
+    "title": "SE信号",
+    "formula": "S ∝ ρ(1−e^(−TR/T₁))e^(−TE/T₂)",
+    "explanation": "90°励起前の縦磁化回復とエコーまでの横緩和を掛け合わせた近似。180°パルスが静的位相差を再収束する。",
+    "example": "長TRでT₁差を抑え、長TEでT₂差を強調。理想パルス等の仮定。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+    ],
+    "diagram": [
+      "90°励起 → 位相分散",
+      "180°再収束 → 静的位相差を反転",
+      "TEでエコー形成、T₂減衰は残る"
+    ],
+    "steps": [
+      {
+        "text": "単純化した励起前回復",
+        "latex": "M_z(TR)\\approx M_0(1-e^{-TR/T_1})"
+      },
+      {
+        "text": "90°で横磁化へ",
+        "latex": "M_{xy}(0)=M_z(TR)"
+      },
+      {
+        "text": "TEまでの横緩和",
+        "latex": "M_{xy}(TE)=M_{xy}(0)e^{-TE/T_2}"
+      },
+      {
+        "text": "励起の直前までに回復した縦磁化が横面へ倒れ、TEまで減衰するので二つの残存係数を掛けます。",
+        "latex": "S\\propto M_0(1-e^{-TR/T_1})e^{-TE/T_2}"
+      },
+      {
+        "text": "平衡磁化をプロトン密度に比例とする",
+        "latex": "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+      }
+    ],
+    "figure": {
+      "title": "スピンエコー",
+      "x": "90°",
+      "y": "180° → エコー",
+      "kind": "echo"
+    },
+    "learning": {
+      "intro": "一度乱れたスピンの位相を180度パルスで反転させ、静的な周波数差による乱れを再収束させます。",
+      "goal": "SE信号の基本原理を理解する",
+      "why": "SEが静的な磁場不均一による位相分散を再収束する理由を理解するため。",
+      "conditions": "理想90°・180°、静的離調、単一指数緩和。信号式は励起前回復を単純化した近似。",
+      "clinical": "SE/FSEはGREより静的離調に強いが、拡散や磁化率による全ての影響を消せるわけではない。",
+      "misconception": "180°パルスはT2緩和そのものを逆転しない。",
+      "quiz": {
+        "q": "TE=80ms、T2=80msなら横緩和による残存率は？",
+        "a": "約36.8%。"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-5",
+        "mri-6",
+        "mri-7"
+      ],
+      "related": [
+        "mri-12"
+      ]
+    },
+    "symbols": {
+      "TR": "繰り返し時間（ms）",
+      "TE": "エコー時間（ms）",
+      "T_1,T_2": "緩和時間（ms）",
+      "ρ": "プロトン密度（相対値または個数/m³）",
+      "S": "信号（任意単位）"
+    }
+  },
+  {
+    "id": "mri-11",
+    "category": "基本シーケンス",
+    "title": "SPGRの定常信号・Ernst角（spoiled GRE）",
+    "formula": "S ∝ ρ sinα(1−E₁)/(1−E₁cosα) × e^(−TE/T₂*)； E₁=e^(−TR/T₁)； cosαE=E₁",
+    "explanation": "残留横磁化が十分にスポイルされ、同じTR・FAの励起を繰り返して定常状態に達した場合の式。通常のGRE全般やbSSFPには適用できない。TEまでのT2*減衰を単一指数で近似し、M0がプロトン密度ρに比例すると仮定する。Ernst角は特定組織の信号を最大にする角度で、組織間コントラストを最大にする角度とは限らない。",
+    "example": "TR=20 ms、T1=500 msならErnst角16.10°、T1=2000 msなら8.09°。固定TE・完全スポイル。",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
+    "source": "https://doi.org/10.1063/1.1719961",
+    "latex": [
+      "S\\propto\\rho\\frac{(1-E_1)\\sin\\alpha}{1-E_1\\cos\\alpha}e^{-TE/T_2^*}",
+      "E_1=e^{-TR/T_1}",
+      "\\alpha_E=\\cos^{-1}(E_1)"
+    ],
+    "symbols": {
+      "S": "信号強度（任意単位）",
+      "ρ": "プロトン密度",
+      "M₀": "平衡縦磁化",
+      "M_z": "励起直前の縦磁化",
+      "E₁": "TR中のT1緩和係数（無次元）",
+      "α": "フリップ角（微分ではrad）",
+      "α_E": "Ernst角",
+      "TR・TE・T₁・T₂*": "時間。同一単位で代入"
+    },
+    "steps": [
+      {
+        "text": "① RF直後の縦磁化",
+        "latex": "M_z^+=M_z^-\\cos\\alpha"
+      },
+      {
+        "text": "② 次の励起直前までT1回復",
+        "latex": "M_{z,n+1}^-=M_0(1-E_1)+E_1M_{z,n}^-\\cos\\alpha"
+      },
+      {
+        "text": "③ 定常状態では各励起直前の縦磁化が等しい",
+        "latex": "M_z^-=\\frac{M_0(1-E_1)}{1-E_1\\cos\\alpha}"
+      },
+      {
+        "text": "④ 横磁化に変換しTEまで減衰",
+        "latex": "S\\propto M_z^-\\sin\\alpha\\,e^{-TE/T_2^*}"
+      },
+      {
+        "text": "⑤ αに依存する部分を微分",
+        "latex": "\\frac{d}{d\\alpha}\\frac{\\sin\\alpha}{1-E_1\\cos\\alpha}=\\frac{\\cos\\alpha-E_1}{(1-E_1\\cos\\alpha)^2}"
+      },
+      {
+        "text": "⑥ 微分が0になる条件",
+        "latex": "\\cos\\alpha_E=E_1,\\quad\\alpha_E=\\arccos(e^{-TR/T_1})"
+      }
+    ],
+    "diagram": [
+      "反復RF",
+      "縦磁化回復",
+      "定常状態"
+    ],
+    "figure": {
+      "title": "SPGR定常信号",
+      "x": "フリップ角",
+      "y": "相対信号",
+      "kind": "ernst"
+    },
+    "learning": {
+      "intro": "短い間隔でRFを繰り返すと磁化の回復と消費が釣り合います。信号が最大になる角度があります。",
+      "goal": "SPGRの定常信号・Ernst角（spoiled GRE）の基本原理を理解する",
+      "sim": 4,
+      "why": "定常状態で信号を最大化する",
+      "conditions": "完全スポイル、一定TR・FA、定常状態。厳密式に短TR条件は不要。",
+      "clinical": "FAを上げすぎると飽和する",
+      "misconception": "Ernst角は全組織で同じではない",
+      "quiz": {
+        "q": "T1が長くなると最適角は？",
+        "a": "小さくなる"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-7",
+        "mri-9"
+      ],
+      "middle": "残留横磁化が十分にスポイルされ、同じTR・FAの励起を繰り返して定常状態に達した場合の式。通常のGRE全般やbSSFPには適用できない。TEまでのT2*減衰を単一指数で近似し、M0がプロトン密度ρに比例すると仮定する。Ernst角は特定組織の信号を最大にする角度で、組織間コントラストを最大にする角度とは限らない。",
+      "related": [
+        "mri-26",
+        "mri-63",
+        "mri-64"
+      ]
+    }
+  },
+  {
+    "id": "mri-12",
+    "category": "基本シーケンス",
+    "title": "FSE・ETL",
+    "formula": "撮像時間 ≈ TR×Ny×NEX/(ETL×R)",
+    "explanation": "1 TRに複数の再収束パルスを使い位相エンコード線を複数取得。中心k空間を取得するTEが実効TE。",
+    "example": "ETL=8なら理想的にSEの約1/8。エコー間のT₂減衰でぼけることがある。端数やショット・スライス制約を無視。",
+    "updated": "2026-12-24",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "T_{\\rm scan}\\approx\\frac{TR\\,N_y\\,NEX}{ETL\\,R}"
+    ],
+    "diagram": [
+      "励起",
+      "複数エコー",
+      "複数のk空間行"
+    ],
+    "steps": [
+      {
+        "text": "割り切れる場合です。",
+        "latex": "N_{shot}=N_y/(ETL R)",
+        "title": "励起一回にETL行を測り、R倍間引くので全行数を両方で割ります"
+      },
+      {
+        "text": "一回にTRを使い、さらに加算回数分だけ全体を繰り返します。",
+        "latex": "T=TR\\,N_{shot}NEX"
+      },
+      {
+        "text": "取得回数を行数の商に置き換えると、ETLを倍にしたとき時間が半分になると読めます。",
+        "latex": "T=TR\\,N_yNEX/(ETL R)"
+      }
+    ],
+    "figure": {
+      "title": "FSEエコートレイン",
+      "x": "エコー番号",
+      "y": "相対信号",
+      "kind": "train"
+    },
+    "learning": {
+      "intro": "一度の励起で複数のエコーを取得し、撮像を速くします。",
+      "goal": "FSE・ETLの基本原理を理解する",
+      "why": "撮像時間を短縮する",
+      "conditions": "一定ETLの2D FSE近似",
+      "clinical": "ETL増加で時間短縮、ぼけやRF負荷に注意 TR3 s、位相256、NEX2、ETL8→16で理想撮像時間192→96秒。実効TEは中心k空間取得時刻でありETL増加で必ず延長するわけではない。ぼけの詳細はmri-39参照。",
+      "misconception": "全エコーの信号は同じではない",
+      "quiz": {
+        "q": "ETLを2倍にすると時間は？",
+        "a": "理想条件で半分"
+      },
+      "prerequisites": [
+        "mri-10",
+        "mri-19"
+      ],
+      "middle": "1 TRに複数の再収束パルスを使い位相エンコード線を複数取得。中心k空間を取得するTEが実効TE。",
+      "related": [
+        "mri-19",
+        "mri-32",
+        "mri-39",
+        "mri-62"
+      ]
+    },
+    "symbols": {
+      "Tscan": "撮像時間（s）",
+      "TR": "繰り返し時間（s）",
+      "Ny": "位相エンコード数（回）",
+      "NEX": "加算回数（無次元）",
+      "ETL": "1励起当たりのエコー数（無次元）",
+      "R": "加速率（無次元）"
+    }
+  },
+  {
+    "id": "mri-13",
+    "category": "基本シーケンス",
+    "title": "反転回復・FLAIR・STIR",
+    "formula": "Mz=M₀(1−2e^(−TI/T₁))； TInull=T₁ ln2",
+    "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。 STIRはShort TI Inversion Recovery。造影によるT1短縮は濃度と縦緩和能の近似式で表せる。脂肪T1=280 msならTI=194.08 ms。造影病変が同じT1に近づくと抑制される。",
+    "example": "T₁=4000 msならTI≈2773 ms。FLAIRは主に脳脊髄液、STIRは短T₁の脂肪を抑制。有限TRや読み出しにより最適TIは変化。",
+    "updated": "2026-12-12",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1148/rg.341135130 ; https://doi.org/10.3174/ajnr.A5528 ; https://doi.org/10.1148/radiographics.19.2.g99mr03373",
+    "latex": [
+      "M_z=M_0(1-2e^{-TI/T_1})",
+      "TI_{\\rm null}=T_1\\ln 2",
+      "S=M_0\\left|1-2e^{-TI/T_1}\\right|e^{-TE/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "完全反転直後の磁化。",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "そこから平衡値を引いた差だけがTIの間に減衰します。",
+        "latex": "M_z(TI)=M_0+(-M_0-M_0)e^{-TI/T_1}",
+        "title": "完全反転直後は負の平衡値です"
+      },
+      {
+        "text": "共通の平衡値をくくるとゼロ点を決める括弧が残ります。",
+        "latex": "M_z(TI)=M_0(1-2e^{-TI/T_1})",
+        "title": "反転直後のずれは平衡値の負の二倍です"
+      },
+      {
+        "text": "Null点で縦磁化はゼロ。",
+        "latex": "e^{-TI/T_1}=\\frac12"
+      },
+      {
+        "text": "自然対数をとる。",
+        "latex": "TI_{\\rm null}=T_1\\ln 2"
+      },
+      {
+        "text": "90度励起で縦磁化を横磁化に変換し、絶対値再構成とT2減衰を考慮",
+        "latex": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
+      },
+      {
+        "text": "脂肪T1=250msのnull",
+        "latex": "TI=250\\ln2=173.2868\\ \\mathrm{ms}"
+      },
+      {
+        "text": "縦緩和率の濃度依存",
+        "latex": "1/T_1=1/T_{1,0}+r_1C"
+      },
+      {
+        "text": "脂肪のnull",
+        "latex": "TI=280\\ln2=194.08\\,\\mathrm{ms}"
+      }
+    ],
+    "diagram": [
+      "反転",
+      "縦磁化回復",
+      "ゼロ交差"
+    ],
+    "figure": {
+      "title": "反転回復",
+      "x": "TI/T1",
+      "y": "Mz/M0",
+      "kind": "ir"
+    },
+    "learning": {
+      "intro": "磁化を反転してから待つと、特定の組織の縦磁化がゼロになる瞬間を利用できます。",
+      "goal": "反転回復・FLAIR・STIRの基本原理を理解する",
+      "sim": 3,
+      "why": "特定組織の信号を抑える",
+      "conditions": "完全反転・十分長いTRの近似",
+      "clinical": "FLAIRは髄液、STIRは短T1脂肪を抑制。新鮮圧迫骨折の骨髄浮腫は通常T1低・STIR高信号。浮腫の残存期間には個人差がある。",
+      "misconception": "STIRは脂肪だけに選択的ではない",
+      "quiz": {
+        "q": "T1が1000msのnullは？",
+        "a": "693ms"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-7"
+      ],
+      "middle": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。",
+      "related": [
+        "mri-29",
+        "mri-51",
+        "mri-56",
+        "mri-67"
+      ]
+    },
+    "symbols": {
+      "M0": "平衡磁化",
+      "Mz": "縦磁化",
+      "TI": "反転から励起まで ms",
+      "TE": "励起からエコーまで ms",
+      "T1,T2": "緩和時間 ms",
+      "r_1": "縦緩和能（L/mmol/s）",
+      "C": "造影剤濃度（mmol/L）"
+    }
+  },
+  {
+    "id": "mri-20",
+    "category": "DWI",
+    "title": "拡散とADC",
+    "formula": "S(b)=S₀e^(−b·ADC)； ADC=ln(S₀/Sb)/b",
+    "explanation": "ガウス拡散の位相分散により信号が指数減衰する近似。単一指数モデル。",
+    "example": "b=1000 s/mm²、Sb/S₀=0.5ならADC≈0.693×10⁻³ mm²/s。",
+    "updated": "2026-12-12",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S(b)=S_0e^{-b\\,ADC}",
+      "ADC=\\frac{\\ln(S_0/S_b)}{b}"
+    ],
+    "steps": [
+      {
+        "text": "単一指数の拡散信号を仮定。",
+        "latex": "S_b=S_0e^{-b\\,ADC}"
+      },
+      {
+        "text": "b=0の信号で割る。",
+        "latex": "\\frac{S_b}{S_0}=e^{-b\\,ADC}"
+      },
+      {
+        "text": "負号を消すため比を逆にし、ゼロでないbで割ります。",
+        "latex": "ADC=\\frac{\\ln(S_0/S_b)}{b}",
+        "title": "両信号が正なら自然対数で指数が取り出せます"
+      }
+    ],
+    "diagram": [
+      "拡散",
+      "位相分散",
+      "信号減衰"
+    ],
+    "figure": {
+      "title": "拡散信号",
+      "x": "b×ADC",
+      "y": "S/S0",
+      "kind": "decay"
+    },
+    "learning": {
+      "intro": "水分子の移動によって位相が乱れ、拡散が大きいほど信号が低下します。",
+      "goal": "拡散とADCの基本原理を理解する",
+      "sim": 7,
+      "why": "拡散制限を評価する",
+      "conditions": "単指数ADCモデル・同一TE",
+      "clinical": "高bで拡散強調、SNR低下",
+      "misconception": "DWI高信号だけで制限と断定しない",
+      "quiz": {
+        "q": "ADCが大きいほど信号は？",
+        "a": "低下する"
+      },
+      "prerequisites": [
+        "mri-5"
+      ],
+      "middle": "ガウス拡散の位相分散により信号が指数減衰する近似。単一指数モデル。",
+      "related": [
+        "mri-21",
+        "mri-22",
+        "mri-69"
+      ]
+    },
+    "symbols": {
+      "S₀, Sb": "b=0および拡散強調信号（同一任意単位）",
+      "b": "拡散感度（s/mm²）",
+      "ADC": "見かけの拡散係数（mm²/s）"
+    }
+  },
+  {
+    "id": "mri-21",
+    "category": "DWI",
+    "title": "b値",
+    "formula": "b=γ²G²δ²(Δ−δ/3)",
+    "explanation": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。 自由なガウス拡散では平均位相がゼロでも位相分散が残る。平衡化された有効勾配では部分積分により位相は−∫q dxとなる。独立なブラウン運動増分の分散を加算するとqの二乗が現れる。",
+    "example": "G=30 mT/m、δ=20 ms、Δ=40 ms → b=858.8 s/mm²（概算）。Gを2倍で4倍、δとΔを同時に2倍で8倍。b=1000、ADC=0.0008 mm²/sならS/S0=e^−0.8=44.93%。",
+    "updated": "2026-12-12",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
+    "source": "https://doi.org/10.1063/1.1695690 ; https://doi.org/10.1103/PhysRev.104.563",
+    "latex": [
+      "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)"
+    ],
+    "diagram": [
+      "第1勾配",
+      "一定q",
+      "第2勾配でqがゼロ"
+    ],
+    "steps": [
+      {
+        "text": "実効勾配を積分",
+        "latex": "q(t)=\\gamma\\int_0^tG_{\\rm eff}(u)du"
+      },
+      {
+        "text": "第一勾配",
+        "latex": "q(t)=\\gamma Gt\\quad(0\\le t\\le\\delta)"
+      },
+      {
+        "text": "待機区間",
+        "latex": "q(t)=\\gamma G\\delta\\quad(\\delta\\le t\\le\\Delta)"
+      },
+      {
+        "text": "第二勾配",
+        "latex": "q(t)=\\gamma G(\\Delta+\\delta-t)\\quad(\\Delta\\le t\\le\\Delta+\\delta)"
+      },
+      {
+        "text": "b値の定義",
+        "latex": "b=\\int q(t)^2dt"
+      },
+      {
+        "text": "第一・第三区間の積分",
+        "latex": "b_1=b_3=\\gamma^2G^2\\delta^3/3"
+      },
+      {
+        "text": "中央区間",
+        "latex": "b_2=\\gamma^2G^2\\delta^2(\\Delta-\\delta)"
+      },
+      {
+        "text": "合計",
+        "latex": "b=\\gamma^2G^2[2\\delta^3/3+\\delta^2(\\Delta-\\delta)]"
+      },
+      {
+        "text": "残る幅の係数は2/3から1を引いた−1/3で、有限幅の補正です。",
+        "latex": "b=\\gamma^2G^2\\delta^2(\\Delta-\\delta/3)",
+        "title": "共通のパルス幅の二乗を外に出します"
+      },
+      {
+        "text": "信号残存率",
+        "latex": "S/S_0=e^{-bADC}"
+      },
+      {
+        "text": "ブラウン運動の増分",
+        "latex": "\\langle dx\\rangle=0,\\quad\\langle(dx)^2\\rangle=2Ddt"
+      },
+      {
+        "text": "境界q(0)=q(TE)=0で部分積分",
+        "latex": "\\phi=\\int x\\,dq=-\\int q\\,dx"
+      },
+      {
+        "text": "位相分散とガウス特性関数",
+        "latex": "\\operatorname{Var}(\\phi)=2D\\int q^2dt,\\quad S/S_0=e^{-\\operatorname{Var}(\\phi)/2}=e^{-bD}"
+      }
+    ],
+    "figure": {
+      "title": "拡散勾配とq",
+      "x": "時間",
+      "y": "有効勾配・q",
+      "kind": "diff"
+    },
+    "learning": {
+      "intro": "拡散を検出する傾斜磁場の強さと時間によって、拡散への感度が決まります。",
+      "goal": "b値の基本原理を理解する",
+      "sim": 7,
+      "why": "拡散感度を設定する",
+      "conditions": "矩形PGSE・有効勾配",
+      "clinical": "高b値は拡散コントラストを強調するがSNR低下、TE延長、ノイズフロアによるADC過小評価に注意。",
+      "misconception": "bは勾配強度だけで決まらない",
+      "quiz": {
+        "q": "Gを2倍にすると？",
+        "a": "bは4倍"
+      },
+      "prerequisites": [
+        "mri-14",
+        "mri-20"
+      ],
+      "middle": "理想矩形のStejskal–Tanner勾配対において b=∫q(t)²dt、q=γ∫G_eff dt を積分。",
+      "related": []
+    },
+    "symbols": {
+      "q": "波数（rad/m）",
+      "D": "拡散係数（m²/s）"
+    }
+  },
+  {
+    "id": "mri-22",
+    "category": "DWI",
+    "title": "T2シャインスルー",
+    "formula": "S(b,TE)∝e^(−TE/T₂)e^(−b·ADC)",
+    "explanation": "長いT₂による高信号がDWIにも残る。高b値画像だけでは拡散制限と区別できない。",
+    "example": "ADC低値かどうか確認。ADCもノイズ・部分容積などの影響を受ける。",
+    "updated": "2026-12-12",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "S(b,TE)\\propto e^{-TE/T_2}e^{-b\\,ADC}"
+    ],
+    "diagram": [
+      "長いT2",
+      "高い基礎信号",
+      "DWIでも残存"
+    ],
+    "steps": [
+      {
+        "text": "拡散強調がなくてもTEまで横緩和するので、長いT2ほど基準信号が残ります。",
+        "latex": "S_0=C e^{-TE/T_2}"
+      },
+      {
+        "text": "同じTEで拡散による減衰が独立なら残存率を掛けます。",
+        "latex": "S_b=S_0e^{-bADC}"
+      },
+      {
+        "text": "正の基準信号で割ると共通のT2因子が消え、拡散の寄与を分けられます。",
+        "latex": "S_b/S_0=e^{-bADC}"
+      }
+    ],
+    "figure": {
+      "title": "T2シャインスルー",
+      "x": "b値（相対）",
+      "y": "DWI信号",
+      "kind": "shine"
+    },
+    "learning": {
+      "intro": "DWIの明るさは拡散だけでなくT2にも影響されます。ADC画像と比較する必要があります。",
+      "goal": "T2シャインスルーの基本原理を理解する",
+      "why": "DWI高信号を解釈する",
+      "conditions": "同一TEの単指数モデル",
+      "clinical": "ADCを併読する",
+      "misconception": "高DWI信号は必ず低ADCではない",
+      "quiz": {
+        "q": "長T2だけでもDWI高信号になる？",
+        "a": "なる"
+      },
+      "prerequisites": [
+        "mri-5",
+        "mri-20"
+      ],
+      "middle": "長いT₂による高信号がDWIにも残る。高b値画像だけでは拡散制限と区別できない。",
+      "related": [
+        "mri-81"
+      ]
+    },
+    "symbols": {
+      "S, S₀": "信号（任意単位）",
+      "C": "信号比例係数（任意単位）",
+      "TE, T₂": "エコー時間と横緩和時間（同じ時間単位）",
+      "b": "拡散感度（s/mm²）",
+      "ADC": "見かけの拡散係数（mm²/s）"
+    }
+  },
+  {
+    "id": "mri-25",
+    "category": "脂肪抑制",
+    "title": "Dixon法・CHESS",
+    "formula": "Δφ=2πΔf·TE； W=(IP+OP)/2； F=(IP−OP)/2",
+    "explanation": "理想的な複素同位相・逆位相信号はW+F、W−F。連立方程式で分離。CHESSは脂肪の共鳴周波数を選択励起しスポイルする。",
+    "example": "3 TでΔf≈447 Hz、最初の逆位相約1.12 ms、同位相約2.24 ms。実際はB₀補正・脂肪多ピークが必要。 W80 F20ならIP100、符号付きOP60、脂肪割合20%、水割合80%。絶対値OPではWとFの入れ替えを区別できない。",
+    "updated": "2026-12-27",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "W=\\frac{IP+OP}{2},\\quad F=\\frac{IP-OP}{2}",
+      "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+    ],
+    "steps": [
+      {
+        "text": "理想的な複素同位相信号。",
+        "latex": "IP=W+F"
+      },
+      {
+        "text": "理想的な複素逆位相信号。",
+        "latex": "OP=W-F"
+      },
+      {
+        "text": "2式を加える。",
+        "latex": "W=\\frac{IP+OP}{2}"
+      },
+      {
+        "text": "2式を引く。",
+        "latex": "F=\\frac{IP-OP}{2}"
+      }
+    ],
+    "diagram": [
+      "水脂肪同位相",
+      "逆位相",
+      "加減算"
+    ],
+    "figure": {
+      "title": "水脂肪位相",
+      "x": "同位相",
+      "y": "逆位相",
+      "kind": "dixon"
+    },
+    "learning": {
+      "intro": "水と脂肪の位相が揃う時刻と逆になる時刻の信号を利用して両者を分離します。",
+      "goal": "Dixon法・CHESSの基本原理を理解する",
+      "sim": 5,
+      "why": "水脂肪を分離する",
+      "conditions": "位相補正済み複素信号・単純二成分",
+      "clinical": "B0補正や多ピークモデルが重要",
+      "misconception": "絶対値だけでは符号を失う",
+      "quiz": {
+        "q": "IP100 OP60なら水は？",
+        "a": "80（符号付きOP）"
+      },
+      "prerequisites": [
+        "mri-1",
+        "mri-16"
+      ],
+      "middle": "理想的な複素同位相・逆位相信号はW+F、W−F。連立方程式で分離。CHESSは脂肪の共鳴周波数を選択励起しスポイルする。",
+      "related": [
+        "mri-67",
+        "mri-105"
+      ]
+    },
+    "symbols": {
+      "W, F": "水・脂肪の複素信号（任意単位）",
+      "IP, OP": "同位相・逆位相信号（同一単位）",
+      "Δφ": "位相差（rad）",
+      "Δf": "水脂肪周波数差（Hz）",
+      "TE": "エコー時間（s）"
+    }
+  },
+  {
+    "id": "mri-26",
+    "category": "MRA・灌流",
+    "title": "TOF-MRA",
+    "formula": "流入効果：静止組織の反復励起による飽和と新鮮血液の信号差",
+    "explanation": "短TRのGREで背景を抑え、撮像範囲外から入る未飽和血液を高信号にする。",
+    "example": "遅い血流や面内流、乱流で信号低下。脂肪抑制は背景改善に役立つが方式は条件依存。",
+    "updated": "2026-12-12",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "diagram": [
+      "未飽和血液が流入",
+      "反復RF",
+      "流出側で飽和"
+    ],
+    "steps": [
+      {
+        "text": "厚さLを一定の垂直速度で横切るので距離を速さで割ります。",
+        "latex": "t_{stay}=L/v"
+      },
+      {
+        "text": "滞在時間を励起間隔で割ると流入スピンが受けるパルス数の目安です。",
+        "latex": "N\\approx t_{stay}/TR=L/(vTR)"
+      },
+      {
+        "text": "励起直後に余弦倍された縦成分と平衡との差がTRの間にE₁倍に縮むので、流れが遅いほど反復飽和します。",
+        "latex": "M_{n+1}=M_0(1-E_1)+E_1M_n\\cos\\alpha"
+      }
+    ],
+    "figure": {
+      "title": "TOF流入飽和",
+      "x": "RF回数",
+      "y": "血液信号",
+      "kind": "tof"
+    },
+    "learning": {
+      "intro": "撮像範囲に新しく入ってきた血液は、繰り返し励起された背景より明るくなります。",
+      "goal": "TOF-MRAの基本原理を理解する",
+      "why": "非造影血管像を得る",
+      "conditions": "流入・反復励起モデル",
+      "clinical": "薄いスラブで飽和低減、境界に注意",
+      "misconception": "遅い血流は必ず明るいわけではない",
+      "quiz": {
+        "q": "速度が半分ならRF回数は？",
+        "a": "約2倍"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-11"
+      ],
+      "middle": "短TRのGREで背景を抑え、撮像範囲外から入る未飽和血液を高信号にする。",
+      "related": [
+        "mri-28",
+        "mri-77",
+        "mri-80"
+      ]
+    },
+    "symbols": {
+      "L": "スラブ厚（mm）",
+      "v": "スラブ法線方向の血流速度（mm/s）",
+      "TR": "繰り返し時間（s）",
+      "N": "励起回数",
+      "M₀, M_n": "平衡・第n回励起前の磁化（A/m）",
+      "E₁": "exp(−TR/T₁)（無次元）",
+      "α": "フリップ角（rad）"
+    },
+    "latex": [
+      "t_{stay}=L/v",
+      "N\\approx t_{stay}/TR=L/(vTR)",
+      "M_{n+1}=M_0(1-E_1)+E_1M_n\\cos\\alpha"
+    ]
+  },
+  {
+    "id": "mri-27",
+    "category": "MRA・灌流",
+    "title": "PC-MRA・VENC",
+    "formula": "Δφ=γΔM₁v； VENC=π/(γ|ΔM₁|)",
+    "explanation": "傾斜磁場は位置に比例する磁場差を作る。静止スピンは正負の等面積パルスを同じ位置で受けるため位相が相殺される。等速移動するスピンは後のパルスを異なる位置で受けるため位相が残る。実際には一次モーメントの異なる2取得の位相差を利用する。背景位相の完全相殺は理想条件であり、渦電流や加速度による誤差が残り得る。",
+    "example": "VENC=100 cm/sで位相差π/2なら速度50 cm/s。超過すると位相折返し。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://mriquestions.com/phase-contrast-mra.html",
+    "latex": [
+      "\\Delta\\phi=\\gamma\\Delta M_1v",
+      "VENC=\\frac{\\pi}{\\gamma|\\Delta M_1|}"
+    ],
+    "diagram": [
+      "正の傾斜磁場 +G：位置 x₁ で位相を付与",
+      "血液が移動：x₂ = x₁ + vΔt（静止組織は x₂ = x₁）",
+      "負の傾斜磁場 −G：位置 x₂ で逆向きの位相を付与",
+      "静止：位相相殺 ／ 移動：速度に比例する位相が残る",
+      "異なる速度エンコードの2画像を減算 → 速度画像"
+    ],
+    "steps": [
+      {
+        "text": "位置に比例する磁場差",
+        "latex": "\\Delta B(t)=G(t)x(t)"
+      },
+      {
+        "text": "ラーモア角周波数の差",
+        "latex": "\\Delta\\omega(t)=\\gamma\\Delta B(t)=\\gamma G(t)x(t)"
+      },
+      {
+        "text": "角周波数を時間積分",
+        "latex": "\\phi=\\int_0^T\\Delta\\omega(t)dt=\\gamma\\int_0^T G(t)x(t)dt"
+      },
+      {
+        "text": "等速運動の位置を代入",
+        "latex": "x(t)=x_0+vt"
+      },
+      {
+        "text": "位置の式を位相積分に代入",
+        "latex": "\\phi=\\gamma\\int_0^T G(t)(x_0+vt)dt"
+      },
+      {
+        "text": "積の展開",
+        "latex": "\\phi=\\gamma\\int_0^T[x_0G(t)+vtG(t)]dt"
+      },
+      {
+        "text": "積分を分け、定数を外へ出す",
+        "latex": "\\phi=\\gamma x_0\\int_0^T G(t)dt+\\gamma v\\int_0^T tG(t)dt"
+      },
+      {
+        "text": "モーメントを定義",
+        "latex": "M_0=\\int_0^T G(t)dt,\\quad M_1=\\int_0^T tG(t)dt"
+      },
+      {
+        "text": "位置に掛かる面積をゼロ次、速度に掛かる時間重み付き面積を一次モーメントとして読み替えます。",
+        "latex": "\\phi=\\gamma(x_0M_0+vM_1)"
+      },
+      {
+        "text": "等面積の双極性波形ではゼロ次モーメントがゼロ",
+        "latex": "M_0=G\\tau-G\\tau=0"
+      },
+      {
+        "text": "速度依存項のみ残る",
+        "latex": "\\phi=\\gamma vM_1"
+      },
+      {
+        "text": "2取得の背景位相が共通と仮定",
+        "latex": "\\phi_A=\\gamma vM_{1A}+\\phi_{bg},\\quad\\phi_B=\\gamma vM_{1B}+\\phi_{bg}"
+      },
+      {
+        "text": "位相差を展開",
+        "latex": "\\Delta\\phi=\\gamma vM_{1A}+\\phi_{bg}-\\gamma vM_{1B}-\\phi_{bg}"
+      },
+      {
+        "text": "共通項を消去",
+        "latex": "\\Delta\\phi=\\gamma v(M_{1A}-M_{1B})=\\gamma v\\Delta M_1"
+      },
+      {
+        "text": "VENCで位相差の絶対値がπ",
+        "latex": "\\pi=\\gamma VENC|\\Delta M_1|"
+      },
+      {
+        "text": "両辺をγと一次モーメント差の絶対値で割る",
+        "latex": "VENC=\\frac{\\pi}{\\gamma|\\Delta M_1|}"
+      },
+      {
+        "text": "正速度が正位相となる符号規約",
+        "latex": "\\Delta\\phi=\\pi\\frac{v}{VENC}"
+      }
+    ],
+    "symbols": {
+      "γ": "磁気回転比 rad/s/T",
+      "G": "傾斜磁場 T/m",
+      "x": "位置 m",
+      "v": "速度 m/s",
+      "M₀": "ゼロ次モーメント T·s/m（平衡磁化とは別）",
+      "M₁": "一次モーメント T·s²/m",
+      "VENC": "速度 m/s"
+    },
+    "figure": {
+      "title": "PC速度エンコード",
+      "x": "正勾配",
+      "y": "負勾配",
+      "kind": "bipolar"
+    },
+    "learning": {
+      "intro": "血液の移動による位相差を測り、流速を求めます。",
+      "goal": "PC-MRA・VENCの基本原理を理解する",
+      "why": "流速を位相から測る",
+      "conditions": "一定速度・差分一次モーメント",
+      "clinical": "VENC低下で感度増加、折返しリスク",
+      "misconception": "位相差は速度に比例するが範囲制限がある",
+      "quiz": {
+        "q": "v=VENC/2の位相は？",
+        "a": "π/2"
+      },
+      "prerequisites": [
+        "mri-14"
+      ],
+      "middle": "傾斜磁場は位置に比例する磁場差を作る。静止スピンは正負の等面積パルスを同じ位置で受けるため位相が相殺される。等速移動するスピンは後のパルスを異なる位置で受けるため位相が残る。実際には一次モーメントの異なる2取得の位相差を利用する。背景位相の完全相殺は理想条件であり、渦電流や加速度による誤差が残り得る。",
+      "related": [
+        "mri-47",
+        "mri-78",
+        "mri-80"
+      ]
+    }
+  },
+  {
+    "id": "mri-28",
+    "category": "MRA・灌流",
+    "title": "Silent MRA",
+    "formula": "ASL系ラベリング＋超短TEの差分読出し（代表的構成）",
+    "explanation": "血液信号をラベル・コントロールの差で抽出し、静音性の高い読出しを利用する。具体的実装はメーカー・機種依存。 GE Silent MRAの代表的構成は動脈スピン標識（ASL）と超短TE（UTE）の3D radial読み出し。短TEは磁化率による位相分散を軽減するがRF遮蔽やラベル到達の問題は残る。",
+    "example": "TOFとは異なるコントラスト機構。無音や全症例で優位という意味ではない。",
+    "updated": "2026-12-12",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://pubmed.ncbi.nlm.nih.gov/?term=Silent+MRA+stent+assisted+coil+embolization",
+    "diagram": [
+      "ラベル撮像",
+      "コントロール撮像",
+      "差分",
+      "血管像"
+    ],
+    "steps": [
+      {
+        "text": "対照画像を背景と血液の複素信号の和で表します。",
+        "latex": "S_C=S_{bg}+S_{blood,C}"
+      },
+      {
+        "text": "標識画像で背景が同じなら血液項だけが変化します。",
+        "latex": "S_L=S_{bg}+S_{blood,L}"
+      },
+      {
+        "text": "体動で背景がずれると残ります。",
+        "latex": "S_C-S_L=S_{blood,C}-S_{blood,L}",
+        "title": "対照から標識を引くと等しい背景が消えます"
+      },
+      {
+        "text": "T2*を2 msとした単一指数に二つのTEを同じms単位で入れ、短いTEでの信号保持を比べます。",
+        "latex": "e^{-3/2}=0.2231,\\quad e^{-0.016/2}=0.9920"
+      }
+    ],
+    "figure": {
+      "title": "Silent MRA差分",
+      "x": "コントロール",
+      "y": "ラベル",
+      "kind": "subtract"
+    },
+    "learning": {
+      "intro": "血液を標識した画像と比較用画像の差を利用し、短いTEで血管を描きます。",
+      "goal": "Silent MRAの基本原理を理解する",
+      "why": "短TE差分血管像を理解する",
+      "conditions": "標識と対照の背景が一致する近似",
+      "clinical": "短TEで位相分散を抑える",
+      "misconception": "完全無音や全血管描出を保証しない",
+      "quiz": {
+        "q": "背景が同じなら差分で？",
+        "a": "相殺される"
+      },
+      "prerequisites": [
+        "mri-26",
+        "mri-29"
+      ],
+      "middle": "血液信号をラベル・コントロールの差で抽出し、静音性の高い読出しを利用する。具体的実装はメーカー・機種依存。",
+      "related": [
+        "mri-48"
+      ]
+    },
+    "symbols": {
+      "S_C, S_L": "対照・標識画像の信号（同一任意単位）",
+      "S_bg": "背景信号（任意単位）",
+      "S_blood": "血液信号（任意単位）",
+      "TE, T₂*": "エコー時間・実効横緩和時間（同一時間単位）"
+    },
+    "latex": [
+      "S_C=S_{bg}+S_{blood,C}",
+      "S_L=S_{bg}+S_{blood,L}",
+      "S_C-S_L=S_{blood,C}-S_{blood,L}"
+    ]
+  },
+  {
+    "id": "mri-29",
+    "category": "MRA・灌流",
+    "title": "ASL・CBF",
+    "formula": "CBF=6000λΔM e^(PLD/T₁b)/(2αM₀T₁b(1−e^(−τ/T₁b)))",
+    "explanation": "標準的pCASL単一コンパートメントモデル。動脈血を内因性トレーサとして標識し、ラベル・コントロール差から灌流を推定。",
+    "example": "CBF 50 mL/100g/min、組織200gなら100 mL/min。PLD=1.8 s、血液T1=1.65 sならPLD中の標識差残存率33.6%。",
+    "updated": "2026-12-12",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
+    "source": "https://doi.org/10.1002/mrm.25197",
+    "latex": [
+      "CBF=\\frac{6000\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0 T_{1b}(1-e^{-\\tau/T_{1b}})}"
+    ],
+    "diagram": [
+      "動脈血の水素核磁化を標識（τ）",
+      "標識終了後の待機（PLD）",
+      "Control−Labelで背景を相殺",
+      "灌流差分からCBFを推定"
+    ],
+    "steps": [
+      {
+        "text": "標識中の流入分を指数緩和で重み付けし、さらに標識後待ち時間の残存率を掛けた単一区画モデルです。",
+        "latex": "\\Delta M=2\\alpha M_0 fT_{1b}(1-e^{-\\tau/T_{1b}})e^{-PLD/T_{1b}}/\\lambda"
+      },
+      {
+        "text": "待ち時間中の減衰を逆指数で戻し、血流以外の比例係数で両辺を割ります。",
+        "latex": "f=\\frac{\\lambda\\Delta M e^{PLD/T_{1b}}}{2\\alpha M_0T_{1b}(1-e^{-\\tau/T_{1b}})}"
+      },
+      {
+        "text": "毎秒を毎分へ60倍、組織1 gから100 gへ100倍するので合計6000倍です。",
+        "latex": "CBF=6000f"
+      }
+    ],
+    "figure": {
+      "title": "ASL標識と待機",
+      "x": "標識時間",
+      "y": "PLD・読出し",
+      "kind": "asl"
+    },
+    "learning": {
+      "intro": "流入する動脈血を磁気的に標識し、組織に届いた血液の量を推定します。",
+      "goal": "ASL・CBFの基本原理を理解する",
+      "why": "組織灌流を測る",
+      "conditions": "単一コンパートメント・標識到達仮定",
+      "clinical": "PLD不足は到達遅延の影響を受ける",
+      "misconception": "ASLは血管内速度そのものではない",
+      "quiz": {
+        "q": "PLDが短すぎると？",
+        "a": "到達遅延による誤差"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-13"
+      ],
+      "middle": "標準的pCASL単一コンパートメントモデル。動脈血を内因性トレーサとして標識し、ラベル・コントロール差から灌流を推定。 PLDは標識終了から収集開始まで、τは標識時間、ATTは標識面から組織への到達時間。PLD不足では組織CBF過小評価や血管内高信号が起こり得る。長すぎるPLDはT1減衰でSNRを低下させる。",
+      "related": [
+        "mri-28"
+      ]
+    },
+    "symbols": {
+      "6000": "100g・60秒への換算係数",
+      "CBF": "脳血流量（mL/100g/min）",
+      "λ": "血液脳分配係数（mL/g）",
+      "ΔM, M₀": "差分・平衡信号（同一任意単位）",
+      "PLD": "標識後待機時間（s）",
+      "τ": "標識時間（s）",
+      "T₁b": "血液T1（s）",
+      "α": "標識効率（無次元）",
+      "f": "血流量（mL/g/s）"
+    }
+  },
+  {
+    "id": "mri-32",
+    "category": "基本シーケンス",
+    "title": "FSEの実効TE",
+    "formula": "TE_{\\rm eff}\\approx TE(k_y=0)",
+    "latex": [
+      "TE_{\\rm eff}\\approx TE(k_y=0)"
+    ],
+    "explanation": "中心k空間のエコー時刻が主な画像コントラストを左右する。エコートレイン全体の信号変化も画像に影響する。",
+    "example": "ESP=12 msで8番目のエコーが中心なら実効TE=96 ms。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "複数エコー",
+      "中心行を選択",
+      "主なコントラスト"
+    ],
+    "steps": [
+      {
+        "text": "最初のエコーが間隔一個分ならn番目は間隔n個分です。",
+        "latex": "TE_n=nESP"
+      },
+      {
+        "text": "画像の大まかな明るさを決める中心行を取る番号を選びます。",
+        "latex": "TE_{eff}\\approx TE_{n_c}=n_cESP"
+      },
+      {
+        "text": "中心を取る時刻までの横緩和を単一指数で見積もると、遅いほど短いT2の組織が暗くなります。",
+        "latex": "S(k_y=0)\\propto e^{-TE_{eff}/T_2}"
+      }
+    ],
+    "figure": {
+      "title": "FSE実効TE",
+      "x": "エコー番号",
+      "y": "中心k空間のエコー",
+      "kind": "centertrain"
+    },
+    "learning": {
+      "intro": "FSEではk空間の中心をどのエコーで取得するかが主なコントラストに関係します。",
+      "goal": "FSEの実効TEの基本原理を理解する",
+      "why": "FSEコントラストを設定する",
+      "conditions": "中心行の取得時刻を実効TEとする近似",
+      "clinical": "実効TEでT2強調を調整",
+      "misconception": "全行が同じTEではない",
+      "quiz": {
+        "q": "中心行を遅く取得すると？",
+        "a": "実効TE増加"
+      },
+      "prerequisites": [
+        "mri-12"
+      ],
+      "middle": "中心k空間のエコー時刻が主な画像コントラストを左右する。エコートレイン全体の信号変化も画像に影響する。",
+      "related": []
+    },
+    "symbols": {
+      "TE_eff": "実効エコー時間（ms）",
+      "ESP": "エコー間隔（ms）",
+      "n, n_c": "エコー番号",
+      "ky": "位相方向空間周波数（cycles/mm）",
+      "T₂": "横緩和時間（ms）",
+      "S": "信号（任意単位）"
+    }
+  },
+  {
+    "id": "mri-33",
+    "category": "RFパルス",
+    "title": "再収束角と磁化回転",
+    "formula": "M_z'=M_z\\cos\\alpha+M_y\\sin\\alpha",
+    "latex": [
+      "M_z'=M_z\\cos\\alpha+M_y\\sin\\alpha"
+    ],
+    "explanation": "x軸周りの能動回転を仮定した回転行列のz成分。180°以外の再収束では刺激エコーなど複数経路が生じ、単一のSE式だけでは説明できない。",
+    "example": "理想的な単一RF回転で90°なら縦磁化は横平面へ。実際のFSEはEPG等で扱う。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "x軸回転",
+      "yとz成分の混合",
+      "刺激エコー経路"
+    ],
+    "steps": [
+      {
+        "text": "yの投影からzが負のyへ倒れる分を引きます。",
+        "latex": "M_y'=M_y\\cos\\alpha-M_z\\sin\\alpha",
+        "title": "正のx軸回りの能動回転を選びます"
+      },
+      {
+        "text": "z軸への投影では元のyが正のzへ倒れるので正弦項を足します。",
+        "latex": "M_z'=M_y\\sin\\alpha+M_z\\cos\\alpha"
+      }
+    ],
+    "figure": {
+      "title": "再収束角",
+      "x": "回転前",
+      "y": "回転後",
+      "kind": "rotation"
+    },
+    "learning": {
+      "intro": "RFの回転角によって横磁化と縦磁化の成分が変化します。",
+      "goal": "再収束角と磁化回転の基本原理を理解する",
+      "why": "RF回転の成分を理解する",
+      "conditions": "理想瞬時回転・指定軸",
+      "clinical": "可変再収束角で信号経路が変化",
+      "misconception": "180度未満でもエコーは生じる",
+      "quiz": {
+        "q": "90度回転で縦磁化は？",
+        "a": "理想励起ならゼロ"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "middle": "x軸周りの能動回転を仮定した回転行列のz成分。180°以外の再収束では刺激エコーなど複数経路が生じ、単一のSE式だけでは説明できない。",
+      "related": [
+        "mri-38",
+        "mri-71"
+      ]
+    },
+    "symbols": {
+      "M_y, M_z": "磁化成分（A/m）",
+      "M′": "回転後磁化（A/m）",
+      "α": "回転角（rad）"
+    }
+  },
+  {
+    "id": "mri-36",
+    "category": "画像コントラスト",
+    "title": "T1強調とT2強調",
+    "formula": "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}",
+    "latex": [
+      "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}"
+    ],
+    "explanation": "理想SE式から、短TRではT1回復差、長TEではT2減衰差が強調される。",
+    "example": "TR・TEの絶対的な短長は対象組織と磁場強度に依存する。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "関連学習履歴から再構成・補足",
+    "diagram": [
+      "TRで回復差",
+      "TEで減衰差",
+      "組織コントラスト"
+    ],
+    "steps": [
+      {
+        "text": "組織Aのプロトン密度にTR内の回復率とTEまでの残存率を掛けます。",
+        "latex": "S_A=C\\rho_A(1-e^{-TR/T_{1A}})e^{-TE/T_{2A}}"
+      },
+      {
+        "text": "受信感度を共通とし、組織B固有の密度と緩和時間を使います。",
+        "latex": "S_B=C\\rho_B(1-e^{-TR/T_{1B}})e^{-TE/T_{2B}}"
+      },
+      {
+        "text": "比を取ると共通感度が消え、指数同士の割り算で分母の指数を引きます。",
+        "latex": "S_A/S_B=\\frac{\\rho_A(1-e^{-TR/T_{1A}})}{\\rho_B(1-e^{-TR/T_{1B}})}e^{TE(1/T_{2B}-1/T_{2A})}"
+      }
+    ],
+    "figure": {
+      "title": "T1/T2強調",
+      "x": "TE/T2A",
+      "y": "相対信号",
+      "kind": "doubledecay"
+    },
+    "learning": {
+      "intro": "TRとTEを変えることで、組織ごとの回復や減衰の違いを画像に反映します。",
+      "goal": "T1強調とT2強調の基本原理を理解する",
+      "why": "組織コントラストを調整する",
+      "conditions": "理想SE信号近似",
+      "clinical": "TR・TE変更で信号と時間が変化",
+      "misconception": "長TEで全信号が増えるわけではない",
+      "quiz": {
+        "q": "長TEで短T2組織は？",
+        "a": "より強く減衰"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-5"
+      ],
+      "middle": "理想SE式から、短TRではT1回復差、長TEではT2減衰差が強調される。",
+      "related": [
+        "mri-56",
+        "mri-57"
+      ]
+    },
+    "symbols": {
+      "S": "信号（任意単位）",
+      "ρ": "プロトン密度（相対値または個/m³）",
+      "TR, TE, T₁, T₂": "時間（同一単位）",
+      "C": "信号比例係数"
+    }
+  },
+  {
+    "id": "mri-38",
+    "category": "基本シーケンス",
+    "title": "刺激エコー",
+    "formula": "S_{\\rm stim}\\propto e^{-t_{\\perp}/T_2}e^{-t_{\\parallel}/T_1}",
+    "latex": [
+      "S_{\\rm stim}\\propto e^{-t_{\\perp}/T_2}e^{-t_{\\parallel}/T_1}"
+    ],
+    "explanation": "複数RFパルスで横磁化の一部が縦方向へ保存され、後のRFで横磁化に戻る経路。式は緩和部分のみを示し、RF角度や位相経路の係数は省略。FSEの可変再収束角ではEPGなどで評価する。",
+    "example": "180°未満の再収束パルスでは刺激エコーの寄与が変わり、単純なT2減衰と異なる。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "横磁化",
+      "縦方向に保存",
+      "横磁化に戻す"
+    ],
+    "steps": [
+      {
+        "text": "横面で過ごす時間だけ位相がばらつき、T2に従い減衰します。",
+        "latex": "S_1=S_0e^{-t_\\perp/T_2}"
+      },
+      {
+        "text": "縦に保存した磁化の変調成分には保存期間のT1減衰を掛けます。",
+        "latex": "S_2\\propto S_1e^{-t_\\parallel/T_1}"
+      },
+      {
+        "text": "パルス角に依存する係数は固定です。",
+        "latex": "S_{stim}\\propto e^{-t_\\perp/T_2}e^{-t_\\parallel/T_1}",
+        "title": "最初の横緩和因子を戻して二つの期間の残存率を掛けます"
+      }
+    ],
+    "figure": {
+      "title": "刺激エコー",
+      "x": "RF1・RF2",
+      "y": "RF3・エコー",
+      "kind": "stim"
+    },
+    "learning": {
+      "intro": "一部の磁化を縦方向に保存し、後のRFで横方向に戻すと刺激エコーが生じます。",
+      "goal": "刺激エコーの基本原理を理解する",
+      "why": "刺激エコーを理解する",
+      "conditions": "理想RFと単純緩和経路",
+      "clinical": "FSE可変角の信号に関係",
+      "misconception": "刺激エコーは通常SEと同一ではない",
+      "quiz": {
+        "q": "縦保存中の主な緩和は？",
+        "a": "T1"
+      },
+      "prerequisites": [
+        "mri-4",
+        "mri-33"
+      ],
+      "middle": "複数RFパルスで横磁化の一部が縦方向へ保存され、後のRFで横磁化に戻る経路。式は緩和部分のみを示し、RF角度や位相経路の係数は省略。FSEの可変再収束角ではEPGなどで評価する。",
+      "related": [
+        "mri-71"
+      ]
+    },
+    "symbols": {
+      "Sstim, S₀": "刺激エコー・基準信号（任意単位）",
+      "t⊥, t∥": "横・縦磁化として存在する時間（ms）",
+      "T₁, T₂": "緩和時間（ms）"
+    }
+  },
+  {
+    "id": "mri-39",
+    "category": "基本シーケンス",
+    "title": "FSEのぼけとエコートレイン",
+    "formula": "S_n\\approx S_0e^{-n\\,ESP/T_2}",
+    "latex": [
+      "S_n\\approx S_0e^{-n\\,ESP/T_2}"
+    ],
+    "explanation": "理想SEエコートレインでは後半のエコーが減衰し、k空間の重み付けが変わる。逆フーリエ変換した点像分布の広がりがぼけにつながる。並び順・可変FA・組織T2に依存する。",
+    "example": "ESP=12 ms、T2=80 ms、8番目のエコーは初期信号の約30.1%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "エコー減衰",
+      "k空間重み",
+      "点像の広がり"
+    ],
+    "steps": [
+      {
+        "text": "等間隔で最初が一間隔後なら、番号と間隔の積がエコー時刻です。",
+        "latex": "TE_n=nESP"
+      },
+      {
+        "text": "各時刻までの指数減衰を求めると後半の行ほど弱くなります。",
+        "latex": "S_n=S_0e^{-nESP/T_2}"
+      },
+      {
+        "text": "各エコーの残存率を収集順に並べて重みWとし、対応する行ごとに掛けます。",
+        "latex": "K'=WK"
+      },
+      {
+        "text": "重みの逆変換の広がりがぼけを決めます。",
+        "latex": "I'=\\mathcal F^{-1}(WK)=I*\\mathcal F^{-1}(W)",
+        "title": "畳み込み定理により周波数領域の積は画像上の畳み込みです"
+      }
+    ],
+    "figure": {
+      "title": "FSEぼけ",
+      "x": "エコー番号",
+      "y": "k空間重み",
+      "kind": "train"
+    },
+    "learning": {
+      "intro": "複数エコーの信号強度が異なると、画像の細部がぼける場合があります。",
+      "goal": "FSEのぼけとエコートレインの基本原理を理解する",
+      "why": "FSEぼけを理解する",
+      "conditions": "線形再構成・k空間重みモデル",
+      "clinical": "長いエコートレインでぼけが増える場合がある",
+      "misconception": "ETLだけでぼけは決まらない",
+      "quiz": {
+        "q": "信号重みの逆変換は？",
+        "a": "PSF"
+      },
+      "prerequisites": [
+        "mri-12",
+        "mri-42"
+      ],
+      "middle": "理想SEエコートレインでは後半のエコーが減衰し、k空間の重み付けが変わる。逆フーリエ変換した点像分布の広がりがぼけにつながる。並び順・可変FA・組織T2に依存する。",
+      "related": [
+        "mri-72"
+      ]
+    },
+    "symbols": {
+      "S_n, S₀": "エコー信号（任意単位）",
+      "n": "エコー番号",
+      "ESP, TE, T₂": "時間（同一単位）",
+      "K, K′": "元・重み付きk空間信号",
+      "W": "重み（無次元）",
+      "I, I′": "画像信号",
+      "ℱ⁻¹": "逆フーリエ変換",
+      "*": "畳み込み"
+    }
+  },
+  {
+    "id": "mri-41",
+    "category": "画像コントラスト",
+    "title": "MT・磁化移動",
+    "formula": "MTR=\\frac{S_0-S_{\\rm MT}}{S_0}\\times100\\%",
+    "latex": [
+      "MTR=\\frac{S_0-S_{\\rm MT}}{S_0}\\times100\\%"
+    ],
+    "explanation": "高分子に結合したプロトン群は広い共鳴スペクトルを持ち、オフレゾナンスRFで飽和できる。自由水との磁化交換で自由水信号も低下する。MTRは撮像条件依存で交換率そのものではない。",
+    "example": "S0=100、SMT=70ならMTR=30%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/; https://doi.org/10.1002/nbm.683",
+    "updated": "2026-12-24",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "結合プールを飽和",
+      "自由水へ磁化移動",
+      "信号低下"
+    ],
+    "steps": [
+      {
+        "text": "飽和なしの信号から飽和ありの信号を引き、低下量を測ります。",
+        "latex": "\\Delta S=S_0-S_{MT}"
+      },
+      {
+        "text": "ゼロでない基準信号で割って相対化し、百分率に直します。",
+        "latex": "MTR=100\\Delta S/S_0"
+      }
+    ],
+    "figure": {
+      "title": "MT信号抑制",
+      "x": "非飽和",
+      "y": "MT飽和",
+      "kind": "bars"
+    },
+    "learning": {
+      "intro": "直接見えにくい結合水などの磁化を操作すると、自由水の信号も変化します。",
+      "goal": "MT・磁化移動の基本原理を理解する",
+      "why": "背景信号を抑える",
+      "conditions": "二プールの概念モデル",
+      "clinical": "TOF背景抑制に利用、RF負荷に注意 TOFでは脳実質の背景抑制により血管とのコントラストが改善し得る。血液にもMT・直接飽和の影響があり、追加RFは他条件一定でSARを増加させる方向。",
+      "misconception": "自由水が全く影響されないわけではない",
+      "quiz": {
+        "q": "MT後信号が減るとMTRは？",
+        "a": "増加"
+      },
+      "prerequisites": [
+        "mri-3",
+        "mri-7"
+      ],
+      "middle": "高分子に結合したプロトン群は広い共鳴スペクトルを持ち、オフレゾナンスRFで飽和できる。自由水との磁化交換で自由水信号も低下する。MTRは撮像条件依存で交換率そのものではない。",
+      "related": [
+        "mri-73",
+        "mri-74"
+      ]
+    },
+    "symbols": {
+      "MTR": "磁化移動率（%）",
+      "S₀, SMT": "MTなし・ありの信号（同一任意単位）",
+      "ΔS": "信号差（同じ単位）"
+    }
+  },
+  {
+    "id": "mri-47",
+    "category": "MRA・灌流",
+    "title": "PC法の位相折り返しと流量",
+    "formula": "v=\\frac{\\Delta\\phi}{\\pi}VENC,\\quad Q=\\sum_i v_i A_i",
+    "latex": [
+      "v=\\frac{\\Delta\\phi}{\\pi}VENC,\\quad Q=\\sum_i v_i A_i"
+    ],
+    "explanation": "静止組織の位相を相殺し、速度エンコードの異なる画像の位相差を測る。位相は2π周期で、VENCを超えると折り返す。断面に垂直な速度を面積積分すると体積流量。",
+    "example": "VENC=100 cm/sで150 cm/sは位相1.5π→−0.5π、見かけ−50 cm/s。 位相表示範囲[-180°,180°)では+240→−120°、−270→+90°、306.576→−53.424°。複素指数の2π周期性による位相ラッピング。空間オーバーサンプリングではなく、空間連続性や複数TE等を利用した位相アンラッピングで補正する。単一画素のみでは整数周期を一意に決められない。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-25",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "速度エンコード → 位相差",
+      "±πを超える → 2π周期の折り返し",
+      "断面内の垂直速度を画素ごとに面積積分 → 流量"
+    ],
+    "steps": [
+      {
+        "text": "位相差の定義",
+        "latex": "\\Delta\\phi=\\pi v/VENC"
+      },
+      {
+        "text": "両辺にVENC/πを掛ける",
+        "latex": "v=VENC\\Delta\\phi/\\pi"
+      },
+      {
+        "text": "画素ごとの流量",
+        "latex": "Q_i=v_{\\perp i}A_i"
+      },
+      {
+        "text": "断面全体で加算",
+        "latex": "Q=\\sum_i v_{\\perp i}A_i\\approx\\int_A v_\\perp dA"
+      }
+    ],
+    "figure": {
+      "title": "PC流量",
+      "x": "断面",
+      "y": "垂直速度",
+      "kind": "flow"
+    },
+    "learning": {
+      "intro": "血管断面を通過する速度を面積について合計すると流量になります。",
+      "goal": "PC法の位相折り返しと流量の基本原理を理解する",
+      "why": "流量を定量する",
+      "conditions": "断面垂直速度・適切なROI",
+      "clinical": "位相折返しと背景位相補正に注意",
+      "misconception": "最大速度×面積は一般に流量ではない",
+      "quiz": {
+        "q": "平均20cm/s、面積2cm²なら？",
+        "a": "40mL/s"
+      },
+      "prerequisites": [
+        "mri-27"
+      ],
+      "middle": "静止組織の位相を相殺し、速度エンコードの異なる画像の位相差を測る。位相は2π周期で、VENCを超えると折り返す。断面に垂直な速度を面積積分すると体積流量。",
+      "related": [
+        "mri-78"
+      ]
+    },
+    "symbols": {
+      "v": "速度（cm/s）",
+      "VENC": "速度エンコード値（cm/s）",
+      "Δφ": "位相差（rad）",
+      "A_i": "画素面積（cm²）",
+      "Q": "流量（cm³/s＝mL/s）",
+      "v⊥": "断面法線速度（cm/s）"
+    }
+  },
+  {
+    "id": "mri-48",
+    "category": "MRA・灌流",
+    "title": "Silent MRAと短TE",
+    "formula": "\\Delta\\phi=2\\pi\\Delta f\\,TE",
+    "latex": [
+      "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+    ],
+    "explanation": "ASL系標識、ラベル・コントロール差分、超短TEと静音性の高い読出しを組み合わせる代表的方式。3D radial等は実装依存。短TEはオフレゾナンス位相蓄積を抑える。 Silent MRAの代表的実装はASLと中心から外へ向かう3D radial UTE収集。スパイラルとは異なる。勾配の急変を抑えることで振動音を低減するが、音は装置の機械共振にも依存する。",
+    "example": "周波数差100 HzでTE=0.020 msなら位相差約0.72°。 40 mT/mを0.2 msで変化させると200 T/m/s、2 msなら20 T/m/s。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://pubmed.ncbi.nlm.nih.gov/?term=Silent+MRA+radial+arterial+spin+labeling",
+    "updated": "2026-12-13",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "標識血液",
+      "超短TE",
+      "位相分散を抑制"
+    ],
+    "steps": [
+      {
+        "text": "周波数差を一周あたりの角度でラジアン毎秒へ変換します。",
+        "latex": "\\Delta\\omega=2\\pi\\Delta f"
+      },
+      {
+        "text": "角速度差を励起からエコーまで積分し、ずれの総量を求めます。",
+        "latex": "\\Delta\\phi=\\int_0^{TE}\\Delta\\omega dt"
+      },
+      {
+        "text": "周波数が一定なら積分の外に出せるためTEに比例します。",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f TE"
+      },
+      {
+        "text": "スルーレート",
+        "latex": "SR=dG/dt"
+      },
+      {
+        "text": "k空間の加速度",
+        "latex": "d^2k/dt^2=\\bar\\gamma\\,dG/dt"
+      },
+      {
+        "text": "差分",
+        "latex": "S_{\\rm control}-S_{\\rm label}\\approx\\Delta S_{\\rm blood}"
+      }
+    ],
+    "figure": {
+      "title": "短TEと位相",
+      "x": "TE",
+      "y": "位相差",
+      "kind": "linear"
+    },
+    "learning": {
+      "intro": "エコーまでの時間を短くすると、磁場のむらによる位相の乱れを抑えやすくなります。",
+      "goal": "Silent MRAと短TEの基本原理を理解する",
+      "why": "短TEの利点を理解する",
+      "conditions": "一定離調モデル",
+      "clinical": "短TEで信号消失を抑えやすい",
+      "misconception": "短TEで全アーチファクトが消えるわけではない",
+      "quiz": {
+        "q": "TE半分なら位相差は？",
+        "a": "半分"
+      },
+      "prerequisites": [
+        "mri-6",
+        "mri-28"
+      ],
+      "middle": "ASL系標識、ラベル・コントロール差分、超短TEと静音性の高い読出しを組み合わせる代表的方式。3D radial等は実装依存。短TEはオフレゾナンス位相蓄積を抑える。 Silent MRAの代表的実装はASLと中心から外へ向かう3D radial UTE収集。スパイラルとは異なる。勾配の急変を抑えることで振動音を低減するが、音は装置の機械共振にも依存する。",
+      "related": []
+    },
+    "symbols": {
+      "Δφ": "位相差（rad）",
+      "Δf": "離調（Hz）",
+      "Δω": "角周波数差（rad/s）",
+      "TE": "エコー時間（s）",
+      "SR": "勾配変化率（T/m/s）",
+      "G": "勾配（T/m）",
+      "γ̄": "磁気回転比（Hz/T）"
+    }
+  },
+  {
+    "id": "mri-49",
+    "category": "基本シーケンス",
+    "title": "FAST GREと単一RF回転",
+    "formula": "M_z=M_0\\cos\\alpha,\\quad M_{xy}=M_0\\sin\\alpha",
+    "latex": [
+      "M_z=M_0\\cos\\alpha,\\quad M_{xy}=M_0\\sin\\alpha"
+    ],
+    "explanation": "初期磁化が縦方向にある単一RF励起直後の関係。短TR・TE、小FAの高速GREでは180°再収束RFを用いない。定常状態はスポイル方法で異なるため単一励起式とは区別する。",
+    "example": "FA=30°で縦成分86.6%、横成分50%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "縦磁化",
+      "RF回転",
+      "縦横成分に分解"
+    ],
+    "steps": [
+      {
+        "text": "回転前の縦磁化を元の軸へ投影すると余弦倍が残ります。",
+        "latex": "M_z/M_0=\\cos\\alpha"
+      },
+      {
+        "text": "回転軸が横面なら横へ倒れた大きさは0〜180度で正弦倍です。",
+        "latex": "M_{xy}/M_0=\\sin\\alpha"
+      },
+      {
+        "text": "各成分を二乗して足すと正弦と余弦の二乗和が1なので、理想回転は長さを保ちます。",
+        "latex": "M_z^2+M_{xy}^2=M_0^2"
+      }
+    ],
+    "figure": {
+      "title": "単一RF回転",
+      "x": "フリップ角",
+      "y": "縦・横磁化",
+      "kind": "trig"
+    },
+    "learning": {
+      "intro": "一回のRFで磁化を倒すと、縦方向と横方向の成分が変化します。",
+      "goal": "FAST GREと単一RF回転の基本原理を理解する",
+      "why": "GRE励起を理解する",
+      "conditions": "共鳴・単一RF・緩和無視",
+      "clinical": "FAで横磁化と残存縦磁化を調整",
+      "misconception": "単一励起式は定常信号式ではない",
+      "quiz": {
+        "q": "FA90度の横磁化は？",
+        "a": "M0"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "middle": "初期磁化が縦方向にある単一RF励起直後の関係。短TR・TE、小FAの高速GREでは180°再収束RFを用いない。定常状態はスポイル方法で異なるため単一励起式とは区別する。",
+      "related": []
+    },
+    "symbols": {
+      "M₀, Mz, Mxy": "平衡・縦・横磁化（A/m）",
+      "α": "フリップ角（rad）"
+    }
+  },
+  {
+    "id": "mri-51",
+    "category": "基本シーケンス",
+    "title": "有限TRでの反転回復",
+    "formula": "M_z(TI)\\approx M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})",
+    "latex": [
+      "M_z(TI)\\approx M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})"
+    ],
+    "explanation": "理想180°反転と90°読み出し、反転間隔TR、読み出し後の横磁化消失を仮定。直前の縦磁化が完全回復しないときの近似。",
+    "example": "null点はTI=T1 ln[2/(1+exp(−TR/T1))]。十分長いTRでT1 ln2に近づく。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "90°読出し",
+      "次の反転まで回復",
+      "反転",
+      "TI回復"
+    ],
+    "steps": [
+      {
+        "text": "前の90度励起で縦成分が消えた時点から次の反転までの回復時間はTRからTIを引いた長さです。",
+        "latex": "M_{pre}=M_0(1-e^{-(TR-TI)/T_1})"
+      },
+      {
+        "text": "理想180度パルスは縦成分の大きさを保って符号を逆にします。",
+        "latex": "M_{post}=-M_{pre}"
+      },
+      {
+        "text": "反転直後の平衡からの差にTIの残存率を掛け、平衡値を戻します。",
+        "latex": "M_z(TI)=M_0+(-M_{pre}-M_0)e^{-TI/T_1}"
+      },
+      {
+        "text": "反転前の回復式を使い平衡値をくくると、反転と平衡との差から係数2が出ます。",
+        "latex": "M_z=M_0[1-(2-e^{-(TR-TI)/T_1})e^{-TI/T_1}]"
+      },
+      {
+        "text": "括弧を展開し二つの指数の時間を加えるとTIが相殺し、有限TRの補正が残ります。",
+        "latex": "M_z=M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})"
+      }
+    ],
+    "figure": {
+      "title": "有限TR反転回復",
+      "x": "TI/T1",
+      "y": "Mz/M0",
+      "kind": "finiteir"
+    },
+    "learning": {
+      "intro": "反転前に磁化が十分回復していない場合、信号がゼロになる時刻も変わります。",
+      "goal": "有限TRでの反転回復の基本原理を理解する",
+      "why": "有限TRのnullを求める",
+      "conditions": "理想反転・90度読出しで縦磁化リセット",
+      "clinical": "短TRでnull時刻が変化",
+      "misconception": "TI=T1ln2は常に成立しない",
+      "quiz": {
+        "q": "TRが十分長いと？",
+        "a": "TIはT1ln2に近づく"
+      },
+      "prerequisites": [
+        "mri-13"
+      ],
+      "middle": "理想180°反転と90°読み出し、反転間隔TR、読み出し後の横磁化消失を仮定。直前の縦磁化が完全回復しないときの近似。",
+      "related": []
+    },
+    "symbols": {
+      "Mz, M₀, Mpre, Mpost": "縦磁化（A/m）",
+      "TI, TR, T₁": "反転時間・繰り返し時間・縦緩和時間（同一単位）"
+    }
+  },
+  {
+    "id": "mri-56",
+    "category": "基本シーケンス",
+    "title": "FLAIR：浮腫と白質の信号逆転",
+    "formula": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}",
+    "explanation": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
+    "example": "CSF/白質/浮腫のT1=4000/800/2000 ms、T2=2000/80/200 ms。TI=2772.6 msで縦磁化0/93.75/50%。TE120 msで信号0/20.9/27.4%。交差TE83.8 ms。（TIが浮腫T1より十分長いという表現は要注意）。",
+    "source": "https://doi.org/10.1103/PhysRev.70.460",
+    "updated": "2026-12-11",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "完全反転",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-2e^{-TI/T_1}"
+      },
+      {
+        "text": "CSF null",
+        "latex": "TI=4000\\ln2"
+      },
+      {
+        "text": "浮腫",
+        "latex": "1-2e^{-2\\ln2}=1/2"
+      },
+      {
+        "text": "白質",
+        "latex": "1-2e^{-5\\ln2}=15/16"
+      },
+      {
+        "text": "信号交差",
+        "latex": "0.9375e^{-TE/80}=0.5e^{-TE/200}"
+      },
+      {
+        "text": "解",
+        "latex": "TE=\\ln(1.875)/(1/80-1/200)=83.8\\ \\mathrm{ms}"
+      }
+    ],
+    "symbols": {
+      "TI": "反転から励起まで ms",
+      "TE": "励起からエコーまで ms",
+      "T1": "縦緩和時間 ms",
+      "T2": "横緩和時間 ms"
+    },
+    "diagram": [
+      "反転",
+      "組織別回復",
+      "TEで信号差"
+    ],
+    "figure": {
+      "title": "FLAIR信号逆転",
+      "x": "TE (ms)",
+      "y": "相対信号",
+      "kind": "flair"
+    },
+    "learning": {
+      "intro": "FLAIRでは髄液を抑えた後、白質と浮腫の信号がTEによって逆転する場合があります。",
+      "goal": "FLAIR：浮腫と白質の信号逆転の基本原理を理解する",
+      "why": "FLAIR信号差を理解する",
+      "conditions": "長TR・理想反転・単指数緩和",
+      "clinical": "TIとTEで浮腫の見え方が変化",
+      "misconception": "髄液nullだけで病変信号は決まらない",
+      "quiz": {
+        "q": "長T2組織は長TEで？",
+        "a": "相対的に残りやすい"
+      },
+      "prerequisites": [
+        "mri-13",
+        "mri-36"
+      ],
+      "middle": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
+      "related": [
+        "mri-81"
+      ]
+    }
+  },
+  {
+    "id": "mri-63",
+    "category": "基本シーケンス",
+    "title": "Ernst角の微分導出と短TR近似",
+    "formula": "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}",
+    "explanation": "近似はTR≪T1、角度rad。TRが長いほどErnst角は大きく90°に近づく。T1が長いほど小さい。完全スポイリング・定常状態・固定TE。信号最大角はCNR最大角とは限らない。",
+    "example": "TR20 ms、T1 1000/500 ms、E1=.980199/.960789、角度11.42/16.10°。逆余弦はDEGで計算。短TR近似A11.46°。",
+    "source": "https://doi.org/10.1063/1.1719961",
+    "updated": "2026-12-09",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}"
+    ],
+    "steps": [
+      {
+        "text": "定数C",
+        "latex": "S=C\\sin\\alpha/(1-E_1\\cos\\alpha)"
+      },
+      {
+        "text": "商の微分",
+        "latex": "S'=C[\\cos\\alpha(1-E_1\\cos\\alpha)-E_1\\sin^2\\alpha]/(1-E_1\\cos\\alpha)^2"
+      },
+      {
+        "text": "分子を展開するとE₁に掛かる余弦と正弦の二乗和は1なので、角度によって符号を変える差が残ります。",
+        "latex": "S'=C(\\cos\\alpha-E_1)/(1-E_1\\cos\\alpha)^2"
+      },
+      {
+        "text": "最大条件",
+        "latex": "\\cos\\alpha_E=E_1"
+      },
+      {
+        "text": "短TR近似",
+        "latex": "1-\\alpha^2/2\\approx1-TR/T_1"
+      },
+      {
+        "text": "度数換算",
+        "latex": "\\alpha_E[^\\circ]\\approx(180/\\pi)\\sqrt{2TR/T_1}"
+      }
+    ],
+    "symbols": {
+      "E1": "無次元",
+      "TR": "ms",
+      "T1": "ms",
+      "α": "微分時rad"
+    },
+    "diagram": [
+      "定常信号",
+      "微分",
+      "最大条件"
+    ],
+    "figure": {
+      "title": "Ernst角とTR",
+      "x": "TR/T1",
+      "y": "Ernst角",
+      "kind": "ernstangle"
+    },
+    "learning": {
+      "intro": "信号を最大にするRF角度を、繰り返し時間とT1から求めます。",
+      "goal": "Ernst角の微分導出と短TR近似の基本原理を理解する",
+      "sim": 4,
+      "why": "Ernst角を導出する",
+      "conditions": "完全スポイル・定常状態",
+      "clinical": "短TRで最適FAが小さくなる",
+      "misconception": "最適角はT1に依存する",
+      "quiz": {
+        "q": "TR/T1が増えると？",
+        "a": "Ernst角増加"
+      },
+      "prerequisites": [
+        "mri-11"
+      ],
+      "middle": "近似はTR≪T1、角度rad。TRが長いほどErnst角は大きく90°に近づく。T1が長いほど小さい。完全スポイリング・定常状態・固定TE。信号最大角はCNR最大角とは限らない。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-64",
+    "category": "基本シーケンス",
+    "title": "SSFP・bSSFP：基礎演習",
+    "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
+    "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
+    "example": "TR=4 ms、FA=90°、短TR近似：CSF T1/T2=4000/2000 ms →33.33%、白質800/80→9.09%、筋1200/40→3.23%。同一M0。",
+    "source": "https://doi.org/10.1007/s00330-003-1957-x",
+    "updated": "2026-12-10",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
+    "latex": [
+      "\\int_0^{TR}G_i(t)dt=0\\quad(i=x,y,z)",
+      "S\\approx M_0\\frac{\\sin\\alpha}{1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)}"
+    ],
+    "steps": [
+      {
+        "text": "E1、E2を定義",
+        "latex": "E_i=e^{-TR/T_i}"
+      },
+      {
+        "text": "RF直前をy,z、直後をu,vとする",
+        "latex": "u=y\\cos\\alpha+z\\sin\\alpha,\\quad v=-y\\sin\\alpha+z\\cos\\alpha"
+      },
+      {
+        "text": "定常状態",
+        "latex": "y=-E_2u,\\quad z=E_1v+M_0(1-E_1)",
+        "title": "次のRF座標系は180度反転"
+      },
+      {
+        "text": "同じuをくくると横成分の反復効果が見えます。",
+        "latex": "u(1+E_2\\cos\\alpha)=z\\sin\\alpha",
+        "title": "yを負のE₂倍のuで置き換え、余弦を含む項を左に移します"
+      },
+      {
+        "text": "縦磁化の式",
+        "latex": "z(1-E_1\\cos\\alpha)=E_1E_2u\\sin\\alpha+M_0(1-E_1)"
+      },
+      {
+        "text": "両辺にsinαを掛けてzを消去",
+        "latex": "u[(1+E_2\\cos\\alpha)(1-E_1\\cos\\alpha)-E_1E_2\\sin^2\\alpha]=M_0(1-E_1)\\sin\\alpha"
+      },
+      {
+        "text": "残る係数で両辺を割ると定常横成分が得られます。",
+        "latex": "u=\\frac{M_0(1-E_1)\\sin\\alpha}{1-E_1E_2+(E_2-E_1)\\cos\\alpha}",
+        "title": "分母を展開しE₁E₂に掛かる正弦と余弦の二乗和を1にします"
+      },
+      {
+        "text": "TE=TR/2の減衰",
+        "latex": "S=\\sqrt{E_2}u"
+      },
+      {
+        "text": "短TR近似",
+        "latex": "E_i=e^{-TR/T_i}\\approx1-TR/T_i"
+      },
+      {
+        "text": "分母を一次まで展開",
+        "latex": "D\\approx TR[(1+\\cos\\alpha)/T_1+(1-\\cos\\alpha)/T_2]"
+      },
+      {
+        "text": "分子分母をTR/T1で割る",
+        "latex": "S\\approx M_0\\sin\\alpha/[1+\\cos\\alpha+(T_1/T_2)(1-\\cos\\alpha)]"
+      },
+      {
+        "text": "90度の短TR近似",
+        "latex": "S/M_0\\approx T_2/(T_1+T_2)"
+      }
+    ],
+    "symbols": {
+      "TR": "繰返し時間",
+      "G": "傾斜磁場",
+      "E1": "縦緩和係数",
+      "E2": "横緩和係数",
+      "T1": "ms",
+      "T2": "ms",
+      "α": "フリップ角",
+      "M0": "平衡磁化",
+      "γ": "rad/s/T"
+    },
+    "diagram": [
+      "残留横磁化",
+      "勾配平衡",
+      "定常信号"
+    ],
+    "figure": {
+      "title": "bSSFP信号",
+      "x": "フリップ角",
+      "y": "相対信号",
+      "kind": "bssfp"
+    },
+    "learning": {
+      "intro": "横磁化を残したままRFを繰り返し、傾斜磁場を平衡化して信号を得ます。",
+      "goal": "SSFP・bSSFP：基礎演習の基本原理を理解する",
+      "why": "bSSFP信号を理解する",
+      "conditions": "静止スピン、共鳴、理想瞬時RF、0/180°交互位相、三軸平衡、定常状態、TE=TR/2。短TR近似はTR≪T1,T2。",
+      "clinical": "高いT2/T1の組織が明るくなりやすい",
+      "misconception": "勾配平衡は流速補償を保証しない",
+      "quiz": {
+        "q": "M0勾配モーメントは？",
+        "a": "各TRでゼロ"
+      },
+      "prerequisites": [
+        "mri-11",
+        "mri-14"
+      ],
+      "middle": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
+      "related": [
+        "mri-76",
+        "mri-79"
+      ]
+    }
+  },
+  {
+    "id": "mri-67",
+    "category": "脂肪抑制",
+    "title": "SPIR・SPAIRと部分反転のnull点",
+    "formula": "TI=T_1\\ln(1-\\cos\\alpha)",
+    "latex": [
+      "TI=T_1\\ln(1-\\cos\\alpha)"
+    ],
+    "explanation": "STIRは非選択的T1抑制、SPIRは脂肪選択的部分反転、SPAIRは脂肪選択的断熱反転。B0ずれは周波数選択、B1ずれは角度に影響。造影後STIRは造影組織も抑制し得る。十分な初期回復、90°超の反転角を仮定。",
+    "example": "脂肪T1=250 ms、120°直後Mz=-50%、TI101.4 ms。180°なら173.3 ms。図解：脂肪選択RF→縦磁化負→null→励起。",
+    "source": "https://doi.org/10.1148/rg.341135130",
+    "steps": [
+      {
+        "text": "RF直後",
+        "latex": "M_z(0)=M_0\\cos\\alpha"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-(1-\\cos\\alpha)e^{-TI/T_1}"
+      },
+      {
+        "text": "null",
+        "latex": "e^{-TI/T_1}=1/(1-\\cos\\alpha)"
+      },
+      {
+        "text": "対数",
+        "latex": "TI=T_1\\ln(1-\\cos\\alpha)"
+      }
+    ],
+    "symbols": {
+      "TI": "ms",
+      "α": "反転角",
+      "B1": "RF磁場"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "脂肪選択反転",
+      "回復",
+      "null"
+    ],
+    "figure": {
+      "title": "部分反転null",
+      "x": "TI/T1",
+      "y": "Mz/M0",
+      "kind": "partialir"
+    },
+    "learning": {
+      "intro": "脂肪を選択的に反転し、縦磁化がゼロになる時刻を利用します。",
+      "goal": "SPIR・SPAIRと部分反転のnull点の基本原理を理解する",
+      "why": "脂肪選択反転を理解する",
+      "conditions": "理想選択励起・長TR",
+      "clinical": "SPIR/SPAIRはB0やB1の影響が異なる",
+      "misconception": "STIRと同一ではない",
+      "quiz": {
+        "q": "反転角180度のnullは？",
+        "a": "T1ln2"
+      },
+      "prerequisites": [
+        "mri-13",
+        "mri-25"
+      ],
+      "middle": "STIRは非選択的T1抑制、SPIRは脂肪選択的部分反転、SPAIRは脂肪選択的断熱反転。B0ずれは周波数選択、B1ずれは角度に影響。造影後STIRは造影組織も抑制し得る。十分な初期回復、90°超の反転角を仮定。",
+      "related": [
+        "mri-68"
+      ]
+    }
+  },
+  {
+    "id": "mri-68",
+    "category": "RFパルス",
+    "title": "断熱反転パルスとB1耐性",
+    "formula": "|d\\theta/dt|\\ll|\\gamma B_{\\rm eff}|",
+    "latex": [
+      "|\\dot\\theta|\\ll\\Omega",
+      "\\Omega=\\sqrt{\\omega_1^2+\\Delta\\omega^2}",
+      "A=\\omega_1^2/|\\dot{\\Delta\\omega}|\\gg1\\quad(\\Delta\\omega=0)"
+    ],
+    "explanation": "断熱反転（AFP）はRF振幅と周波数を変調し、RFとともに回転する座標系で実効磁場を+zから−zへゆっくり回転させる。磁化は実効磁場の周りを歳差しながら追従し、初期+zから−zへ反転する。ここで断熱とは実効磁場の方向変化が歳差に比べ十分遅いという意味で、熱の出入りがないことではない。通常の共鳴矩形180°パルスはα=γB1τに依存するが、AFPは断熱条件を満たす範囲でB1変動に頑健。",
+    "example": "通常の共鳴矩形1 msの180°はB1≈11.74 μT。AFPの局所例：B1=10 μT、線形掃引4 kHz/20 msならγ=2π×42.58 MHz/T、ω1≈2675 rad/s、|dΔω/dt|≈1.257×10^6 rad/s²、A≈5.70。B1半減でA≈1.42、倍増で22.8。Aは共鳴通過点の指標であり、全時間の断熱性や反転効率を保証しない。",
+    "source": "https://doi.org/10.1006/jmre.2001.2340",
+    "steps": [
+      {
+        "text": "RF回転座標系：正のγ、離調をω0−ωRFと定義し、RF横方向をxとする。",
+        "latex": "\\Delta\\omega=\\omega_0-\\omega_{\\rm RF},\\quad \\omega_1=\\gamma B_1^+"
+      },
+      {
+        "text": "実効磁場とその周りの歳差角周波数",
+        "latex": "\\mathbf B_{\\rm eff}=(B_1^+,0,\\Delta\\omega/\\gamma),\\quad \\Omega=\\sqrt{\\omega_1^2+\\Delta\\omega^2}"
+      },
+      {
+        "text": "実効磁場のz軸からの角度（象限を保持）",
+        "latex": "\\theta=\\operatorname{atan2}(\\omega_1,\\Delta\\omega)"
+      },
+      {
+        "text": "角度の時間微分：atan2の微分則を適用",
+        "latex": "\\dot\\theta=\\frac{\\Delta\\omega\\dot\\omega_1-\\omega_1\\dot{\\Delta\\omega}}{\\omega_1^2+\\Delta\\omega^2}"
+      },
+      {
+        "text": "実効磁場の方向変化が歳差より十分遅いことが断熱条件",
+        "latex": "|\\dot\\theta|\\ll\\Omega"
+      },
+      {
+        "text": "共鳴通過点Δω=0での条件（ω1>0）",
+        "latex": "|\\dot\\theta|=|\\dot{\\Delta\\omega}|/\\omega_1,\\quad \\omega_1^2/|\\dot{\\Delta\\omega}|\\gg1"
+      },
+      {
+        "text": "閾値以下では反転不良。",
+        "latex": "A=\\frac{(\\gamma B_1^+)^2}{|\\dot{\\Delta\\omega}|}",
+        "title": "B1が半分になると共鳴通過点の断熱性指標は1/4"
+      },
+      {
+        "text": "代表的な双曲線正割型パルス（βは無次元、uは正規化時間）",
+        "latex": "u=2t/T_p-1,\\quad B_1^+=B_{\\max}\\operatorname{sech}(\\beta u),\\quad \\Delta\\omega=-\\Delta\\omega_{\\max}\\tanh(\\beta u)"
+      },
+      {
+        "text": "固定コイル・負荷では吸収電力と関連するが局所SARを直接決定しない。",
+        "latex": "B_{1,\\rm rms}^+=\\sqrt{\\frac1{T}\\int_0^T |B_1^+(t)|^2dt}",
+        "title": "RF二乗積分と実効値"
+      }
+    ],
+    "symbols": {
+      "B1+": "送信回転磁場 T",
+      "γ": "磁気回転比 rad/(s·T)",
+      "Δω": "離調 rad/s",
+      "ω1": "RF歳差角周波数 rad/s",
+      "Ω": "実効歳差角周波数 rad/s",
+      "θ": "実効磁場角度 rad",
+      "A": "断熱性指標 無次元",
+      "Tp": "パルス長 s",
+      "T": "平均化時間 s"
+    },
+    "updated": "2026-12-25",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "開始：正の離調が大きく実効磁場は+z付近",
+      "共鳴通過：離調0、実効磁場は横方向",
+      "終了：負の離調が大きく実効磁場は−z付近",
+      "磁化は実効磁場の周りを歳差しながら追従"
+    ],
+    "figure": {
+      "title": "断熱反転",
+      "x": "掃引前",
+      "y": "掃引後",
+      "kind": "adiabatic"
+    },
+    "learning": {
+      "intro": "実効磁場の方向を変えて磁化を追従させる反転法。",
+      "goal": "回転座標系・断熱条件・B1耐性と限界を数式で説明する",
+      "why": "B1不均一がある場合の反転効率を改善するため。",
+      "conditions": "掃引開始・終了で実効磁場がほぼ±z、対象共鳴が掃引範囲内、全時間で断熱条件を満たすこと。緩和・B0不均一・有限パルス長の影響も残る。",
+      "clinical": "FLAIR、STIR、心筋LGE、ASLの反転・背景抑制などで用いられる場合がある。GEの実装・名称は装置依存。SAR/B1+rms、パルス長、最短TIなどに注意。",
+      "misconception": "断熱は熱的断熱ではない。B1が低すぎると追従できず、周波数掃引だけで完全反転は保証されない。断熱反転は通常の180°再収束と同義ではない。",
+      "quiz": {
+        "q": "B1を半分にすると共鳴通過点の断熱性指標は？",
+        "a": "1/4。掃引速度一定の場合。"
+      },
+      "prerequisites": [
+        "mri-7",
+        "mri-67"
+      ],
+      "middle": "断熱反転（AFP）はRF振幅と周波数を変調し、RFとともに回転する座標系で実効磁場を+zから−zへゆっくり回転させる。磁化は実効磁場の周りを歳差しながら追従し、初期+zから−zへ反転する。ここで断熱とは実効磁場の方向変化が歳差に比べ十分遅いという意味で、熱の出入りがないことではない。通常の共鳴矩形180°パルスはα=γB1τに依存するが、AFPは断熱条件を満たす範囲でB1変動に頑健。",
+      "related": [
+        "mri-8",
+        "mri-118"
+      ]
+    }
+  },
+  {
+    "id": "mri-71",
+    "category": "RFパルス",
+    "title": "再収束パルスのベクトル分解",
+    "formula": "A=\\sin^2(\\alpha/2),\\quad B=\\cos^2(\\alpha/2)",
+    "latex": [
+      "A=\\sin^2(\\alpha/2),\\quad B=\\cos^2(\\alpha/2)"
+    ],
+    "explanation": "y軸回転後の横磁化を再収束・非再収束の数学的成分に分解する。別々のプロトン集団ではない。縦磁化成分は後続RFで刺激エコーに寄与し得る。",
+    "example": "120°で再収束75%、150°で93.3%、90°で50%。同一パルス形状・時間ならRFエネルギーは180°比44.4%、69.4%、25%。",
+    "source": "https://doi.org/10.1002/jmri.24619",
+    "steps": [
+      {
+        "text": "回転前",
+        "latex": "\\mathbf M_{xy}=(\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "回転後",
+        "latex": "\\mathbf M'_{xy}=(\\cos\\alpha\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "分解",
+        "latex": "\\mathbf M'_{xy}=A(-\\cos\\theta,\\sin\\theta)+B(\\cos\\theta,\\sin\\theta)"
+      },
+      {
+        "text": "係数比較",
+        "latex": "B-A=\\cos\\alpha,\\quad A+B=1"
+      },
+      {
+        "text": "解",
+        "latex": "A=(1-\\cos\\alpha)/2,\\quad B=(1+\\cos\\alpha)/2"
+      }
+    ],
+    "symbols": {
+      "α": "再収束角",
+      "θ": "初期位相"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "回転",
+      "再収束成分と非再収束成分"
+    ],
+    "figure": {
+      "title": "再収束成分",
+      "x": "RF角度",
+      "y": "成分係数",
+      "kind": "refocus"
+    },
+    "learning": {
+      "intro": "180度未満の再収束パルスでは、再収束する成分としない成分が生じます。",
+      "goal": "再収束パルスのベクトル分解の基本原理を理解する",
+      "why": "再収束成分を理解する",
+      "conditions": "理想瞬時RF・指定回転軸",
+      "clinical": "可変角FSEの信号経路理解",
+      "misconception": "成分は別々の陽子集団ではない",
+      "quiz": {
+        "q": "90度で再収束係数は？",
+        "a": "0.5"
+      },
+      "prerequisites": [
+        "mri-33",
+        "mri-38"
+      ],
+      "middle": "y軸回転後の横磁化を再収束・非再収束の数学的成分に分解する。別々のプロトン集団ではない。縦磁化成分は後続RFで刺激エコーに寄与し得る。",
+      "related": [
+        "mri-79"
+      ]
+    }
+  },
+  {
+    "id": "mri-73",
+    "category": "画像コントラスト",
+    "title": "MT効果：T2と共鳴線幅",
+    "formula": "FWHM=1/(\\pi T_2)",
+    "latex": [
+      "FWHM=1/(\\pi T_2)"
+    ],
+    "explanation": "単一指数FIDの吸収スペクトルはローレンツ型。結合プールは短T2で広い線幅を持つ。実測はT2*や非ローレンツ型の影響。",
+    "example": "T2=1000 ms→0.318 Hz、80 ms→3.98 Hz、10 μs→31.8 kHz。図解：自由水の狭いピーク＋高分子の広いピーク→オフレゾナンス飽和。 自由水80 msと結合プール10 μsの理想線幅比は8000（丸め前のT2比）。",
+    "source": "https://doi.org/10.1002/mrm.1910100113; https://doi.org/10.1002/nbm.683",
+    "steps": [
+      {
+        "text": "変換",
+        "latex": "L(f)=\\int_0^\\infty M_0e^{-t/T_2}\\cos(2\\pi ft)dt"
+      },
+      {
+        "text": "積分",
+        "latex": "\\int_0^\\infty e^{-at}\\cos(bt)dt=a/(a^2+b^2)"
+      },
+      {
+        "text": "線形",
+        "latex": "L(f)=M_0T_2/[1+(2\\pi fT_2)^2]"
+      },
+      {
+        "text": "半値",
+        "latex": "(2\\pi fT_2)^2=1"
+      }
+    ],
+    "symbols": {
+      "f": "Hz",
+      "T2": "s"
+    },
+    "updated": "2026-12-24",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "短T2",
+      "広いスペクトル",
+      "MT選択"
+    ],
+    "figure": {
+      "title": "共鳴線幅",
+      "x": "離調周波数",
+      "y": "吸収強度",
+      "kind": "linewidth"
+    },
+    "learning": {
+      "intro": "横緩和が短い成分ほど、理想モデルでは共鳴周波数の幅が広くなります。",
+      "goal": "MT効果：T2と共鳴線幅の基本原理を理解する",
+      "why": "共鳴線幅を理解する",
+      "conditions": "単指数FIDのLorentz型モデル 均一な単指数横緩和を仮定し、吸収スペクトルの実部の半値全幅を求める。",
+      "clinical": "MT選択性の理解",
+      "misconception": "実測線幅はT2*や線形にも依存",
+      "quiz": {
+        "q": "T2半分なら理想線幅は？",
+        "a": "2倍"
+      },
+      "prerequisites": [
+        "mri-5",
+        "mri-41"
+      ],
+      "middle": "単一指数FIDの吸収スペクトルはローレンツ型。結合プールは短T2で広い線幅を持つ。実測はT2*や非ローレンツ型の影響。",
+      "related": [
+        "mri-74"
+      ]
+    }
+  },
+  {
+    "id": "mri-74",
+    "category": "画像コントラスト",
+    "title": "MT二プールモデルとMTR",
+    "formula": "MTR=100(S_0-S_{MT})/S_0",
+    "latex": [
+      "MTR=100(S_0-S_{MT})/S_0"
+    ],
+    "explanation": "結合プールの飽和が磁化交換を介して自由水信号を減らす。物理的プロトン交換だけではない。完全飽和、定常状態、直接水飽和なしの簡略モデル。TOF背景抑制に有用だが血液も影響し得る。",
+    "example": "S0=100、SMT=70ならMTR30%。図解：RF→結合プール飽和↔自由水→信号低下。",
+    "source": "https://doi.org/10.1002/mrm.1910290607; https://doi.org/10.1002/nbm.683",
+    "steps": [
+      {
+        "text": "自由水",
+        "latex": "dM_f/dt=(M_{0f}-M_f)/T_{1f}-k_{fb}M_f+k_{bf}M_b"
+      },
+      {
+        "text": "完全飽和",
+        "latex": "M_b=0,\\quad dM_f/dt=0"
+      },
+      {
+        "text": "自由成分をくくり、平衡値で規格化します。",
+        "latex": "M_f/M_{0f}=1/(1+k_{fb}T_{1f})",
+        "title": "逆流項が消えた定常式にT₁fを掛けると、平衡値は自由成分と移動損失の和です"
+      }
+    ],
+    "symbols": {
+      "k": "s⁻¹",
+      "T1f": "s",
+      "MTR": "%"
+    },
+    "updated": "2026-12-24",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "結合プール飽和",
+      "交換",
+      "自由水低下"
+    ],
+    "figure": {
+      "title": "MT二プール",
+      "x": "結合プール",
+      "y": "自由水プール",
+      "kind": "pools"
+    },
+    "learning": {
+      "intro": "結合した成分と自由水の間で磁化が移動するモデルを学びます。",
+      "goal": "MT二プールモデルとMTRの基本原理を理解する",
+      "why": "磁化移動を定量する",
+      "conditions": "二プール・完全飽和の単純定常モデル",
+      "clinical": "背景抑制とRF負荷を比較 正常白質S0=100、SMT=65ならMTR35%、脱髄病変の仮定SMT=85なら15%。ミエリンなど高分子成分の減少でMTRは低下し得るが、浮腫、T1、RF条件にも依存し脱髄特異的ではない。",
+      "misconception": "MTRは交換率そのものではない",
+      "quiz": {
+        "q": "MT後信号が元の70%なら？",
+        "a": "MTR30%"
+      },
+      "prerequisites": [
+        "mri-41",
+        "mri-73"
+      ],
+      "middle": "結合プールの飽和が磁化交換を介して自由水信号を減らす。物理的プロトン交換だけではない。完全飽和、定常状態、直接水飽和なしの簡略モデル。TOF背景抑制に有用だが血液も影響し得る。 自由水縦磁化の変化は縦緩和と双方向磁化交換で表す。直接水飽和を無視した式 dMf/dt=R1f(M0f−Mf)−kfb Mf+kbf Mb。交換は交差緩和や化学交換などを含む。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-75",
+    "category": "RFパルス",
+    "title": "RF位相と受信位相・スポイリング",
+    "formula": "\\phi_n=\\phi_0+n(n+1)\\Delta\\phi/2",
+    "latex": [
+      "\\phi_n=\\phi_0+n(n+1)\\Delta\\phi/2"
+    ],
+    "explanation": "RF位相は回転座標系の回転軸を変える。オンレゾナンスで初期縦磁化なら角度は振幅・時間で決まる。受信位相を現在の励起に合わせ、過去のコヒーレンス経路を抑制。勾配スポイリングと併用。",
+    "example": "117°増分の例：0,117,351,342°（360°剰余）。図解：RF位相0°→x軸、90°→y軸。",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/1745124/",
+    "steps": [
+      {
+        "text": "RF波形",
+        "latex": "B(t)\\propto\\cos(\\omega t+\\phi)"
+      },
+      {
+        "text": "回転座標系",
+        "latex": "B_{1x}=B_1\\cos\\phi,\\quad B_{1y}=B_1\\sin\\phi"
+      },
+      {
+        "text": "増分",
+        "latex": "\\phi_n-\\phi_{n-1}=n\\Delta\\phi"
+      },
+      {
+        "text": "和",
+        "latex": "\\sum_{j=1}^n j=n(n+1)/2"
+      }
+    ],
+    "symbols": {
+      "φ": "位相",
+      "n": "励起番号"
+    },
+    "updated": "2026-12-09",
+    "status": "学習履歴の詳細要約から再構成（原文・元図未照合）",
+    "diagram": [
+      "RF位相変更",
+      "受信位相追従",
+      "残留経路抑制"
+    ],
+    "figure": {
+      "title": "RF位相",
+      "x": "x成分",
+      "y": "y成分",
+      "kind": "orbit"
+    },
+    "learning": {
+      "intro": "RFと受信の位相を調整して、必要な信号経路を選びます。",
+      "goal": "RF位相と受信位相・スポイリングの基本原理を理解する",
+      "why": "RFと受信位相を理解する",
+      "conditions": "回転座標系・位相規約一定",
+      "clinical": "不要な信号経路を抑える",
+      "misconception": "RF位相とフリップ角は別",
+      "quiz": {
+        "q": "RF位相変更で変わるのは？",
+        "a": "回転軸の方向"
+      },
+      "prerequisites": [
+        "mri-7",
+        "mri-9"
+      ],
+      "middle": "RF位相は回転座標系の回転軸を変える。オンレゾナンスで初期縦磁化なら角度は振幅・時間で決まる。受信位相を現在の励起に合わせ、過去のコヒーレンス経路を抑制。勾配スポイリングと併用。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-77",
+    "category": "MRA・灌流",
+    "title": "TOF-MRAの流入飽和：漸化式とMOTSA・TONE",
+    "formula": "M_n=M_{ss}+(M_0-M_{ss})(E_1\\cos\\alpha)^{n-1}",
+    "latex": [
+      "M_n=M_{ss}+(M_0-M_{ss})(E_1\\cos\\alpha)^{n-1}"
+    ],
+    "explanation": "完全スポイリング、一定速度でスラブに垂直な流れ、均一FA、流入時完全回復。静止組織は反復RFで定常状態へ。MOTSAは薄い重複スラブで飽和軽減（境界ムラに注意）、TONEは流入側小FAから流出側大FAへ変化（流向依存）。TR延長・FA低下は背景抑制とのトレードオフ。",
+    "example": "TR20 ms、T1 1500 ms、FA25°、厚60 mm、速度300 mm/sで200 ms・約10回。半速で20回。Mss/M0=12.53%、M10=44.54%、M20=23.00%。模式図：流入→RF反復→流出側飽和。",
+    "source": "https://doi.org/10.1063/1.1719961",
+    "steps": [
+      {
+        "text": "通過時間・照射回数",
+        "latex": "t=L/v,\\quad N\\approx L/(vTR)"
+      },
+      {
+        "text": "RF直後",
+        "latex": "M_z=M_n\\cos\\alpha,\\quad M_{xy}=M_n\\sin\\alpha"
+      },
+      {
+        "text": "T1回復",
+        "latex": "M_{n+1}=M_0(1-E_1)+M_nE_1\\cos\\alpha"
+      },
+      {
+        "text": "定常状態",
+        "latex": "M_{ss}=M_0(1-E_1)/(1-E_1\\cos\\alpha)"
+      },
+      {
+        "text": "定常値との差",
+        "latex": "M_{n+1}-M_{ss}=q(M_n-M_{ss}),\\quad q=E_1\\cos\\alpha"
+      },
+      {
+        "text": "等比数列、M1=M0",
+        "latex": "M_n=M_{ss}+(M_0-M_{ss})q^{n-1}"
+      },
+      {
+        "text": "信号",
+        "latex": "S_n\\propto M_n\\sin\\alpha e^{-TE/T_2^*}"
+      }
+    ],
+    "symbols": {
+      "L": "mm",
+      "v": "mm/s",
+      "TR": "s（緩和式ではT1と同一単位）",
+      "n": "RF番号",
+      "E1": "exp(-TR/T1)",
+      "α": "FA",
+      "Mss": "定常縦磁化"
+    },
+    "updated": "2026-12-09",
+    "status": "学習解説から収録",
+    "diagram": [
+      "流入",
+      "反復励起",
+      "定常状態"
+    ],
+    "figure": {
+      "title": "TOF反復励起",
+      "x": "RF回数",
+      "y": "縦磁化",
+      "kind": "tof"
+    },
+    "learning": {
+      "intro": "流入血液がRFを何回受けるかによって血管の信号が変わります。",
+      "goal": "TOF-MRAの流入飽和：漸化式とMOTSA・TONEの基本原理を理解する",
+      "why": "TOF飽和を定量する",
+      "conditions": "一定速度・FA・TRの単純モデル",
+      "clinical": "薄いスラブやTONEで流出側飽和を改善",
+      "misconception": "低FAが常に最良ではない",
+      "quiz": {
+        "q": "流速半分なら励起回数は？",
+        "a": "約2倍"
+      },
+      "prerequisites": [
+        "mri-26"
+      ],
+      "middle": "完全スポイリング、一定速度でスラブに垂直な流れ、均一FA、流入時完全回復。静止組織は反復RFで定常状態へ。MOTSAは薄い重複スラブで飽和軽減（境界ムラに注意）、TONEは流入側小FAから流出側大FAへ変化（流向依存）。TR延長・FA低下は背景抑制とのトレードオフ。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-78",
+    "category": "MRA・灌流",
+    "title": "PC-MRA・VENCの計算演習",
+    "formula": "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v",
+    "latex": [
+      "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v"
+    ],
+    "explanation": "演習：静止スピンと移動スピンの双極性勾配による位相差、VENC100 cm/sで速度50および150 cm/sの位相、位相折返し、高VENCと低速精度、断面積0.5 cm²・平均速度40 cm/sの流量を考える。一定速度、単方向、位相差の校正済みモデル。",
+    "example": "50 cm/s → 90°。150 cm/s → 270° → −90°。断面積0.5 cm²、平均速度40 cm/s → 20 mL/s → 1200 mL/min。",
+    "source": "https://mriquestions.com/phase-contrast-mra.html",
+    "steps": [
+      {
+        "text": "速度50 cm/s",
+        "latex": "\\Delta\\phi=\\pi\\frac{50}{100}=\\frac{\\pi}{2}=90^\\circ"
+      },
+      {
+        "text": "速度150 cm/s",
+        "latex": "\\Delta\\phi=\\pi\\frac{150}{100}=\\frac{3\\pi}{2}=270^\\circ"
+      },
+      {
+        "text": "位相を主値範囲へ折り返す",
+        "latex": "270^\\circ-360^\\circ=-90^\\circ"
+      },
+      {
+        "text": "速度の式へ変形",
+        "latex": "v=\\frac{VENC}{\\pi}\\Delta\\phi"
+      },
+      {
+        "text": "位相雑音が一定なら誤差伝播",
+        "latex": "\\sigma_v=\\left|\\frac{dv}{d\\Delta\\phi}\\right|\\sigma_\\phi=\\frac{VENC}{\\pi}\\sigma_\\phi"
+      },
+      {
+        "text": "時間tで進む距離",
+        "latex": "L=\\bar vt"
+      },
+      {
+        "text": "通過体積",
+        "latex": "V=AL=A\\bar vt"
+      },
+      {
+        "text": "単位時間あたりの流量",
+        "latex": "Q=\\frac{V}{t}=A\\bar v"
+      },
+      {
+        "text": "面積0.5 cm²に断面平均速度40 cm/sを掛けると、毎秒通過する体積になります。",
+        "latex": "Q=0.5\\times40=20\\ \\mathrm{cm^3/s}"
+      },
+      {
+        "text": "1 cm³=1 mL、1分=60秒",
+        "latex": "Q=20\\times60=1200\\ \\mathrm{mL/min}"
+      }
+    ],
+    "symbols": {
+      "VENC": "cm/s",
+      "v": "cm/s",
+      "Δφ": "rad",
+      "Q": "cm³/s",
+      "A": "cm²"
+    },
+    "updated": "2026-12-09",
+    "status": "一般化した演習と解説",
+    "diagram": [
+      "速度を位相へ変換：VENCで180°",
+      "位相は360°周期：270°は−90°として観測",
+      "VENCが大きいほど同じ低速血流の位相差は小さい",
+      "断面に垂直な平均速度 × 断面積 → 体積流量"
+    ],
+    "figure": {
+      "title": "VENC位相折返し",
+      "x": "v/VENC",
+      "y": "位相/π",
+      "kind": "wrap"
+    },
+    "learning": {
+      "intro": "測定できる速度範囲を超えると位相が折り返し、逆方向の流れに見える場合があります。",
+      "goal": "PC-MRA・VENCの計算演習の基本原理を理解する",
+      "why": "VENCと位相折返しを理解する",
+      "conditions": "一定速度・差分一次モーメント",
+      "clinical": "VENC設定で感度と折返しを調整",
+      "misconception": "高VENCは流速精度を下げうる",
+      "quiz": {
+        "q": "v=1.5VENCなら表示位相は？",
+        "a": "−π/2（正方向規約）"
+      },
+      "prerequisites": [
+        "mri-27",
+        "mri-47"
+      ],
+      "middle": "演習：静止スピンと移動スピンの双極性勾配による位相差、VENC100 cm/sで速度50および150 cm/sの位相、位相折返し、高VENCと低速精度、断面積0.5 cm²・平均速度40 cm/sの流量を考える。一定速度、単方向、位相差の校正済みモデル。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-79",
+    "category": "RFパルス",
+    "title": "RF回転行列と磁化の大きさの保存",
+    "formula": "My′=My cosα+Mz sinα； Mz′=−My sinα+Mz cosα",
+    "explanation": "x軸周り、+zから+yへの回転を正とする。理想RFは磁化の向きを変えるが大きさは保存する。加法定理から回転行列を導出できる。",
+    "example": "My=40、Mz=80：90°で(80,−40)、180°で(−40,−80)。大きさはいずれも√8000=89.44。",
+    "source": "Bernstein et al., Handbook of MRI Pulse Sequences (2004); Weigel, https://doi.org/10.1002/jmri.24619",
+    "updated": "2026-12-10",
+    "status": "学習内容から新規登録・理論モデル",
+    "latex": [
+      "|\\mathbf M'|=|\\mathbf M|"
+    ],
+    "steps": [
+      {
+        "text": "回転前",
+        "latex": "M_y=M\\sin\\theta,\\quad M_z=M\\cos\\theta"
+      },
+      {
+        "text": "加法定理",
+        "latex": "M_y'=M\\sin(\\theta+\\alpha)=M_y\\cos\\alpha+M_z\\sin\\alpha"
+      },
+      {
+        "text": "縦成分",
+        "latex": "M_z'=M\\cos(\\theta+\\alpha)=M_z\\cos\\alpha-M_y\\sin\\alpha"
+      },
+      {
+        "text": "行列表示",
+        "latex": "\\begin{pmatrix}M_y'\\\\M_z'\\end{pmatrix}=\\begin{pmatrix}\\cos\\alpha&\\sin\\alpha\\\\-\\sin\\alpha&\\cos\\alpha\\end{pmatrix}\\begin{pmatrix}M_y\\\\M_z\\end{pmatrix}"
+      },
+      {
+        "text": "二乗和で交差項が相殺",
+        "latex": "M_y'^2+M_z'^2=(M_y^2+M_z^2)(\\cos^2\\alpha+\\sin^2\\alpha)"
+      },
+      {
+        "text": "大きさの保存",
+        "latex": "|\\mathbf M'|=|\\mathbf M|"
+      }
+    ],
+    "symbols": {
+      "My": "横磁化成分（A/m）",
+      "Mz": "縦磁化成分（A/m）",
+      "α": "回転角（rad）"
+    },
+    "diagram": [
+      "縦・横成分に分解",
+      "同じ角度だけ回転",
+      "各軸成分を合計",
+      "二乗和は保存"
+    ],
+    "figure": {
+      "title": "RFによる磁化の回転",
+      "x": "横磁化",
+      "y": "縦磁化",
+      "kind": "rotation"
+    },
+    "learning": {
+      "intro": "磁化を矢印と考えると、RFは矢印の向きを変えます。",
+      "goal": "回転行列を加法定理から導く",
+      "why": "RFと緩和を区別する",
+      "conditions": "瞬時RF、緩和無視、指定符号規約",
+      "clinical": "bSSFPやFSEの磁化計算",
+      "misconception": "各成分の変化は全磁化の大きさの変化を意味しない",
+      "quiz": {
+        "q": "90°で(40,80)は？",
+        "a": "(80,−40)、大きさ89.44"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "related": [
+        "mri-64",
+        "mri-71"
+      ],
+      "middle": "加法定理で各成分を求め、直交行列の性質でノルム保存を示す。"
+    }
+  },
+  {
+    "id": "mri-83",
+    "category": "DWI",
+    "title": "DTI・拡散テンソルと転置行列・MD・FA",
+    "formula": "ADC(g)=gᵀDg； MD=(λ₁+λ₂+λ₃)/3",
+    "explanation": "DTI（Diffusion Tensor Imaging）は方向依存の拡散を対称3×3テンソルで近似する。白質では軸索膜などの微細構造により線維方向の拡散が大きい傾向がある。gは単位列ベクトル、gᵀは行と列を入れ替えた行ベクトル。独立な6成分の推定には最低6つの線形独立な拡散エンコードと別途b=0画像が必要。実用上はより多方向を用いる。 拡散係数は単位時間当たりの平均二乗変位の尺度で、1次元自由拡散では平均二乗変位=2Dt。したがって長さの二乗を時間で割った単位になる。1 mm²/s=10⁻⁶ m²/sであり、1.5×10⁻³ mm²/s=1.5×10⁻⁹ m²/s。方向ベクトルは方向のみを表し無次元なので二次形式の結果もmm²/sとなる。bとADCの積は無次元でなければ指数関数に入れられない。MDは固有値の算術平均、FAは固有値のばらつきを二乗和で正規化した無次元量で、拡散の大きさとは別の情報を表す。 主軸座標で全方向を一様に平均すると方向余弦の二乗の期待値は各1/3となるため、MDは固有値の算術平均となる。",
+    "example": "固有値1.5, 0.4, 0.4（×10⁻³ mm²/s）ならMD=0.767×10⁻³ mm²/s、FA≈0.686。 b=1000 s/mm²、45度方向ADC=0.95×10⁻³ mm²/sならbADC=0.95、信号比exp(−0.95)=0.387。 固有値1.6,0.5,0.5（×10⁻³ mm²/s）ならMD=0.8667×10⁻³ mm²/s、FA≈0.629。",
+    "updated": "2026-12-13",
+    "status": "新規",
+    "source": "https://doi.org/10.1016/S0006-3495(94)80775-1 ; https://doi.org/10.1006/jmrb.1996.0086 ; https://doi.org/10.1016/S0006-3495(94)80775-1",
+    "latex": [
+      "ADC(\\mathbf g)=\\mathbf g^T\\mathbf D\\mathbf g",
+      "MD=\\frac{\\lambda_1+\\lambda_2+\\lambda_3}{3}",
+      "FA=\\sqrt{\\frac32\\frac{\\sum_i(\\lambda_i-MD)^2}{\\sum_i\\lambda_i^2}}"
+    ],
+    "steps": [
+      {
+        "text": "転置：3行1列を1行3列に変える",
+        "latex": "\\mathbf g=(g_x,g_y,g_z)^T,\\quad\\mathbf g^T=(g_x,g_y,g_z)"
+      },
+      {
+        "text": "対称テンソルの二次形式を展開",
+        "latex": "ADC=g_x^2D_{xx}+g_y^2D_{yy}+g_z^2D_{zz}+2g_xg_yD_{xy}+2g_xg_zD_{xz}+2g_yg_zD_{yz}"
+      },
+      {
+        "text": "信号から方向別ADCを求める",
+        "latex": "-\\ln(S_b/S_0)/b=\\mathbf g^T\\mathbf D\\mathbf g"
+      },
+      {
+        "text": "45度xy方向と軸方向の測定から非対角成分を求める例",
+        "latex": "D_{xy}=ADC_{xy}-(D_{xx}+D_{yy})/2"
+      },
+      {
+        "text": "固有値と固有ベクトル",
+        "latex": "\\mathbf D\\mathbf v_i=\\lambda_i\\mathbf v_i"
+      },
+      {
+        "text": "理想一方向拡散で分散比は2/3、FAを1にする正規化係数は3/2",
+        "latex": "\\frac{\\sum_i(\\lambda_i-MD)^2}{\\sum_i\\lambda_i^2}=\\frac23"
+      },
+      {
+        "text": "平均二乗変位から拡散係数の次元を求める",
+        "latex": "\\langle x^2\\rangle=2Dt,\\quad [D]=\\mathrm{mm^2/s}"
+      },
+      {
+        "text": "SI単位への変換",
+        "latex": "1.5\\times10^{-3}\\,\\mathrm{mm^2/s}=1.5\\times10^{-9}\\,\\mathrm{m^2/s}"
+      },
+      {
+        "text": "指数の次元確認",
+        "latex": "[bD]=(\\mathrm{s/mm^2})(\\mathrm{mm^2/s})=1"
+      },
+      {
+        "text": "45度方向の単位ベクトル",
+        "latex": "\\mathbf g=(1/\\sqrt2,1/\\sqrt2,0)^T"
+      },
+      {
+        "text": "対角テンソルでの45度方向ADC",
+        "latex": "ADC=1.5/2+0.4/2=0.95\\quad(10^{-3}\\,\\mathrm{mm^2/s})"
+      },
+      {
+        "text": "MDの計算",
+        "latex": "MD=(1.5+0.4+0.4)/3=0.7667\\quad(10^{-3}\\,\\mathrm{mm^2/s})"
+      },
+      {
+        "title": "平均からの偏差を測る",
+        "text": "固有値は共通の単位で数値化します。同じ0.4が二個あるので偏差の二乗を二倍します。",
+        "latex": "P=(1.5-0.7667)^2+2(0.4-0.7667)^2"
+      },
+      {
+        "title": "全体の二乗和を取る",
+        "text": "同じ固有値を二度数えます。分子と同じ単位なので比は無次元です。",
+        "latex": "Q=1.5^2+2(0.4)^2=2.57"
+      },
+      {
+        "title": "異方性を規格化する",
+        "text": "一方向だけ拡散する極限で1になるよう二乗比を3/2倍し、正の平方根を取ります。",
+        "latex": "FA=\\sqrt{\\frac{3P}{2Q}}\\approx0.686"
+      },
+      {
+        "text": "単位方向の二乗和",
+        "latex": "g_x^2+g_y^2+g_z^2=1"
+      },
+      {
+        "text": "球面の対称性",
+        "latex": "\\langle g_x^2\\rangle=\\langle g_y^2\\rangle=\\langle g_z^2\\rangle=1/3"
+      },
+      {
+        "text": "平均ADC",
+        "latex": "\\langle ADC\\rangle=\\operatorname{tr}(\\mathbf D)/3=MD"
+      }
+    ],
+    "diagram": [
+      "方向別DWIとb=0画像",
+      "対数信号から方向別ADC",
+      "6成分の対称テンソルを推定",
+      "固有値・固有ベクトルを計算",
+      "MD・FA・主拡散方向を表示"
+    ],
+    "learning": {
+      "intro": "水分子は熱運動でランダムに移動する。一定時間にどの方向へどれだけ広がるかを測るのが拡散MRI。白質では方向によって広がり方が異なるため、単一のADCではなく3×3の表を使って方向依存性を表現する。",
+      "goal": "転置と二次形式、MDとFAを理解する",
+      "why": "白質の方向依存性を定量化する",
+      "conditions": "単一ガウス拡散テンソル、十分なSNR、独立な方向、FAは非ゼロのテンソルを仮定。交差線維では単一テンソルに限界。",
+      "clinical": "FA低下は非特異的。トラクトグラフィは軸索の直接描出ではない。",
+      "misconception": "3軸だけでは非対角成分を求められない。",
+      "quiz": {
+        "q": "等方性と理想一方向拡散のFAは？",
+        "a": "それぞれ0と1。"
+      },
+      "prerequisites": [
+        "mri-20",
+        "mri-21"
+      ],
+      "related": [
+        "mri-79"
+      ],
+      "middle": "DTI（Diffusion Tensor Imaging）は方向依存の拡散を対称3×3テンソルで近似する。白質では軸索膜などの微細構造により線維方向の拡散が大きい傾向がある。gは単位列ベクトル、gᵀは行と列を入れ替えた行ベクトル。独立な6成分の推定には最低6つの線形独立な拡散エンコードと別途b=0画像が必要。実用上はより多方向を用いる。 拡散係数は単位時間当たりの平均二乗変位の尺度で、1次元自由拡散では平均二乗変位=2Dt。したがって長さの二乗を時間で割った単位になる。1 mm²/s=10⁻⁶ m²/sであり、1.5×10⁻³ mm²/s=1.5×10⁻⁹ m²/s。方向ベクトルは方向のみを表し無次元なので二次形式の結果もmm²/sとなる。bとADCの積は無次元でなければ指数関数に入れられない。MDは固有値の算術平均、FAは固有値のばらつきを二乗和で正規化した無次元量で、拡散の大きさとは別の情報を表す。 主軸座標で全方向を一様に平均すると方向余弦の二乗の期待値は各1/3となるため、MDは固有値の算術平均となる。"
+    },
+    "symbols": {
+      "g": "単位方向ベクトル（無次元）",
+      "D": "拡散テンソル（mm²/s）",
+      "λ_i": "固有値（mm²/s）",
+      "MD": "平均拡散係数（mm²/s）",
+      "FA": "異方性比（無次元）",
+      "b": "拡散感度（s/mm²）",
+      "x": "変位（mmまたはm）",
+      "t": "拡散時間（s）",
+      "g_x, g_y, g_z": "方向余弦（無次元、二乗和1）",
+      "D_ij": "テンソル成分（mm²/s、非対角成分は負にもなり得る）",
+      "gᵀ": "転置した1×3行ベクトル（無次元）",
+      "v_i": "固有方向の単位ベクトル（無次元）",
+      "S_b, S₀": "拡散強調・基準信号（同じ任意単位、比は無次元）",
+      "AD": "軸方向拡散係数λ₁（mm²/s）",
+      "RD": "径方向拡散係数(λ₂+λ₃)/2（mm²/s）",
+      "P, Q": "偏差の二乗和と固有値の二乗和（共通単位の二乗）"
+    }
+  },
+  {
+    "id": "mri-147",
+    "title": "MRエラストグラフィ（MRE）とせん断波",
+    "category": "定量MRI",
+    "formula": "\\mu=\\rho c_s^2=\\rho f^2\\lambda^2",
+    "latex": [
+      "\\rho\\partial_t^2u=\\mu\\partial_x^2u",
+      "c_s=f\\lambda",
+      "\\mu=\\rho c_s^2",
+      "\\Delta\\phi=\\gamma\\int_0^T G(t)u(t)dt"
+    ],
+    "explanation": "外部振動で生じるせん断波を運動エンコード傾斜磁場で位相に変換し、波動画像から逆解析で硬度を推定する。肝線維化ではコラーゲン等が蓄積する。",
+    "example": "密度1000 kg/m³、60 Hz、波長25/40 mmなら速度1.5/2.4 m/s、弾性率2.25/5.76 kPa、比2.56。",
+    "worked": [
+      "c_s=60\\times0.025=1.5\\,\\mathrm{m/s}",
+      "\\mu=1000\\times1.5^2=2250\\,\\mathrm{Pa}",
+      "5.76/2.25=2.56"
+    ],
+    "steps": [
+      {
+        "title": "波動方程式",
+        "text": "均質等方の線形弾性体で横変位uを考える。",
+        "latex": "\\rho\\partial_t^2u=\\mu\\partial_x^2u"
+      },
+      {
+        "title": "正弦波を代入",
+        "text": "u=A sin(kx−ωt)を時間と位置でそれぞれ2回微分する。",
+        "latex": "-\\rho\\omega^2u=-\\mu k^2u"
+      },
+      {
+        "title": "速度と弾性率",
+        "text": "ω=2πf、k=2π/λなのでω/k=fλ。",
+        "latex": "\\mu=\\rho(\\omega/k)^2=\\rho c_s^2"
+      }
+    ],
+    "symbols": {
+      "μ": "せん断弾性率（Pa）",
+      "ρ": "密度（kg/m³）",
+      "c_s": "速度（m/s）",
+      "f": "周波数（Hz）",
+      "λ": "波長（m）",
+      "u": "変位（m）",
+      "G": "傾斜磁場（T/m）",
+      "γ": "磁気回転比（rad/s/T）"
+    },
+    "learning": {
+      "intro": "振動の波長から組織の硬さを推定する。",
+      "goal": "せん断波と位相検出を理解する",
+      "why": "非侵襲的な肝硬度評価",
+      "conditions": "理想弾性体の式。実組織は粘弾性体で解析法・周波数依存。",
+      "misconception": "同一周波数では硬い組織ほど波長が長い。振幅ではなく位相で変位を検出する。",
+      "quiz": {
+        "q": "速度が2倍なら弾性率は？",
+        "a": "密度一定なら4倍"
+      }
+    },
+    "clinicalGuide": {
+      "anatomy": "肝実質。大血管・肝辺縁を避ける。",
+      "planning": "仰臥位、右上腹部に振動伝達装置。横断像。",
+      "protocol": "GE MR-Touch（対応機種）。60 Hzは代表例。GREまたはSE-EPI方式。",
+      "findings": "硬度マップ、波動画像、信頼度マップを併読する。",
+      "pitfalls": "炎症、うっ血、胆汁うっ滞、食後、鉄沈着による信号低下。硬度単独で診断しない。",
+      "imageReferences": [
+        {
+          "label": "MRE原理論文",
+          "url": "https://doi.org/10.1126/science.7569924"
+        }
+      ]
+    },
+    "source": "https://doi.org/10.1126/science.7569924",
+    "updated": "2026-12-27",
+    "status": "理想モデルの導出・数値確認済み。臨床資料の追加照合が必要。"
+  }
+]
