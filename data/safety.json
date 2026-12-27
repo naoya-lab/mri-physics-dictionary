@@ -1,0 +1,789 @@
+[
+  {
+    "id": "mri-8",
+    "category": "RF・安全",
+    "title": "SAR",
+    "formula": "SAR = σE_rms²/ρ",
+    "explanation": "電場によるジュール熱の単位質量当たり吸収電力。σはS/m、ρはkg/m³。条件を固定した近似でSAR∝B₀²、RF振幅²。 同じコイル・負荷・矩形RF形状を仮定すると吸収エネルギーはRF振幅の二乗の時間積分に比例する。TR半減で単位時間当たりのRF回数が倍増する。",
+    "example": "1.5 T→3 Tで単純近似4倍だが実測はコイル・体格・パルス等に依存。3.2 W/kgは頭部平均SARの代表的上限であり全身値とは区別。 断熱モデルではQ/m=SAR×t、Q=mcΔTよりΔT=SAR×t/c。SAR2 W/kg、900 s、c3500 J/(kg·K)で1800 J/kg、0.5143 K。4 W/kgで1.0286 K。血流・熱伝導・体温調節を無視し実際の安全判定には使わない。ジュール熱Q=RIrms²t、正弦波最大電流ならQ=RIpeak²t/2。",
+    "updated": "2026-12-26",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; https://doi.org/10.1002/mrm.10659",
+    "latex": [
+      "\\mathrm{SAR}=\\frac{\\sigma E_{\\rm rms}^2}{\\rho}"
+    ],
+    "diagram": [
+      "RF電場 → 組織内電流",
+      "電気抵抗によるエネルギー吸収",
+      "単位質量・単位時間あたりの吸収＝SAR"
+    ],
+    "steps": [
+      {
+        "text": "オーム則の局所形",
+        "latex": "\\mathbf J=\\sigma\\mathbf E"
+      },
+      {
+        "text": "単位体積の電力",
+        "latex": "p=\\mathbf J\\cdot\\mathbf E=\\sigma E^2"
+      },
+      {
+        "text": "時間平均",
+        "latex": "\\bar p=\\sigma\\langle E^2\\rangle=\\sigma E_{rms}^2"
+      },
+      {
+        "text": "質量密度で割る",
+        "latex": "SAR=\\bar p/\\rho=\\sigma E_{rms}^2/\\rho"
+      },
+      {
+        "text": "単位",
+        "latex": "[SAR]=(\\mathrm{W/m^3})/(\\mathrm{kg/m^3})=\\mathrm{W/kg}"
+      },
+      {
+        "text": "矩形RFの角度と相対エネルギー",
+        "latex": "\\alpha=\\gamma B_1\\tau,\\quad E_{RF}\\propto B_1^2\\tau=\\alpha^2/(\\gamma^2\\tau)"
+      },
+      {
+        "text": "同一RF列を繰り返す平均SAR",
+        "latex": "\\mathrm{SAR}=E_{abs}/(m\\,TR)"
+      },
+      {
+        "text": "90度1回と同じ幅の180度8回",
+        "latex": "E_{rel}=1+8\\times4=33"
+      },
+      {
+        "title": "吸収エネルギーと吸収電力を区別する",
+        "text": "質量一定で、吸収エネルギーの時間微分を質量で割る。時間平均SARは評価区間の吸収エネルギーを質量と区間長で割る。",
+        "latex": "SAR(t)=\\frac{1}{m}\\frac{dE_{abs}}{dt},\\quad \\overline{SAR}=\\frac{\\Delta E_{abs}}{m\\Delta t}"
+      }
+    ],
+    "figure": {
+      "title": "RF吸収電力",
+      "x": "電場振幅",
+      "y": "相対SAR",
+      "kind": "square"
+    },
+    "learning": {
+      "intro": "RFのエネルギーの一部は体内で熱になります。単位質量あたりの吸収電力をSARと呼びます。",
+      "goal": "SARの基本原理を理解する",
+      "why": "RFによる発熱リスクと装置の安全制限を理解するため。",
+      "conditions": "局所導電率と質量密度を用いた時間平均モデル。装置表示SARは推定値。",
+      "clinical": "再収束角、RF回数、TRなどの調整でRF負荷が変わる。局所熱傷はSAR表示だけでは防げない。 インダクタの蓄積磁気エネルギーLI²/2と組織吸収RFエネルギーを区別する。導電率σ、質量密度ρ、電場実効値Eなら局所SAR=σE²/ρ。固定コイル・負荷・周波数でEとB1が比例する理想比較ではSAR∝B1+rms²。固定フリップ角・周期の幅依存性はmri-118参照。",
+      "misconception": "全身SARが低ければ局所熱傷が絶対に起きない、とはいえない。",
+      "quiz": {
+        "q": "他条件一定で電場実効値を2倍にするとSARは？",
+        "a": "4倍。"
+      },
+      "prerequisites": [
+        "mri-7"
+      ],
+      "related": [
+        "mri-37",
+        "mri-54",
+        "mri-62",
+        "mri-118"
+      ]
+    },
+    "symbols": {
+      "SAR": "比吸収率（W/kg）",
+      "σ": "導電率（S/m）",
+      "E_{rms}": "電場実効値（V/m）",
+      "ρ": "質量密度（kg/m³）",
+      "E_abs": "1 TR当たり吸収エネルギー（J）",
+      "m": "質量（kg）",
+      "τ": "RF幅（s）"
+    }
+  },
+  {
+    "id": "mri-37",
+    "category": "RF・安全",
+    "title": "RF熱傷と温度上昇",
+    "formula": "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}",
+    "latex": [
+      "\\Delta T\\approx\\frac{\\mathrm{SAR}\\,t}{c}",
+      "\\Phi_B=\\int_A\\mathbf B\\cdot d\\mathbf A=BA\\cos\\theta",
+      "\\mathcal E=-d\\Phi_B/dt",
+      "Q=RI_{rms}^2t"
+    ],
+    "explanation": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。 RF熱傷は閉ループの誘導だけでなく電場結合や導体のアンテナ効果でも起こる。全身平均SARが基準内でも局所熱傷は起こり得る。",
+    "example": "SAR=2 W/kg、600秒、c=3500 J/(kg K)なら約0.34 K（断熱仮定）。 50 Ω、実効電流0.2 A、60 sなら120 J。電流2倍で熱量4倍。",
+    "source": "https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/radiology-safety/mr-safety; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+    "updated": "2026-12-16",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "RF吸収",
+      "熱エネルギー",
+      "温度上昇",
+      "磁場B→面法線との角θ→垂直成分B cosθ→磁束→誘導起電力"
+    ],
+    "steps": [
+      {
+        "text": "質量あたりの吸収電力に質量と時間を掛け、一定と仮定した吸収エネルギーを得ます。",
+        "latex": "E= SAR\\,m\\,t"
+      },
+      {
+        "text": "熱損失を無視して比熱に質量と温度差を掛けると蓄積熱量です。",
+        "latex": "E=mc\\Delta T"
+      },
+      {
+        "text": "全吸収が熱になる仮定で二つのエネルギーを等置します。",
+        "latex": "SAR\\,mt=mc\\Delta T"
+      },
+      {
+        "text": "局所熱傷の予測には使えません。",
+        "latex": "\\Delta T=SAR\\,t/c",
+        "title": "共通の質量を消し比熱で割ります"
+      },
+      {
+        "text": "一様磁場と平面ループでは面法線との角度を用いる",
+        "latex": "\\Phi_B=BA\\cos\\theta"
+      },
+      {
+        "text": "正弦磁場、固定ループの誘導起電力",
+        "latex": "\\mathcal E=-AB_{max}\\omega\\cos\\theta\\cos(\\omega t)"
+      },
+      {
+        "text": "ジュール熱",
+        "latex": "Q=RI_{rms}^2t"
+      },
+      {
+        "text": "角度は面法線との空間角で固定。",
+        "latex": "\\cos\\theta\\cos(\\omega t)=\\tfrac12[\\cos(\\omega t+\\theta)+\\cos(\\omega t-\\theta)]",
+        "title": "積和公式は二項を含む"
+      }
+    ],
+    "figure": {
+      "title": "断熱温度上昇",
+      "x": "時間",
+      "y": "温度上昇",
+      "kind": "linear"
+    },
+    "learning": {
+      "intro": "体内に吸収されたRFエネルギーは温度上昇につながります。",
+      "goal": "RF熱傷と温度上昇の基本原理を理解する",
+      "why": "RF発熱を理解する",
+      "conditions": "断熱・一定SARと比熱の近似",
+      "clinical": "皮膚接触や導電ループを避ける",
+      "misconception": "全身SARだけで局所熱傷は予測できない",
+      "quiz": {
+        "q": "時間2倍なら断熱温度上昇は？",
+        "a": "2倍"
+      },
+      "prerequisites": [
+        "mri-8"
+      ],
+      "middle": "吸収エネルギー SAR×時間を比熱cで割る断熱近似。実際は血流・熱伝導・局所電場に依存する。導電性ループ、皮膚同士の接触、ケーブルとの接触を避ける。全身平均SARだけでは局所熱傷を予測できない。",
+      "related": []
+    },
+    "symbols": {
+      "ΔT": "温度上昇（K、差は℃と同じ）",
+      "SAR": "比吸収率（W/kg）",
+      "t": "時間 s",
+      "c": "比熱容量（J/kg/K）",
+      "E": "誘導起電力 V",
+      "m": "質量（kg）",
+      "PhiB": "磁束 Wb",
+      "B": "磁束密度 T",
+      "Bmax": "磁束密度振幅 T",
+      "A": "面積 m²",
+      "theta": "磁場と面法線の角 rad",
+      "omega": "角周波数 rad/s",
+      "Q": "熱量 J",
+      "R": "抵抗 Ω",
+      "Irms": "実効電流 A"
+    }
+  },
+  {
+    "id": "mri-54",
+    "category": "RF・安全",
+    "title": "SARの磁場強度依存とRF振幅",
+    "formula": "\\frac{SAR_2}{SAR_1}\\approx\\left(\\frac{B_{0,2}}{B_{0,1}}\\right)^2",
+    "latex": [
+      "\\frac{SAR_2}{SAR_1}\\approx\\left(\\frac{B_{0,2}}{B_{0,1}}\\right)^2"
+    ],
+    "explanation": "同じ幾何・RF条件での単純な周波数二乗近似。RF電場振幅が√2倍ならSARは2倍。磁場強度を2倍にすると近似4倍であり√2倍ではない。",
+    "example": "実際のSARは装置の推定値と運用モード、患者条件で判断する。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "周波数上昇",
+      "誘導電場増加",
+      "吸収電力増加"
+    ],
+    "steps": [
+      {
+        "text": "核種を固定するとラーモア周波数は静磁場に比例します。",
+        "latex": "f_0\\propto B_0"
+      },
+      {
+        "text": "同じ形状とRF振幅で正弦波磁束を微分すると周波数が振幅に掛かります。",
+        "latex": "E\\propto f_0"
+      },
+      {
+        "text": "導電率と密度を固定するとジュール損失は電場の二乗なので磁場比も二乗で効きます。",
+        "latex": "SAR\\propto E^2\\propto B_0^2"
+      },
+      {
+        "text": "実機は電場分布が変わるため安全判定には使えません。",
+        "latex": "SAR_2/SAR_1\\approx(B_{02}/B_{01})^2",
+        "title": "共通の比例係数を割り消します"
+      }
+    ],
+    "figure": {
+      "title": "SAR磁場依存",
+      "x": "B0比",
+      "y": "SAR比",
+      "kind": "square"
+    },
+    "learning": {
+      "intro": "磁場強度によってRFの周波数が変わり、条件によって吸収電力も変化します。",
+      "goal": "SARの磁場強度依存とRF振幅の基本原理を理解する",
+      "why": "磁場とRF負荷の関係を理解する",
+      "conditions": "固定形状・RF振幅・導電率の近似",
+      "clinical": "高磁場でRF負荷が問題になりやすい",
+      "misconception": "3TのSARが必ず1.5Tの4倍ではない",
+      "quiz": {
+        "q": "近似でB0を2倍にすると？",
+        "a": "4倍"
+      },
+      "prerequisites": [
+        "mri-8"
+      ],
+      "middle": "同じ幾何・RF条件での単純な周波数二乗近似。RF電場振幅が√2倍ならSARは2倍。磁場強度を2倍にすると近似4倍であり√2倍ではない。",
+      "related": []
+    },
+    "symbols": {
+      "SAR₁, SAR₂": "比吸収率（W/kg）",
+      "B₀": "静磁場（T）",
+      "f₀": "共鳴周波数（Hz）",
+      "E": "電場（V/m）"
+    }
+  },
+  {
+    "id": "mri-62",
+    "category": "RF・安全",
+    "title": "FSEの再収束角・ETLとSAR上限",
+    "formula": "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}",
+    "explanation": "同一RF形状・時間・被写体・スライス数・TR。RFエネルギーは角度二乗。単一SE再収束成分sin²(α/2)とは別。SARは単位質量当たり吸収電力で総エネルギーとは別。",
+    "example": "同一TR・RF形状・幅：90°励起＋180°×12と90°励起＋120°×24。再収束のみの比=8/9、励起込み=(90²+24×120²)/(90²+12×180²)=131/147=89.12%。理想撮像時間は半分。",
+    "source": "https://doi.org/10.1002/jmri.24542",
+    "updated": "2026-12-26",
+    "status": "2026-12-10 学習内容に基づき改訂（理論モデル）",
+    "latex": [
+      "\\alpha_2=\\alpha_1\\sqrt{N_1/N_2}"
+    ],
+    "steps": [
+      {
+        "text": "フリップ角",
+        "latex": "\\alpha=\\gamma B_1\\tau"
+      },
+      {
+        "text": "RFエネルギー",
+        "latex": "E\\propto B_1^2\\tau=\\alpha^2/(\\gamma^2\\tau)"
+      },
+      {
+        "text": "1TR",
+        "latex": "E_{\\rm rel}=1+ETL(\\alpha/90^\\circ)^2"
+      },
+      {
+        "text": "撮像時間",
+        "latex": "T_{\\rm scan}=TR\\,N_{PE}NEX/ETL"
+      },
+      {
+        "text": "SAR比",
+        "latex": "SAR_B/SAR_A=(E_B/TR_B)/(E_A/TR_A)"
+      },
+      {
+        "text": "等SAR",
+        "latex": "N_1\\alpha_1^2=N_2\\alpha_2^2"
+      },
+      {
+        "title": "可変収束角のRF負荷",
+        "text": "共鳴矩形パルスで角度はrad、γはrad/(s·T)。同一負荷・送信効率での相対比較。励起も合計に含める。",
+        "latex": "\\overline{SAR}\\propto\\frac{1}{TR}\\sum_i\\frac{\\alpha_i^2}{\\gamma^2\\tau_i}"
+      }
+    ],
+    "symbols": {
+      "α": "角度",
+      "τ": "RF印加時間",
+      "SAR": "W/kg",
+      "ETL": "エコー数"
+    },
+    "diagram": [
+      "RF角度",
+      "エネルギー",
+      "ETL合計"
+    ],
+    "figure": {
+      "title": "ETLと許容RF角",
+      "x": "ETL比",
+      "y": "許容角度比",
+      "kind": "invsqrt"
+    },
+    "learning": {
+      "intro": "再収束パルスの角度と回数がRFエネルギーに与える影響を比較します。",
+      "goal": "FSEの再収束角・ETLとSAR上限の基本原理を理解する",
+      "why": "再収束角とSARを比較する",
+      "conditions": "同一RF形状・時間・負荷の近似。励起パルスが同一でTR一定なら再収束項の等値条件を使える。可変角列では各パルスの二乗積分を加算する。",
+      "clinical": "可変角でRF負荷低減可能",
+      "misconception": "角度だけで装置SARは決まらない",
+      "quiz": {
+        "q": "角度半分ならRFエネルギーは？",
+        "a": "1/4"
+      },
+      "prerequisites": [
+        "mri-8",
+        "mri-12"
+      ],
+      "middle": "同一RF形状・時間・被写体・スライス数・TR。RFエネルギーは角度二乗。単一SE再収束成分sin²(α/2)とは別。SARは単位質量当たり吸収電力で総エネルギーとは別。",
+      "related": []
+    }
+  },
+  {
+    "id": "mri-85",
+    "category": "RF・安全",
+    "title": "体内金属のMRI安全確認と金属補正",
+    "explanation": "MR Safeは既知の危険なし、MR Conditionalは指定条件内で安全、MR Unsafeは許容できない危険あり。製品不明時は手術記録・カード・メーカー情報を確認し、確認不能なら院内承認手順と安全責任者・医師の判断に従う。同意書だけでは安全を証明しない。並進力、トルク、RF発熱が主要リスク。画質対策は高BW、短TE、FSE、薄いスライス、適合条件内の低磁場、STIR、VAT、SEMAC、MAVRIC。",
+    "formula": "Δx_pixel=Δf/BW_pixel",
+    "latex": [
+      "\\Delta f=\\bar\\gamma\\Delta B",
+      "\\Delta x_{\\rm pixel}=\\Delta f/BW_{\\rm pixel}"
+    ],
+    "steps": [
+      {
+        "text": "局所磁場による周波数変化",
+        "latex": "\\Delta f=\\bar\\gamma\\Delta B"
+      },
+      {
+        "text": "位置ずれ",
+        "latex": "\\Delta x_{\\rm pixel}=\\Delta f/BW_{\\rm pixel}"
+      },
+      {
+        "text": "静的位相変化（GRE）",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f\\,TE"
+      }
+    ],
+    "symbols": {
+      "Δf": "周波数偏差（Hz）",
+      "BW_pixel": "画素帯域幅（Hz/pixel）",
+      "ΔB": "局所磁場偏差（T）",
+      "γ̄": "磁気回転比（Hz/T）",
+      "TE": "エコー時間（s）",
+      "Δφ": "位相差（rad）"
+    },
+    "diagram": [
+      "製品特定→添付文書確認→条件照合→院内手順",
+      "確認不能→保留・安全責任者へ相談",
+      "局所磁場変化→周波数偏差→位置ずれ・信号欠損"
+    ],
+    "example": "1500 Hzの偏差は250 Hz/pixelで6 pixel、750 Hz/pixelで2 pixel。",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5562503/",
+    "updated": "2026-12-25",
+    "status": "新規",
+    "learning": {
+      "intro": "MR Safeは既知の危険なし、MR Conditionalは指定条件内で安全、MR Unsafeは許容できない危険あり。製品不明時は手術記録・カード・メーカー情報を確認し、確認不能なら院内承認手順と安全責任者・医師の判断に従う。同意書だけでは安全を証明しない。並進力、トルク、RF発熱が主要リスク。画質対策は高BW、短TE、FSE、薄いスライス、適合条件内の低磁場、STIR、VAT、SEMAC、MAVRIC。",
+      "goal": "体内金属のMRI安全確認と金属補正の原理と臨床上の注意を説明する",
+      "why": "STIRはT1差を利用するためCHESSよりB0不均一に強いが、造影後の増強組織も抑制し得る。SEMACはスライス方向補正、MAVRICは複数周波数帯収集。",
+      "middle": "MR Safeは既知の危険なし、MR Conditionalは指定条件内で安全、MR Unsafeは許容できない危険あり。製品不明時は手術記録・カード・メーカー情報を確認し、確認不能なら院内承認手順と安全責任者・医師の判断に従う。同意書だけでは安全を証明しない。並進力、トルク、RF発熱が主要リスク。画質対策は高BW、短TE、FSE、薄いスライス、適合条件内の低磁場、STIR、VAT、SEMAC、MAVRIC。",
+      "conditions": "安全条件と画質は別。指定磁場、空間磁場勾配、SAR/B1+rms、コイル、時間等を確認。単純な位置ずれ式は一定読み出し勾配の近似。",
+      "clinical": "STIRはT1差を利用するためCHESSよりB0不均一に強いが、造影後の増強組織も抑制し得る。SEMACはスライス方向補正、MAVRICは複数周波数帯収集。 MR Conditionalは全条件を満たす必要があり、連続撮像15分以下に対して18分はSAR等が適合しても不可。SAR一定でも吸収エネルギーは時間とともに増える。皮膚接触・ケーブル・ボアとの接触はメーカー指定の絶縁パッドや配置で予防し、表示SAR内でも局所熱傷は起こり得る。",
+      "misconception": "安全条件と画質は別。指定磁場、空間磁場勾配、SAR/B1+rms、コイル、時間等を確認。単純な位置ずれ式は一定読み出し勾配の近似。",
+      "quiz": {
+        "q": "同意書だけで製品不明の金属を撮像できるか？",
+        "a": "できない。院内承認の安全評価手順に従う。"
+      },
+      "related": [
+        "mri-8",
+        "mri-13",
+        "mri-31",
+        "mri-46",
+        "mri-118"
+      ],
+      "prerequisites": [
+        "mri-8",
+        "mri-13",
+        "mri-31",
+        "mri-46"
+      ]
+    }
+  },
+  {
+    "id": "mri-87",
+    "category": "MRI造影剤",
+    "title": "MRI造影剤の総論・緩和能と濃度",
+    "explanation": "ガドリニウムキレートは主にT1短縮、SPIOは主にT2/T2*短縮、経口マンガンはMRCPでT2短縮を利用する。緩和率は時間の逆数であり、希薄溶液の近似では濃度に比例して増加する。細胞外液性Gdと肝細胞特異性EOBは分布が異なる。",
+    "formula": "R_i=1/T_i=R_{i,0}+r_i C",
+    "latex": [
+      "R_i=1/T_i=R_{i,0}+r_i C",
+      "T_i=(1/T_{i,0}+r_i C)^{-1}"
+    ],
+    "steps": [
+      {
+        "text": "緩和率を定義",
+        "latex": "R_i=1/T_i"
+      },
+      {
+        "text": "濃度に比例する増加を加える",
+        "latex": "R_i-R_{i,0}=r_i C"
+      },
+      {
+        "text": "逆数を取る",
+        "latex": "T_i=(R_{i,0}+r_i C)^{-1}"
+      },
+      {
+        "text": "次元を確認",
+        "latex": "[r_i C]=\\mathrm{s^{-1}}"
+      }
+    ],
+    "symbols": {
+      "i": "緩和の種類1または2（無次元）",
+      "T_i": "緩和時間（s）",
+      "R_i": "緩和率（s⁻¹）",
+      "r_i": "緩和能（L/(mmol·s)）",
+      "C": "局所濃度（mmol/L）"
+    },
+    "diagram": [
+      "局所濃度増加→緩和率増加→緩和時間短縮",
+      "Gd→T1強調で増強",
+      "SPIO・経口マンガン→T2強調で信号低下"
+    ],
+    "example": "T1,0=0.8 s、r1=5、C=0.75ならR1=1.25+3.75=5 s⁻¹、T1=0.2 s=200 ms。 下垂体仮想モデル：造影前T1=1 s、r1=4 L/mmol/s、濃度0.3/0.1 mmol/LならR1=2.2/1.4 s⁻¹、T1=454.55/714.29 ms。TR500 msの完全飽和後回復率66.71/50.34%、差16.37ポイント。SPGR定常状態信号とは区別。 T1,0=1.2 s、r1=4 L/(mmol·s)、C=0.2 mmol/LならR1=1.63333 s⁻¹、T1=612.24 ms。",
+    "source": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/; https://www.acr.org/Clinical-Resources/Contrast-Manual",
+    "updated": "2026-12-27",
+    "status": "新規",
+    "learning": {
+      "intro": "ガドリニウムキレートは主にT1短縮、SPIOは主にT2/T2*短縮、経口マンガンはMRCPでT2短縮を利用する。緩和率は時間の逆数であり、希薄溶液の近似では濃度に比例して増加する。細胞外液性Gdと肝細胞特異性EOBは分布が異なる。",
+      "goal": "MRI造影剤の総論・緩和能と濃度を説明できる",
+      "why": "造影T1強調GRE、肝細胞相、MRCP。投与前に製剤別添文、腎機能、既往反応、施設手順を確認する。",
+      "middle": "ガドリニウムキレートは主にT1短縮、SPIOは主にT2/T2*短縮、経口マンガンはMRCPでT2短縮を利用する。緩和率は時間の逆数であり、希薄溶液の近似では濃度に比例して増加する。細胞外液性Gdと肝細胞特異性EOBは分布が異なる。",
+      "conditions": "線形近似。緩和能は磁場、温度、組織環境に依存。局所濃度は投与量そのものではない。。r1の単位はL/(mmol·s)、Cはmmol/L、積はs⁻¹。T1をmsで扱う場合は秒への換算が必要。",
+      "clinical": "造影T1強調GRE、肝細胞相、MRCP。投与前に製剤別添文、腎機能、既往反応、施設手順を確認する。 T1,0=0.8 s、r1=6 L/(mmol·s)、C=0.2 mmol/LならR1=1.25+1.2=2.45 s⁻¹、T1=408.16 ms。適切なT1強調条件で信号上昇。",
+      "misconception": "造影剤は常に高信号になるわけではない。高濃度ではT2/T2*短縮も影響する。",
+      "quiz": {
+        "q": "緩和率5 s⁻¹のT1は？",
+        "a": "200 ms。"
+      },
+      "related": [
+        "mri-84",
+        "mri-88",
+        "mri-89",
+        "mri-11"
+      ],
+      "prerequisites": [
+        "mri-4",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-102",
+    "category": "MRI造影剤",
+    "title": "NSF・ガドリニウムキレートと腎機能",
+    "explanation": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+    "formula": "R_1=1/T_{1,0}+r_1C",
+    "latex": [
+      "R_1=1/T_{1,0}+r_1C",
+      "T_1=(R_{1,0}+r_1C)^{-1}",
+      "dT_1/dC=-r_1T_1^2"
+    ],
+    "steps": [
+      {
+        "text": "造影前T1を秒に変換",
+        "latex": "T_{1,0}=1.2\\,s"
+      },
+      {
+        "text": "緩和率を加算",
+        "latex": "R_1=1/1.2+4\\times0.5=2.8333\\,s^{-1}"
+      },
+      {
+        "text": "逆数",
+        "latex": "T_1=0.35294\\,s"
+      }
+    ],
+    "symbols": {
+      "R1": "縦緩和率 s^-1",
+      "R10": "造影前縦緩和率 s^-1",
+      "T1": "造影後縦緩和時間 s",
+      "T10": "造影前縦緩和時間 s",
+      "r1": "縦緩和能 L/(mmol s)",
+      "C": "組織濃度 mmol/L"
+    },
+    "diagram": [
+      "Gdイオン→配位子で保持→遊離を抑制",
+      "腎機能低下→排泄遅延→薬剤依存のNSFリスク",
+      "直鎖型と環状型は構造分類、臨床リスク分類とは別"
+    ],
+    "example": "T1=352.94 ms。eGFR25ではAKIの有無、薬剤、必要性、添付文書、施設基準を医師と確認。",
+    "source": "https://doi.org/10.1148/radiol.2020202903; https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual; https://www.pmda.go.jp/PmdaSearch/iyakuSearch/",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+      "goal": "NSF・ガドリニウムキレートと腎機能を説明できる",
+      "why": "低リスク薬剤でも個別判断。技師単独で減量しない。補液によるNSF予防は確立していない。",
+      "middle": "NSFはNephrogenic Systemic Fibrosis（腎性全身性線維症）。遊離Gdイオンの毒性を抑えるためキレート化する。環状型は一般に解離しにくいが薬剤別リスク分類が重要。",
+      "conditions": "緩和能一定の理想モデル。NSF機序は未解明部分がある。",
+      "clinical": "低リスク薬剤でも個別判断。技師単独で減量しない。補液によるNSF予防は確立していない。",
+      "misconception": "eGFR30未満を一律禁忌としない。薬剤別添付文書と施設基準を優先。",
+      "quiz": {
+        "q": "NSFの日本語名は？",
+        "a": "腎性全身性線維症。"
+      },
+      "related": [
+        "mri-87",
+        "mri-85"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-85"
+      ]
+    }
+  },
+  {
+    "id": "mri-107",
+    "category": "RF・安全",
+    "title": "超伝導MRI・クエンチと磁場エネルギー",
+    "explanation": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。 マイスナー効果も超伝導の特徴だがNbTiは第二種で混合状態では磁束が侵入する。",
+    "formula": "E=LI^2/2",
+    "latex": [
+      "E=LI^2/2",
+      "P=RI^2",
+      "I(t)=I_0e^{-Rt/L}",
+      "E(t)=E_0e^{-2Rt/L}"
+    ],
+    "steps": [
+      {
+        "text": "磁束鎖交数",
+        "latex": "\\lambda=LI"
+      },
+      {
+        "text": "端子電圧",
+        "latex": "V=L\\,dI/dt"
+      },
+      {
+        "text": "エネルギー積分",
+        "latex": "E=\\int_0^I Li\\,di=LI^2/2"
+      },
+      {
+        "text": "一定抵抗RLモデル",
+        "latex": "L\\,dI/dt+RI=0"
+      },
+      {
+        "text": "変数分離",
+        "latex": "\\ln(I/I_0)=-Rt/L"
+      },
+      {
+        "text": "エネルギー残存率",
+        "latex": "E/E_0=(I/I_0)^2=e^{-2t/\\tau},\\quad\\tau=L/R"
+      }
+    ],
+    "symbols": {
+      "E": "磁場エネルギー J",
+      "L": "インダクタンス H",
+      "I": "電流 A",
+      "I0": "初期電流 A",
+      "R": "抵抗 Ω",
+      "P": "電力 W",
+      "V": "電圧 V",
+      "lambda": "磁束鎖交数 Wb",
+      "t": "時間 s",
+      "tau": "時定数 s"
+    },
+    "diagram": [
+      "超伝導→常伝導→抵抗→ジュール熱→磁場減衰",
+      "EPO：電源停止、静磁場は原則残る",
+      "磁場緊急停止：磁場減衰／クエンチ管：ガス排出"
+    ],
+    "example": "L100 H、I500 Aなら12.5 MJ。電流2倍で4倍。ヘリウム沸点4.22 K（約−269℃、大気圧）。 L80 H、R4 Ω、I600 Aでは14.4 MJ、時定数20 s、20 s後の電流220.73 A、エネルギー残存13.53%。",
+    "source": "https://www.acr.org/Clinical-Resources/Radiology-Safety/MR-Safety; https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field; https://webbook.nist.gov/cgi/cbook.cgi?ID=C7440597&Mask=4",
+    "updated": "2026-12-18",
+    "status": "新規",
+    "learning": {
+      "intro": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+      "goal": "超伝導MRI・クエンチと磁場エネルギーを説明できる",
+      "why": "ヘリウム漏出は酸欠・凍傷・圧力上昇等の危険。施設手順と装置固有の緊急操作を確認。",
+      "middle": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。",
+      "conditions": "一定L・Rの教育モデル。実機のクエンチ時間を予測できない。",
+      "clinical": "ヘリウム漏出は酸欠・凍傷・圧力上昇等の危険。施設手順と装置固有の緊急操作を確認。",
+      "misconception": "電源停止で静磁場は消えない。クエンチ後も残留磁場に注意。",
+      "quiz": {
+        "q": "電流2倍でエネルギーは？",
+        "a": "4倍。"
+      },
+      "related": [
+        "mri-37",
+        "mri-85"
+      ],
+      "prerequisites": [
+        "mri-37",
+        "mri-85"
+      ]
+    }
+  },
+  {
+    "title": "末梢神経刺激PNS・傾斜磁場と誘導電場",
+    "category": "RF・安全",
+    "explanation": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+    "latex": [
+      "SR=dG/dt",
+      "B_z=B_0+xG_x(t)",
+      "\\partial B_z/\\partial t=x\\,dG_x/dt",
+      "\\mathcal E=-d\\Phi_B/dt",
+      "|E|=(r/2)|dB/dt|",
+      "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l",
+      "dW=q\\mathbf E\\cdot d\\mathbf l"
+    ],
+    "steps": [
+      {
+        "text": "固定位置で静磁場一定",
+        "latex": "\\partial B_z/\\partial t=xSR"
+      },
+      {
+        "text": "一様磁場に垂直な円形経路",
+        "latex": "\\Phi_B=\\pi r^2B"
+      },
+      {
+        "text": "電荷に作用する力と微小仕事",
+        "latex": "\\mathbf F=q\\mathbf E,\\quad dW=q\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "固定閉経路で単位電荷あたりの仕事を積算",
+        "latex": "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l=-d\\Phi_B/dt"
+      },
+      {
+        "text": "接線方向の電場が一定の場合のみ円周長を掛けられる",
+        "latex": "\\oint_C E\\,dl=2\\pi rE"
+      },
+      {
+        "text": "円周方向の一様電場",
+        "latex": "2\\pi rE=-\\pi r^2dB/dt"
+      },
+      {
+        "text": "大きさ",
+        "latex": "|E|=r|dB/dt|/2"
+      }
+    ],
+    "symbols": {
+      "SR": "スルーレート T/m/s",
+      "G": "傾斜磁場 T/m",
+      "B": "磁束密度 T",
+      "x": "位置 m",
+      "r": "半径 m",
+      "E": "電場 V/m",
+      "Phi": "磁束 Wb",
+      "q": "電荷 C",
+      "W": "仕事 J",
+      "dl": "微小変位 m",
+      "ℰ": "誘導起電力 V",
+      "dB/dt": "磁束密度時間変化率 T/s"
+    },
+    "diagram": [
+      "急速な傾斜磁場変化→誘導電場→神経興奮",
+      "40 mT/mへ0.2 ms：急勾配／0.8 ms：緩勾配",
+      "PNS：神経刺激／SAR：RF吸収・発熱",
+      "閉経路を微小区間に分割→電場の接線成分×区間長→一周分を加算",
+      "電場と進行方向が平行：正／直交：ゼロ／逆向き：負"
+    ],
+    "example": "40 mT/mを0.2/0.8 msで立ち上げると200/50 T/m/s。 別例：30 mT/mを0.3 msで立ち上げると100 T/m/s。x=0.15 mで15 T/s、半径0.08 mの一様磁場近似では0.6 V/m、起電力の大きさ約0.302 V。 40 mT/mを0.2/0.5 msで立ち上げると200/80 T/(m·s)。後者は前者の40%。",
+    "source": "https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks; https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
+    "id": "mri-112",
+    "formula": "SR=dG/dt",
+    "updated": "2026-12-24",
+    "status": "新規",
+    "learning": {
+      "intro": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+      "goal": "末梢神経刺激PNS・傾斜磁場と誘導電場を説明できる",
+      "why": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。",
+      "middle": "傾斜磁場の時間変化で誘導電場が生じ、神経を刺激する。SARは主にRF吸収による発熱の指標。 線積分は経路に沿う電場成分の積算であり、単位はV/m×m=V。静電場の閉経路積分はゼロだが、誘導電場では一般にゼロではない。 Gx=∂Bz/∂x、SRx=∂Gx/∂t。誘導電場による膜電位変化が刺激閾値を超えると活動電位が発生する。PNSはRF吸収によるSARとは異なる。",
+      "conditions": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。 固定経路、円筒対称の一様磁場変化を仮定。実際の傾斜磁場の空間分布にそのまま適用できない。",
+      "clinical": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。 EPIの高速極性反転ではPNSが問題になり得る。刺激は波形・持続時間・コイル形状等に依存。騒音は静磁場中のコイル電流に働くローレンツ力 F=I L×B0 による機械振動。",
+      "misconception": "円形経路式は空間的に一様な磁場変化の近似。人体のPNS閾値を予測しない。波形持続時間・方向・人体形状も関係。",
+      "quiz": {
+        "q": "患者が筋収縮を訴えたら？",
+        "a": "撮像を停止し症状確認、施設手順に従い再開可否を判断。必要に応じSlew rate低減。SEでも必ず軽減するとは限らない。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-118",
+    "title": "B1+rms・RF送信磁場の実効値",
+    "category": "RF・安全",
+    "explanation": "RF送信磁場の共回転成分の二乗平均平方根。SARは吸収電力であり別の指標。",
+    "formula": "B_{1,\\mathrm{rms}}^+=\\sqrt{\\frac1T\\int_0^T|B_1^+(t)|^2dt}",
+    "latex": [
+      "B_{1,\\mathrm{rms}}^+=\\sqrt{\\frac1T\\int_0^T|B_1^+(t)|^2dt}",
+      "B_{1,\\mathrm{rms}}^+=B\\sqrt D"
+    ],
+    "steps": [
+      {
+        "text": "矩形パルスの二乗積分",
+        "latex": "\\int_0^T|B_1^+|^2dt=B^2\\tau"
+      },
+      {
+        "text": "照射割合",
+        "latex": "D=\\tau/T"
+      },
+      {
+        "text": "平方根",
+        "latex": "\\sqrt{B^2\\tau/T}=B\\sqrt D"
+      },
+      {
+        "text": "固定FA・同一コイル負荷での相対吸収エネルギー",
+        "latex": "\\alpha=\\gamma B\\tau,\\quad E_{abs}\\propto B^2\\tau=\\alpha^2/(\\gamma^2\\tau)"
+      },
+      {
+        "title": "周期を逆算する",
+        "text": "振幅Aとパルス幅τを固定し、許容実効値Lで両辺を二乗して周期Pを求める。L>0、P≥τ。",
+        "latex": "P\\geq\\max\\left(\\tau,\\frac{A^2\\tau}{L^2}\\right)"
+      }
+    ],
+    "symbols": {
+      "B": "RF振幅（μT）",
+      "T": "評価時間（s）",
+      "τ": "総照射時間（s）",
+      "D": "照射割合（無次元）",
+      "P": "パルス周期（sまたはms、τと統一）",
+      "L": "仮定した実効値上限（μT）",
+      "A": "RF振幅（μT）"
+    },
+    "example": "10 μT、照射25%なら5 μT。単純平均は2.5 μT。 固定FA・周期9 msで12 μT×1 msを6 μT×2 msに変更すると、吸収エネルギーと平均SARは1/2、B1+rmsは4→2.83 μT。 複数矩形RF：周期20 ms、6 μT×1 msを1回、12 μT×1 msを3回。二乗積分36+432=468 μT²·ms、Duty20%、rms=√(468/20)=4.837 μT。再収束角180→120°（幅一定）で振幅12→8 μT、再収束単独エネルギー比4/9、全体rms=√(228/20)=3.376 μT、SAR比228/468=0.4872。RF構成固定でrms4→2.5 μTなら周期比(4/2.5)²=2.56、TR2000→5120 ms、SAR比0.390625。 Duty比の二重計上に注意：二乗積分468 μT²·ms、照射時間4 ms、全周期20 msならrms=√(468/20)=√[(468/4)×(4/20)]=4.837 μT。照射中の二乗平均117 μT²にはDuty比0.2を掛けるが、全周期で平均済みの23.4 μT²には掛けない。一般式√[(ΣBi²τi/ton)×(ton/T)]=√(ΣBi²τi/T)。 矩形RF6 μT×1 ms×1回と12 μT×1 ms×4回、周期25 msではDuty20%、二乗積分612 μT²·ms、rms=√(612/25)=4.948 μT。目標2.5 μTには周期612/2.5²=97.92 ms（RF構成固定）。 振幅12 μT、幅1 ms、周期4/16 msでは実効値6/3 μT。上限2.5 μTの理想周期は23.04 ms以上。",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849420/; https://pmc.ncbi.nlm.nih.gov/articles/PMC11211236/; https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/mri-safety",
+    "related": [
+      "mri-7",
+      "mri-8",
+      "mri-62",
+      "mri-85"
+    ],
+    "diagram": [
+      "RF照射→二乗→時間平均→平方根"
+    ],
+    "updated": "2026-12-26",
+    "status": "新規",
+    "learning": {
+      "intro": "RF送信磁場の共回転成分の二乗平均平方根。SARは吸収電力であり別の指標。",
+      "goal": "B1+rms・RF送信磁場の実効値を説明できる",
+      "why": "TR延長、再収束角低下等を検討。機器指定上限2.0 μTに対し2.8 μTならSARが低くても条件不適合。全条件を確認。",
+      "conditions": "矩形一定振幅モデル。装置評価は規定の10秒窓。SARへの普遍的換算は不可。 共鳴矩形パルス、固定FA・周期・負荷での相対比較。 複数パルスでは二乗積分を加算し周期で除して平方根を取る。単位μT²·ms。固定幅の共鳴矩形RFでは角度と振幅は比例し余弦を用いない。SAR比は同一負荷・送信効率の理想比較。",
+      "clinical": "TR延長、再収束角低下等を検討。機器指定上限2.0 μTに対し2.8 μTならSARが低くても条件不適合。全条件を確認。 矩形RFでフリップ角・周期・負荷一定なら振幅は幅の逆数、吸収エネルギーと平均SARは幅の逆数、B1+rmsは幅の平方根の逆数に比例。幅3倍なら振幅/SAR各1/3、rms1/√3。12 μT×1 ms、周期9 msではrms4 μT、幅2 ms・6 μTでは2.828 μT、SAR比0.5。幅延長は最短TE/TRやエコー間隔を制約し、同一TBWならRF帯域幅が狭くなるが撮像時間は必ずしも延びない。。MR条件付き機器では型番、静磁場、空間勾配、傾斜磁場、RFコイル、撮像位置、機器設定、撮像・休止時間など製品指定の全条件を確認する。",
+      "misconception": "矩形一定振幅モデル。装置評価は規定の10秒窓。SARへの普遍的換算は不可。。一定の周期波形を長時間繰り返しても定常的な実効値が必ず増えるわけではない。累積熱負荷と機器指定の連続撮像・休止時間は別に評価する。",
+      "quiz": {
+        "q": "振幅10 μT、照射25%の実効値は？",
+        "a": "5 μT。"
+      },
+      "related": [
+        "mri-7",
+        "mri-8",
+        "mri-62",
+        "mri-85"
+      ],
+      "prerequisites": [
+        "mri-7",
+        "mri-8",
+        "mri-62",
+        "mri-85"
+      ]
+    }
+  }
+]
