@@ -284,11 +284,7 @@ $("fav").onclick = () => {
   render();
   window.scrollTo(0, 0);
 };
-fetch("./dictionary.json", { cache: "no-cache" })
-  .then((r) => {
-    if (!r.ok) throw Error(r.status);
-    return r.json();
-  })
+loadDictionary()
   .then((d) => {
     if (
       !Array.isArray(d) ||
