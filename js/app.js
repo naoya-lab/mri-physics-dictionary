@@ -25,18 +25,14 @@ function el(tag, txt, cls) {
 // Home navigation is a presentation layer; dictionary IDs and categories remain stable.
 const homeGroups = [
   ["基礎・数学", ["数学基礎", "基礎物理", "熱物理", "緩和"]],
-  ["シーケンス", ["基本シーケンス", "脂肪抑制", "DWI", "MRA・灌流", "パルスシーケンス・k-space"]],
-  ["撮像・画像再構成", ["撮像条件", "k空間", "アーチファクト"]],
+  ["シーケンス", ["基本シーケンス", "RFパルス", "脂肪抑制", "画像コントラスト", "DWI", "MRA・灌流", "定量MRI", "パルスシーケンス・k-space"]],
+  ["撮像・画像再構成", ["撮像条件", "k空間", "画像再構成", "アーチファクト"]],
   ["安全・造影剤", ["RF・安全", "MRI造影剤"]],
-  ["臨床MRI", ["臨床MRI"]],
+  ["臨床MRI", ["脳・頭頸部", "脊椎・末梢神経", "運動器", "腹部", "骨盤", "心臓", "乳房"]],
   ["シミュレーター", ["シミュレーター"]],
 ];
 const groupKey = (name) => "group:" + name;
-const groupFor = (key) => homeGroups.find(([name]) => groupKey(name) === key);
 const navigationCategory = (d) => {
-  if (["mri-13", "mri-25", "mri-67"].includes(d.id)) return "脂肪抑制";
-  if (["mri-77", "mri-78"].includes(d.id)) return "MRA・灌流";
-  if (d.id === "mri-86" || d.category === "臨床") return "臨床MRI";
   if (d.category === "シーケンス") return "基本シーケンス";
   if (d.category === "位置情報・k空間") return "k空間";
   return d.category;
@@ -106,6 +102,7 @@ function render() {
     nav.append(all);
     for (const c of group[1]) {
       const n = data.filter(d => navigationCategory(d) === c).length;
+      if (!n && c !== "パルスシーケンス・k-space") continue;
       const b = el("button", c + (n ? "（" + n + "）" : ""));
       b.onclick = () => openCategory(c);
       nav.append(b);
