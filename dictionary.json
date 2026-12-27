@@ -156,7 +156,7 @@
   },
   {
     "id": "mri-2",
-    "category": "熱物理",
+    "category": "基礎物理",
     "title": "ゼーマン分裂と熱平衡",
     "formula": "ΔE = ℏγB₀ = hf₀； N高/N低 = exp(−ΔE/kBT)",
     "explanation": "熱平衡で低エネルギー準位の占有数が多い。偏極率 P=tanh(ΔE/(2kBT))≈ΔE/(2kBT)。高温近似では M₀∝B₀/T。",
@@ -236,7 +236,7 @@
   },
   {
     "id": "mri-3",
-    "category": "熱物理",
+    "category": "緩和",
     "title": "相関時間と緩和",
     "formula": "J(ω) = τc/(1+ω²τc²)",
     "explanation": "指数型の相関関数をフーリエ変換したローレンツ型のスペクトル密度（規格化係数省略）。単純な双極子BPPモデルでは 1/T₁∝J(ω₀)+4J(2ω₀)。",
@@ -556,7 +556,7 @@
   },
   {
     "id": "mri-7",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "フリップ角",
     "formula": "α = γ∫B₁⁺(t)dt",
     "explanation": "共鳴条件の回転座標系で横方向RF磁場により磁化が回転。一定位相の矩形パルスならα=γB₁⁺τ。",
@@ -727,7 +727,7 @@
   },
   {
     "id": "mri-9",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "RFスポイリング",
     "formula": "φₙ = φ₀ + n(n+1)Δφ/2",
     "explanation": "各RFパルスの位相増分を段階的に変え、受信位相も対応させて残留横磁化の寄与を抑える。添字の起点には流儀がある。",
@@ -795,7 +795,7 @@
   },
   {
     "id": "mri-10",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "SE信号",
     "formula": "S ∝ ρ(1−e^(−TR/T₁))e^(−TE/T₂)",
     "explanation": "90°励起前の縦磁化回復とエコーまでの横緩和を掛け合わせた近似。180°パルスが静的位相差を再収束する。",
@@ -870,7 +870,7 @@
   },
   {
     "id": "mri-11",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "SPGRの定常信号・Ernst角（spoiled GRE）",
     "formula": "S ∝ ρ sinα(1−E₁)/(1−E₁cosα) × e^(−TE/T₂*)； E₁=e^(−TR/T₁)； cosαE=E₁",
     "explanation": "残留横磁化が十分にスポイルされ、同じTR・FAの励起を繰り返して定常状態に達した場合の式。通常のGRE全般やbSSFPには適用できない。TEまでのT2*減衰を単一指数で近似し、M0がプロトン密度ρに比例すると仮定する。Ernst角は特定組織の信号を最大にする角度で、組織間コントラストを最大にする角度とは限らない。",
@@ -957,7 +957,7 @@
   },
   {
     "id": "mri-12",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "FSE・ETL",
     "formula": "撮像時間 ≈ TR×Ny×NEX/(ETL×R)",
     "explanation": "1 TRに複数の再収束パルスを使い位相エンコード線を複数取得。中心k空間を取得するTEが実効TE。",
@@ -1028,7 +1028,7 @@
   },
   {
     "id": "mri-13",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "反転回復・FLAIR・STIR",
     "formula": "Mz=M₀(1−2e^(−TI/T₁))； TInull=T₁ ln2",
     "explanation": "T₁回復式にMz(0)=−M₀を代入。Mz=0を解くとnull point。十分な反転前回復・完全反転が仮定。 STIRでは長T1の浮腫の負の縦磁化も絶対値再構成で信号となり、長T2により信号が残る。造影後はT1短縮した病変がnullに近づき抑制され得るため、造影効果評価には通常Dixonや周波数選択的脂肪抑制を用いる。 STIRはShort TI Inversion Recovery。造影によるT1短縮は濃度と縦緩和能の近似式で表せる。脂肪T1=280 msならTI=194.08 ms。造影病変が同じT1に近づくと抑制される。",
@@ -1427,7 +1427,7 @@
   },
   {
     "id": "mri-18",
-    "category": "撮像条件",
+    "category": "画像再構成",
     "title": "パラレルイメージング",
     "formula": "SNR_R=SNR₀/(g√R)",
     "explanation": "位相エンコードを間引き、コイル感度差で折返しを分離（SENSE）、またはk空間補間（GRAPPA）。gは幾何学的雑音増幅。",
@@ -2629,7 +2629,7 @@
   },
   {
     "id": "mri-32",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "FSEの実効TE",
     "formula": "TE_{\\rm eff}\\approx TE(k_y=0)",
     "latex": [
@@ -2693,7 +2693,7 @@
   },
   {
     "id": "mri-33",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "再収束角と磁化回転",
     "formula": "M_z'=M_z\\cos\\alpha+M_y\\sin\\alpha",
     "latex": [
@@ -2754,7 +2754,7 @@
   },
   {
     "id": "mri-34",
-    "category": "k空間",
+    "category": "アーチファクト",
     "title": "折り返しとナイキスト条件",
     "formula": "\\Delta k\\leq\\frac1{L}",
     "latex": [
@@ -2889,7 +2889,7 @@
   },
   {
     "id": "mri-36",
-    "category": "シーケンス",
+    "category": "画像コントラスト",
     "title": "T1強調とT2強調",
     "formula": "S\\propto\\rho(1-e^{-TR/T_1})e^{-TE/T_2}",
     "latex": [
@@ -3054,7 +3054,7 @@
   },
   {
     "id": "mri-38",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "刺激エコー",
     "formula": "S_{\\rm stim}\\propto e^{-t_{\\perp}/T_2}e^{-t_{\\parallel}/T_1}",
     "latex": [
@@ -3119,7 +3119,7 @@
   },
   {
     "id": "mri-39",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "FSEのぼけとエコートレイン",
     "formula": "S_n\\approx S_0e^{-n\\,ESP/T_2}",
     "latex": [
@@ -3271,7 +3271,7 @@
   },
   {
     "id": "mri-41",
-    "category": "シーケンス",
+    "category": "画像コントラスト",
     "title": "MT・磁化移動",
     "formula": "MTR=\\frac{S_0-S_{\\rm MT}}{S_0}\\times100\\%",
     "latex": [
@@ -3401,7 +3401,7 @@
   },
   {
     "id": "mri-43",
-    "category": "k空間",
+    "category": "アーチファクト",
     "title": "Gibbsリンギング",
     "formula": "I_{\\rm rec}=I*PSF",
     "latex": [
@@ -3478,7 +3478,7 @@
   },
   {
     "id": "mri-44",
-    "category": "k空間",
+    "category": "画像再構成",
     "title": "Partial Fourier",
     "formula": "S(-k)=S(k)^*",
     "latex": [
@@ -3842,7 +3842,7 @@
   },
   {
     "id": "mri-49",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "FAST GREと単一RF回転",
     "formula": "M_z=M_0\\cos\\alpha,\\quad M_{xy}=M_0\\sin\\alpha",
     "latex": [
@@ -3964,7 +3964,7 @@
   },
   {
     "id": "mri-51",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "有限TRでの反転回復",
     "formula": "M_z(TI)\\approx M_0(1-2e^{-TI/T_1}+e^{-TR/T_1})",
     "latex": [
@@ -4304,7 +4304,7 @@
   },
   {
     "id": "mri-56",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "FLAIR：浮腫と白質の信号逆転",
     "formula": "S=M_0|1-2e^{-TI/T_1}|e^{-TE/T_2}",
     "explanation": "TIは反転から励起まで。CSF抑制はT1、病変強調は主にT2。十分長いTR、完全反転、同一M0を仮定。浮腫のT1回復が不十分でもT2減衰が少なければ高信号。",
@@ -4455,7 +4455,7 @@
   },
   {
     "id": "mri-58",
-    "category": "撮像条件",
+    "category": "アーチファクト",
     "title": "EPI歪み：位相差からmm単位まで",
     "formula": "\\Delta y=\\frac{\\Delta f\\,ESP\\,FOV_y}{R}",
     "explanation": "物理ESPを固定、等間隔R倍間引き、部分フーリエなし。位相方向BWと読出しBWを区別。FOVとESP一定ならmm歪みはマトリクスに依存しない。実機ではESPが変わり得る。",
@@ -4849,7 +4849,7 @@
   },
   {
     "id": "mri-63",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "Ernst角の微分導出と短TR近似",
     "formula": "\\alpha_E=\\arccos(e^{-TR/T_1})\\approx\\sqrt{2TR/T_1}",
     "explanation": "近似はTR≪T1、角度rad。TRが長いほどErnst角は大きく90°に近づく。T1が長いほど小さい。完全スポイリング・定常状態・固定TE。信号最大角はCNR最大角とは限らない。",
@@ -4924,7 +4924,7 @@
   },
   {
     "id": "mri-64",
-    "category": "シーケンス",
+    "category": "基本シーケンス",
     "title": "SSFP・bSSFP：基礎演習",
     "formula": "\\int_{TR}G_xdt=\\int_{TR}G_ydt=\\int_{TR}G_zdt=0",
     "explanation": "演習：SSFPの略、SPGRとの残存横磁化の扱い、balancedの意味、短TRオンレゾナンスでのT2/T1コントラスト、CSF・血液の高信号理由を説明する。 SSFPはSteady-State Free Precession。SPGRは残留横磁化を抑制し、bSSFPはコヒーレンスを維持する。各軸の傾斜磁場ゼロ次モーメントを1 TRでゼロにする。静止スピンの勾配由来位相を相殺するがB0離調や流れは残る。短TR、オンレゾナンス、交互RF位相、定常状態ではT2/T1比が主なコントラスト因子。",
@@ -5035,7 +5035,7 @@
   },
   {
     "id": "mri-65",
-    "category": "撮像条件",
+    "category": "画像再構成",
     "title": "SENSEのgファクター：2コイルモデル",
     "formula": "g=\\frac{a^2+b^2}{|a^2-b^2|}",
     "latex": [
@@ -5112,7 +5112,7 @@
   },
   {
     "id": "mri-66",
-    "category": "撮像条件",
+    "category": "画像再構成",
     "title": "コイル感度重み付けと雑音正規化",
     "formula": "\\sigma_{\\rm ref}=\\sigma/\\sqrt{a^2+b^2}",
     "latex": [
@@ -5186,7 +5186,7 @@
   },
   {
     "id": "mri-67",
-    "category": "シーケンス",
+    "category": "脂肪抑制",
     "title": "SPIR・SPAIRと部分反転のnull点",
     "formula": "TI=T_1\\ln(1-\\cos\\alpha)",
     "latex": [
@@ -5254,7 +5254,7 @@
   },
   {
     "id": "mri-68",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "断熱反転パルスとB1耐性",
     "formula": "|d\\theta/dt|\\ll|\\gamma B_{\\rm eff}|",
     "latex": [
@@ -5636,7 +5636,7 @@
   },
   {
     "id": "mri-71",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "再収束パルスのベクトル分解",
     "formula": "A=\\sin^2(\\alpha/2),\\quad B=\\cos^2(\\alpha/2)",
     "latex": [
@@ -5790,7 +5790,7 @@
   },
   {
     "id": "mri-73",
-    "category": "緩和",
+    "category": "画像コントラスト",
     "title": "MT効果：T2と共鳴線幅",
     "formula": "FWHM=1/(\\pi T_2)",
     "latex": [
@@ -5857,7 +5857,7 @@
   },
   {
     "id": "mri-74",
-    "category": "緩和",
+    "category": "画像コントラスト",
     "title": "MT二プールモデルとMTR",
     "formula": "MTR=100(S_0-S_{MT})/S_0",
     "latex": [
@@ -5920,7 +5920,7 @@
   },
   {
     "id": "mri-75",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "RF位相と受信位相・スポイリング",
     "formula": "\\phi_n=\\phi_0+n(n+1)\\Delta\\phi/2",
     "latex": [
@@ -5985,7 +5985,7 @@
   },
   {
     "id": "mri-76",
-    "category": "シーケンス",
+    "category": "アーチファクト",
     "title": "bSSFPのバンディングと周波数周期",
     "formula": "\\Delta f_n=(2n+1)/(2TR),\\quad \\Delta f_{\\rm band}=1/TR",
     "latex": [
@@ -6071,7 +6071,7 @@
   },
   {
     "id": "mri-77",
-    "category": "シーケンス",
+    "category": "MRA・灌流",
     "title": "TOF-MRAの流入飽和：漸化式とMOTSA・TONE",
     "formula": "M_n=M_{ss}+(M_0-M_{ss})(E_1\\cos\\alpha)^{n-1}",
     "latex": [
@@ -6152,7 +6152,7 @@
   },
   {
     "id": "mri-78",
-    "category": "シーケンス",
+    "category": "MRA・灌流",
     "title": "PC-MRA・VENCの計算演習",
     "formula": "\\Delta\\phi=\\pi v/VENC,\\quad Q=A\\bar v",
     "latex": [
@@ -6245,7 +6245,7 @@
   },
   {
     "id": "mri-79",
-    "category": "RF・安全",
+    "category": "RFパルス",
     "title": "RF回転行列と磁化の大きさの保存",
     "formula": "My′=My cosα+Mz sinα； Mz′=−My sinα+Mz cosα",
     "explanation": "x軸周り、+zから+yへの回転を正とする。理想RFは磁化の向きを変えるが大きさは保存する。加法定理から回転行列を導出できる。",
@@ -6322,7 +6322,7 @@
   },
   {
     "id": "mri-80",
-    "category": "RF・安全",
+    "category": "k空間",
     "title": "傾斜磁場の高次モーメントと時間的重心",
     "formula": "Mn=∫tⁿG(t)dt； φ=γ(x₀M₀+vM₁+aM₂/2)",
     "explanation": "0次は位置、1次は速度、2次は加速度に対応。矩形パルスの時間重心tcと幅wを使うとM2=A(tc²+w²/12)。",
@@ -6412,7 +6412,7 @@
   },
   {
     "id": "mri-81",
-    "category": "DWI",
+    "category": "脳・頭頸部",
     "title": "急性期脳梗塞とDWI-FLAIR mismatch",
     "formula": "S_b=M_0e^{-TE/T_2}e^{-bADC}",
     "explanation": "虚血によるATP低下、イオンポンプ障害、細胞膨化と微細構造変化によりADCが低下する。DWI高信号・ADC低信号は急性虚血を支持するが特異的ではない。DWI陽性かつFLAIRに明瞭な対応高信号がない場合は発症早期を示唆する。4.5時間以内の可能性を推定する指標であり、単独で発症時刻や治療適応を確定しない。 ADC偽正常化は発症後およそ1〜2週間にADCが正常組織と同程度になる現象で、組織回復を意味しない。再灌流などで時期は変動する。T2延長によってDWI高信号が残ることがあり、T2シャインスルーとは異なる概念である。血管原性浮腫なども含め病変は混在し得る。",
@@ -6492,7 +6492,7 @@
   },
   {
     "id": "mri-82",
-    "category": "アーチファクト",
+    "category": "脳・頭頸部",
     "title": "SWI・微小脳出血と位相マスク",
     "formula": "S_{\\rm SWI}=M P^n",
     "latex": [
@@ -6730,7 +6730,7 @@
   },
   {
     "id": "mri-84",
-    "category": "MRI造影剤",
+    "category": "腹部",
     "title": "EOB造影MRI・肝細胞相とSPIO",
     "explanation": "EOBはOATP1B1/1B3を介して肝細胞に取り込まれ、MRP2を介して胆汁へ排泄される。SPIOは主にクッパー細胞に貪食されT2/T2*を短縮する。EOBはT1短縮を利用し、動脈相、門脈相、移行相、通常約20分の肝細胞相を評価する。典型的多血性HCCは動脈相高信号、肝細胞相低信号だが例外がある。 HCCは肝細胞由来であり、低信号は主にOATP発現低下による取り込み低下を反映する。動脈相20–35秒、門脈相60–70秒、移行相2–5分、肝細胞相約20分は目安で、循環・肝機能・撮像法に依存する。SPIOでは正常肝実質が低信号化し、取り込みの少ない病変は相対的高信号となる。 プリモビストはガドキセト酸ナトリウムの商品名。通常成人0.1 mL/kg（0.025 mmol/kg）、濃度0.25 mmol/mL。線状型造影剤であり腎機能・過敏症等の電子添文確認が必要。",
     "formula": "R1=R1,0+r1 C",
@@ -6868,7 +6868,7 @@
   },
   {
     "id": "mri-86",
-    "category": "シーケンス",
+    "category": "運動器",
     "title": "膝関節MRI・ACLと部分容積効果",
     "explanation": "正常ACLは密なコラーゲンと短いT2により通常低信号。損傷では線維不連続や信号上昇、骨挫傷などを評価する。矢状断を基本に冠状断・横断、必要時ACL走行に沿う斜位断や薄い3D収集を追加。PD-FSは解剖と浮腫の評価に有用。",
     "formula": "S=p S_ACL+(1−p) S_other",
@@ -6995,7 +6995,7 @@
   },
   {
     "id": "mri-88",
-    "category": "MRI造影剤",
+    "category": "腹部",
     "title": "MRCP・ボースデル・消化管陰性造影",
     "explanation": "ボースデルの有効成分は塩化マンガン四水和物。常磁性マンガンによるT2短縮で胃・十二指腸液の信号を抑える。MRCP自体は長TEのHeavy T2強調で胆汁・膵液を描出する。2D thick slabは迅速、3D薄層はMPR/MIPに有用。",
     "formula": "R_2=1/T_2=R_{2,0}+r_2 C",
@@ -7062,7 +7062,7 @@
   },
   {
     "id": "mri-89",
-    "category": "MRI造影剤",
+    "category": "心臓",
     "title": "ガドリニウム遅延造影・LGE・PSIR",
     "explanation": "慢性梗塞では線維化により細胞外容積が増え、細胞外液性Gdの分布と遅延洗い出しによりT1が短縮する。正常心筋をIRで抑制し病変を描出する。PSIRは参照位相を補正して励起前縦磁化の符号を保持する。",
     "formula": "M_z/M_0=1-2e^{-TI/T_1}",
@@ -7143,7 +7143,7 @@
   },
   {
     "id": "mri-90",
-    "category": "MRI造影剤",
+    "category": "乳房",
     "title": "乳房DCE・TIC・Toftsモデル",
     "explanation": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
     "formula": "\\frac{dC_t}{dt}=K^{trans}C_p-k_{ep}C_t",
@@ -7209,7 +7209,7 @@
   },
   {
     "id": "mri-91",
-    "category": "臨床MRI",
+    "category": "心臓",
     "title": "心臓Cine・駆出率と時間分解能",
     "explanation": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
     "formula": "SV=EDV-ESV",
@@ -7277,7 +7277,7 @@
   },
   {
     "id": "mri-92",
-    "category": "臨床MRI",
+    "category": "骨盤",
     "title": "前立腺MRI・PI-RADSとEPI歪み",
     "explanation": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
     "formula": "ADC=-\\ln(S_b/S_0)/b",
@@ -7345,7 +7345,7 @@
   },
   {
     "id": "mri-93",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "肩関節MRI・腱板と撮像断面",
     "explanation": "腱板は棘上筋、棘下筋、小円筋、肩甲下筋。斜位冠状断は棘上筋に沿い、斜位矢状断は概ね直交する。",
     "formula": "\\Delta x=FOV_x/N_x",
@@ -7411,7 +7411,7 @@
   },
   {
     "id": "mri-94",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "大腿骨頭壊死・double line sign",
     "explanation": "T1で蛇行する低信号境界、T2で内側高信号と外側低信号の二重線を認めることがある。壊死中心の脂肪信号は残り得る。",
     "formula": "TI_{null}=T_{1fat}\\ln2",
@@ -7472,7 +7472,7 @@
   },
   {
     "id": "mri-95",
-    "category": "臨床MRI",
+    "category": "骨盤",
     "title": "婦人科MRI・子宮筋腫と腺筋症",
     "explanation": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
     "formula": "S=S_0e^{-TE/T_2}",
@@ -7550,7 +7550,7 @@
   },
   {
     "id": "mri-96",
-    "category": "位置情報・k空間",
+    "category": "k空間",
     "title": "Radial・Spiral・傾斜磁場方向とatan2",
     "explanation": "傾斜磁場は空間的な磁束密度変化率。k-spaceの瞬間移動方向はGxとGyの合成方向であり、Spiralでは原点からの位置角とは異なる。",
     "formula": "G_x=\\partial B_z/\\partial x",
@@ -7627,7 +7627,7 @@
   },
   {
     "id": "mri-97",
-    "category": "臨床MRI",
+    "category": "脊椎・末梢神経",
     "title": "頸椎脊髄症・CSF拍動とフロー補償",
     "explanation": "CSFはT1低信号・T2高信号。圧迫脊髄のT2高信号は浮腫、虚血、グリオーシス等を反映し得る。Cartesian収集の拍動によるライン間不整合は位相方向のゴーストを生む。",
     "formula": "S/S_0=e^{-TE/T_2}",
@@ -7698,7 +7698,7 @@
   },
   {
     "id": "mri-98",
-    "category": "臨床MRI",
+    "category": "腹部",
     "title": "IPMN・膵管交通と壁在結節",
     "explanation": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
     "formula": "S/S_0=e^{-TE/T_2}",
@@ -7760,7 +7760,7 @@
   },
   {
     "id": "mri-99",
-    "category": "臨床MRI",
+    "category": "腹部",
     "title": "腎腫瘍・細胞内脂質とケミカルシフト",
     "explanation": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
     "formula": "S=W+Fe^{i\\theta}",
@@ -7826,7 +7826,7 @@
   },
   {
     "id": "mri-100",
-    "category": "臨床MRI",
+    "category": "心臓",
     "title": "心筋T1・T2 MappingとMOLLI",
     "explanation": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
     "formula": "M_z=M_0(1-2e^{-TI/T_1})",
@@ -7898,7 +7898,7 @@
   },
   {
     "id": "mri-101",
-    "category": "MRI造影剤",
+    "category": "心臓",
     "title": "心筋ECV・細胞外容積分画",
     "explanation": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
     "formula": "ECV=(1-Hct)\\frac{\\Delta R_{1,myo}}{\\Delta R_{1,blood}}",
@@ -8032,7 +8032,7 @@
   },
   {
     "id": "mri-103",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "膝半月板・断裂と空間分解能",
     "explanation": "内側半月板は関節包・深層MCLとの結合により可動性が小さい。正常半月板は密なコラーゲンと短いT2により低信号。関節面に達する信号や形態異常を複数断面で確認する。",
     "formula": "S/S_0=e^{-TE/T_2}",
@@ -8112,7 +8112,7 @@
   },
   {
     "id": "mri-104",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "アキレス腱・部分断裂とUTE",
     "explanation": "腓腹筋・ヒラメ筋から踵骨へ付着する腱。正常腱は通常T1/T2とも低信号。UTEは短T2*成分の減衰前に収集する。",
     "formula": "S/S_0=e^{-TE/T_2^*}",
@@ -8184,7 +8184,7 @@
   },
   {
     "id": "mri-105",
-    "category": "臨床MRI",
+    "category": "腹部",
     "title": "肝PDFF・IDEAL-IQと水脂肪分離",
     "explanation": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
     "formula": "PDFF=100F/(W+F)",
@@ -8277,7 +8277,7 @@
   },
   {
     "id": "mri-106",
-    "category": "臨床MRI",
+    "category": "心臓",
     "title": "マルチエコーGRE・心筋鉄沈着T2* Mapping",
     "explanation": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
     "formula": "S(TE)=S_0e^{-TE/T_2^*}",
@@ -8359,7 +8359,7 @@
   },
   {
     "id": "mri-107",
-    "category": "臨床MRI",
+    "category": "RF・安全",
     "title": "超伝導MRI・クエンチと磁場エネルギー",
     "explanation": "超伝導では直流抵抗がゼロ。従来型NbTi磁石は液体ヘリウム等で冷却する。クエンチは常伝導への移行であり、発熱と磁場減衰を伴う。 マイスナー効果も超伝導の特徴だがNbTiは第二種で混合状態では磁束が侵入する。",
     "formula": "E=LI^2/2",
@@ -8440,7 +8440,7 @@
   },
   {
     "id": "mri-108",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "手関節MRI・TFCC損傷とFOV",
     "explanation": "尺側の三角線維軟骨複合体は荷重分散と遠位橈尺関節の安定化を担う。正常関節円板は短T2で低信号。",
     "formula": "V=(FOV_x/N_x)(FOV_y/N_y)\\Delta z",
@@ -8518,7 +8518,7 @@
   },
   {
     "id": "mri-109",
-    "category": "臨床MRI",
+    "category": "腹部",
     "title": "肝血管腫・求心性造影と最適TE",
     "explanation": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
     "formula": "S=S_0e^{-TE/T_2}",
@@ -8596,7 +8596,7 @@
   },
   {
     "title": "下垂体MRI・微小腺腫と造影速度",
-    "category": "臨床MRI",
+    "category": "脳・頭頸部",
     "explanation": "正常前葉は早期濃染し、微小腺腫は相対的低信号となることが多い。後葉は単純T1高信号を示すことが多い。上方進展では視交叉圧迫と両耳側半盲に注意。 後葉高信号は神経分泌顆粒・ニューロフィジン等との関連が考えられ、脂肪組織そのものではない。正常前葉の有窓性毛細血管は通常の脳実質のBBBと異なる。",
     "latex": [
       "R_1=1/T_1=1/T_{1,0}+r_1C",
@@ -8672,7 +8672,7 @@
   },
   {
     "title": "心筋Perfusion・飽和回復と心筋血流予備能",
-    "category": "臨床MRI",
+    "category": "心臓",
     "explanation": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
     "latex": [
       "dM_z/dt=(M_0-M_z)/T_1",
@@ -8832,7 +8832,7 @@
   },
   {
     "id": "mri-113",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "距骨骨軟骨損傷・足関節MRI",
     "explanation": "関節軟骨と軟骨下骨の損傷。骨髄浮腫はT1低信号、T2脂肪抑制高信号。",
     "formula": "V=\\Delta x\\Delta y\\Delta z",
@@ -8898,7 +8898,7 @@
   },
   {
     "id": "mri-114",
-    "category": "臨床MRI",
+    "category": "骨盤",
     "title": "直腸癌MRI・深達度と斜位断",
     "explanation": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
     "formula": "S=S_0e^{-b\\,ADC}",
@@ -8968,7 +8968,7 @@
   },
   {
     "id": "mri-115",
-    "category": "臨床MRI",
+    "category": "脳・頭頸部",
     "title": "三叉神経痛・神経血管圧迫MRI",
     "explanation": "第5脳神経。V1眼神経、V2上顎神経、V3下顎神経。代表的原因血管は上小脳動脈。",
     "formula": "\\Delta f_{band}=1/TR",
@@ -9033,7 +9033,7 @@
   },
   {
     "id": "mri-116",
-    "category": "臨床MRI",
+    "category": "脊椎・末梢神経",
     "title": "脊髄腫瘍・存在部位と造影MRI",
     "explanation": "髄内は脊髄内部、硬膜内髄外は硬膜内かつ脊髄外、硬膜外は硬膜外。",
     "formula": "R_1=1/T_{1,0}+r_1C",
@@ -9086,7 +9086,7 @@
   },
   {
     "id": "mri-117",
-    "category": "RF・安全",
+    "category": "基礎物理",
     "title": "ファラデーの電磁誘導の法則",
     "aliases": [
       "ファラデーの法則",
@@ -9274,7 +9274,7 @@
   {
     "id": "mri-119",
     "title": "関節軟骨T2 Mapping",
-    "category": "臨床MRI",
+    "category": "運動器",
     "explanation": "複数TEの信号減衰から画素ごとのT2を推定する。軟骨変性で延長する傾向があるが特異的ではない。",
     "formula": "S(TE)=S_0e^{-TE/T_2}",
     "latex": [
@@ -9363,7 +9363,7 @@
   },
   {
     "id": "mri-120",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "膝関節MRI・後十字靱帯（PCL）損傷",
     "explanation": "後十字靱帯は大腿骨内側顆の外側面から脛骨後方の顆間部へ走行し、脛骨の後方移動を制動する。正常は通常連続した低信号。損傷では肥厚、信号上昇、線維不連続、弛緩や剥離骨折を評価する。",
     "formula": "S=S_0e^{-TE/T_2}",
@@ -9432,7 +9432,7 @@
   },
   {
     "id": "mri-121",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "肩関節MRI・関節唇損傷",
     "explanation": "関節唇は肩甲骨関節窩周囲の線維軟骨で関節安定性に寄与する。上腕二頭筋長頭腱は関節上結節と上方関節唇に付着する。",
     "formula": "Δx = FOV / N",
@@ -9517,7 +9517,7 @@
   },
   {
     "id": "mri-122",
-    "category": "臨床MRI",
+    "category": "運動器",
     "title": "股関節MRI・関節唇損傷とFAI",
     "explanation": "寛骨臼縁の線維軟骨である関節唇は関節安定性、関節液の密閉、荷重分散に寄与する。Cam形態は骨頭頸部移行部の非球形化、Pincer形態は寛骨臼の過剰被覆。",
     "formula": "Δx = FOV / N",
@@ -10785,7 +10785,7 @@
   {
     "id": "mri-147",
     "title": "MRエラストグラフィ（MRE）とせん断波",
-    "category": "基礎物理",
+    "category": "定量MRI",
     "formula": "\\mu=\\rho c_s^2=\\rho f^2\\lambda^2",
     "latex": [
       "\\rho\\partial_t^2u=\\mu\\partial_x^2u",
@@ -10858,7 +10858,7 @@
   {
     "id": "mri-148",
     "title": "末梢神経MRI・腕神経叢（MR Neurography）",
-    "category": "臨床MRI",
+    "category": "脊椎・末梢神経",
     "formula": "V=\\Delta x\\Delta y\\Delta z",
     "latex": [
       "\\Delta x=FOV_x/N_x",
