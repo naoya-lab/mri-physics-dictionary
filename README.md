@@ -6,7 +6,10 @@
 
 | ファイル | 役割 |
 |---|---|
-| dictionary.json | 辞典の唯一の正本。IDを維持 |
+| data/manifest.json | 分割辞典の索引・分類対応 |
+| data/*.json | 辞典の正本（8分割）。IDを維持 |
+| js/data-loader.js | 分割辞典の読み込み |
+| tests/validate.mjs | 整合性検証（node tests/validate.mjs） |
 | index.html | 読み込み順・画面骨格 |
 | js/categories.js | 大分類・中分類 |
 | js/roadmap-data.js | 学習順序 |
