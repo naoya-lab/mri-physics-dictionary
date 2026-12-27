@@ -1,0 +1,1107 @@
+[
+  {
+    "id": "mri-1",
+    "category": "基礎物理",
+    "title": "ラーモア周波数",
+    "formula": "ω₀ = γB₀； f₀ = γB₀/(2π)",
+    "explanation": "トルクとは角運動量を変化させる作用で、力そのものではない。磁気双極子のトルクは τ=μ×B。角運動量Jの運動方程式は dJ/dt=τ。陽子では磁気モーメントμ=γJなので、γ一定なら dμ/dt=γ dJ/dt=γμ×B が得られる。トルクはμとBの両方に垂直であり、理想的な一様静磁場中では磁気モーメントの大きさと縦成分は変化せず、横成分だけが回転する。これは古典的ベクトル模型（量子力学では期待値の運動）であり、陽子が文字通り回転する小球という意味ではない。 外積は右手系の基底 i×j=k、j×k=i、k×i=j と逆順で符号反転する性質から成分展開できる。磁化の大きさの二乗は内積であり、積の微分則を各成分に適用する。",
+    "example": "陽子γ/(2π)≈42.577 MHz/T。1.5 Tで63.87 MHz、3 Tで127.73 MHz。3 Tの周期は約7.83 ns。μとBの角度90°でトルク最大、0°または180°でゼロ。 a=(1,2,3), b=(0,0,3)なら外積=(6,−3,0)。",
+    "updated": "2026-12-13",
+    "status": "トルクからの導出を18段階に拡充・古典模型と固有スピンを区別",
+    "source": "https://www.cis.rit.edu/htbooks/mri/ ; Bernstein et al., Handbook of MRI Pulse Sequences (2004), basic spin physics; Bloch, Nuclear Induction, https://doi.org/10.1103/PhysRev.70.460 ; https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product",
+    "latex": [
+      "\\omega_0=\\gamma B_0,\\quad f_0=\\frac{\\gamma B_0}{2\\pi}"
+    ],
+    "steps": [
+      {
+        "text": "力によるトルクの定義（位置ベクトルrと力Fの外積）",
+        "latex": "\\boldsymbol\\tau=\\mathbf r\\times\\mathbf F,\\quad |\\boldsymbol\\tau|=rF\\sin\\theta"
+      },
+      {
+        "text": "陽子のスピンは固有角運動量）",
+        "latex": "\\mathbf J=\\mathbf r\\times\\mathbf p",
+        "title": "角運動量の定義（古典的な点粒子の例"
+      },
+      {
+        "text": "p=mv、F=dp/dt、vとpは平行",
+        "latex": "\\frac{d\\mathbf J}{dt}=\\mathbf v\\times\\mathbf p+\\mathbf r\\times\\frac{d\\mathbf p}{dt}=\\mathbf r\\times\\mathbf F=\\boldsymbol\\tau",
+        "title": "時間微分する"
+      },
+      {
+        "text": "θはμとBの角度",
+        "latex": "U=-\\boldsymbol\\mu\\cdot\\mathbf B=-\\mu B\\cos\\theta",
+        "title": "磁気双極子のポテンシャルエネルギー"
+      },
+      {
+        "text": "角度を増やす向きのトルク成分はエネルギーの負の微分",
+        "latex": "\\tau_\\theta=-\\frac{dU}{d\\theta}=-\\mu B\\sin\\theta"
+      },
+      {
+        "text": "右ねじの向き",
+        "latex": "\\boldsymbol\\tau=\\boldsymbol\\mu\\times\\mathbf B,\\quad |\\boldsymbol\\tau|=\\mu B\\sin\\theta",
+        "title": "ベクトルとしての磁気トルク"
+      },
+      {
+        "text": "陽子の磁気モーメントは固有角運動量に比例",
+        "latex": "\\boldsymbol\\mu=\\gamma\\mathbf J"
+      },
+      {
+        "text": "γは一定なので時間微分",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\frac{d\\mathbf J}{dt}"
+      },
+      {
+        "text": "角運動量の運動方程式と磁気トルクを代入",
+        "latex": "\\frac{d\\boldsymbol\\mu}{dt}=\\gamma\\boldsymbol\\tau=\\gamma\\boldsymbol\\mu\\times\\mathbf B"
+      },
+      {
+        "text": "外積はμに垂直なので内積はゼロ",
+        "latex": "\\frac{d|\\boldsymbol\\mu|^2}{dt}=2\\gamma\\boldsymbol\\mu\\cdot(\\boldsymbol\\mu\\times\\mathbf B)=0",
+        "title": "大きさの二乗を微分"
+      },
+      {
+        "text": "静磁場を+z方向に設定",
+        "latex": "\\mathbf B=(0,0,B_0),\\quad\\boldsymbol\\mu=(\\mu_x,\\mu_y,\\mu_z)"
+      },
+      {
+        "text": "外積を成分に展開",
+        "latex": "\\boldsymbol\\mu\\times\\mathbf B=(B_0\\mu_y,-B_0\\mu_x,0)"
+      },
+      {
+        "text": "各成分の微分方程式",
+        "latex": "\\dot\\mu_x=\\gamma B_0\\mu_y,\\quad\\dot\\mu_y=-\\gamma B_0\\mu_x,\\quad\\dot\\mu_z=0"
+      },
+      {
+        "text": "yの速度は負のxに比例するので、xには元に戻る向きの加速度が生じます。",
+        "latex": "\\ddot\\mu_x=\\gamma B_0\\dot\\mu_y=-(\\gamma B_0)^2\\mu_x",
+        "title": "静磁場は一定なのでxの式の右辺ではyだけを微分します"
+      },
+      {
+        "text": "単振動の標準形と比較",
+        "latex": "\\ddot\\mu_x+\\omega_0^2\\mu_x=0,\\quad\\omega_0=|\\gamma|B_0"
+      },
+      {
+        "text": "陽子γ>0、初期横磁化が+xの場合の解",
+        "latex": "\\mu_x=\\mu_\\perp\\cos(\\omega_0t),\\quad\\mu_y=-\\mu_\\perp\\sin(\\omega_0t)"
+      },
+      {
+        "text": "周波数は正の大きさ",
+        "latex": "\\boldsymbol\\omega=-\\gamma\\mathbf B,\\quad f_0=\\frac{|\\gamma|B_0}{2\\pi}",
+        "title": "回転角速度ベクトルは−γB"
+      },
+      {
+        "text": "回転方向と速さを区別し、正の角周波数を一周のラジアン数で割ります。送信周波数の基準になります。",
+        "latex": "f_0=\\frac{\\omega_0}{2\\pi}=\\frac{|\\gamma|B_0}{2\\pi}",
+        "title": "一周あたりの角度で割る"
+      }
+    ],
+    "diagram": [
+      "磁気モーメントμと静磁場B₀が傾いている",
+      "外積μ×B₀で垂直方向のトルクが生じる",
+      "角運動量Jの方向が変わる（dJ/dt=τ）",
+      "μ=γJなので磁気モーメントの方向も変わる",
+      "縦成分と大きさを保って横成分が歳差運動"
+    ],
+    "figure": {
+      "title": "歳差運動",
+      "x": "磁場方向",
+      "y": "横磁化の回転",
+      "kind": "orbit"
+    },
+    "learning": {
+      "intro": "水素の磁気的な向きが、磁場の軸の周りを一秒に何周するかを表します。",
+      "goal": "送信する電波（RF）の周波数を静磁場ごとに変える理由を説明する。",
+      "why": "共鳴周波数を合わせて水素を励起・受信するため。",
+      "conditions": "一様で時間一定の静磁場、γ一定、緩和・RF・相互作用を無視。周波数は正の大きさとして定義。",
+      "clinical": "3Tでは約127.7 MHz。中心周波数の調整や脂肪抑制に関係する。",
+      "misconception": "磁場が強いほど歳差周波数は高いが、磁化が必ず速く緩和するわけではない。",
+      "quiz": {
+        "q": "磁気モーメントと静磁場が平行ならトルクは？ また横成分がある場合、トルクは磁気モーメントの大きさを変えるか？",
+        "a": "平行なら0。横成分があってもトルクはμに垂直なので大きさは保存される。"
+      },
+      "prerequisites": [],
+      "related": [
+        "mri-2",
+        "mri-3",
+        "mri-7",
+        "mri-14",
+        "mri-16"
+      ],
+      "middle": "磁気モーメントμと角運動量Jはμ=γJで結ばれる。磁場中のエネルギーU=−μ·Bからトルクτ=μ×Bが生じ、dJ/dt=τに代入すると歳差運動方程式になる。トルクは磁気モーメントに垂直なので大きさを変えず、方向だけを変える。陽子ではγ>0、Bが+zなら+xから−yへ回る。 外積は右手系の基底 i×j=k、j×k=i、k×i=j と逆順で符号反転する性質から成分展開できる。磁化の大きさの二乗は内積であり、積の微分則を各成分に適用する。",
+      "prior": "水素原子核は陽子です。陽子はスピンという固有の角運動量を持ちます。小球が実際に自転しているという意味ではありません。",
+      "terms": "磁気モーメントは磁石としての強さと向きを表す矢印です。静磁場は装置が作る時間的にほぼ一定の磁場です。",
+      "cause": "磁場に対して矢印が傾くと、両方に垂直な向きに角運動量を変える作用（トルク）が生じます。短い時間ごとに横へ向きを変え続け、高さと長さを保って円を描く運動が歳差運動です。磁場が強いほど作用が大きく、同じ円を速く巡ります。",
+      "dimension": "角周波数の rad/s を一周の 2π rad で割ると毎秒の周回数 Hz。MHz は百万 Hz。"
+    },
+    "symbols": {
+      "f_0": "歳差周波数（Hz）",
+      "γ": "磁気回転比（rad/s/T）",
+      "B_0": "静磁場（T）",
+      "ω_0": "角周波数（rad/s）",
+      "τ": "トルク（N·m）",
+      "μ": "磁気モーメント（A·m² = J/T）",
+      "J": "角運動量（kg·m²/s = J·s）",
+      "U": "ポテンシャルエネルギー（J）",
+      "θ": "磁気モーメントと磁場の角度（rad）",
+      "r": "位置・腕の長さ（m）",
+      "F": "力（N）",
+      "p": "運動量（kg·m/s）",
+      "μx, μy, μz": "磁気モーメントの各成分（A·m²）"
+    },
+    "visual": "orbit",
+    "worked": [
+      "f_0=\\frac{\\gamma}{2\\pi}B_0",
+      "42.577\\,\\frac{\\mathrm{MHz}}{\\mathrm T}\\times3\\,\\mathrm T",
+      "127.731\\,\\mathrm{MHz}=127731000\\,\\mathrm{Hz}"
+    ]
+  },
+  {
+    "id": "mri-2",
+    "category": "基礎物理",
+    "title": "ゼーマン分裂と熱平衡",
+    "formula": "ΔE = ℏγB₀ = hf₀； N高/N低 = exp(−ΔE/kBT)",
+    "explanation": "熱平衡で低エネルギー準位の占有数が多い。偏極率 P=tanh(ΔE/(2kBT))≈ΔE/(2kBT)。高温近似では M₀∝B₀/T。",
+    "example": "3 T、310 KでΔE≈8.46×10⁻²⁶ J、偏極率約9.9 ppm。温度はK。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\Delta E=\\hbar\\gamma B_0=hf_0",
+      "\\frac{N_{\\rm high}}{N_{\\rm low}}=e^{-\\Delta E/(k_BT)}"
+    ],
+    "diagram": [
+      "B₀なし：準位の差なし",
+      "B₀あり：低エネルギー準位と高エネルギー準位に分裂",
+      "低準位の占有数がわずかに多い → 正味の縦磁化"
+    ],
+    "steps": [
+      {
+        "text": "スピン1/2のエネルギー",
+        "latex": "E_m=-\\gamma\\hbar mB_0,\\quad m=\\pm1/2"
+      },
+      {
+        "text": "高準位から低準位を引く（陽子）",
+        "latex": "\\Delta E=\\gamma\\hbar B_0/2-(-\\gamma\\hbar B_0/2)=\\gamma\\hbar B_0"
+      },
+      {
+        "text": "ボルツマン分布",
+        "latex": "r=N_h/N_l=e^{-\\Delta E/(k_BT)}"
+      },
+      {
+        "text": "偏極率の定義を人数比で表す",
+        "latex": "P=\\frac{N_l-N_h}{N_l+N_h}=\\frac{1-r}{1+r}"
+      },
+      {
+        "text": "指数を代入し分子分母に指数を掛ける",
+        "latex": "P=\\frac{e^{u}-e^{-u}}{e^{u}+e^{-u}}=\\tanh u,\\quad u=\\Delta E/(2k_BT)"
+      },
+      {
+        "text": "高温近似",
+        "latex": "P\\approx u=\\frac{\\gamma\\hbar B_0}{2k_BT}"
+      }
+    ],
+    "figure": {
+      "title": "ゼーマン準位",
+      "x": "低準位",
+      "y": "高準位",
+      "kind": "levels"
+    },
+    "learning": {
+      "intro": "磁場をかけると水素のエネルギー状態に差が生まれます。低い状態の数がわずかに多くなり、MRIで利用する磁化が生まれます。",
+      "goal": "ゼーマン分裂と熱平衡の基本原理を理解する",
+      "why": "MRI信号の源となる正味磁化がなぜ生じるかを理解するため。",
+      "conditions": "スピン1/2、熱平衡、陽子、高温近似ではΔE≪kBT。",
+      "clinical": "磁場強度は平衡磁化に影響するが、実際のSNRはコイルや緩和にも依存する。",
+      "misconception": "全ての陽子が低エネルギー状態になるわけではない。",
+      "quiz": {
+        "q": "温度一定で磁場を2倍にすると高温近似の偏極率は？",
+        "a": "約2倍。"
+      },
+      "prerequisites": [
+        "mri-1"
+      ],
+      "related": [
+        "mri-3",
+        "mri-4",
+        "mri-55"
+      ]
+    },
+    "symbols": {
+      "ΔE": "エネルギー差（J）",
+      "ℏ": "換算プランク定数（J·s）",
+      "k_B": "ボルツマン定数（J/K）",
+      "T": "絶対温度（K）",
+      "P": "偏極率（無次元）",
+      "N_l,N_h": "低・高準位の占有数"
+    }
+  },
+  {
+    "id": "mri-3",
+    "category": "緩和",
+    "title": "相関時間と緩和",
+    "formula": "J(ω) = τc/(1+ω²τc²)",
+    "explanation": "指数型の相関関数をフーリエ変換したローレンツ型のスペクトル密度（規格化係数省略）。単純な双極子BPPモデルでは 1/T₁∝J(ω₀)+4J(2ω₀)。",
+    "example": "分子運動の速さと緩和効率は単純な比例ではない。τcは秒。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "J(\\omega)=\\frac{\\tau_c}{1+\\omega^2\\tau_c^2}"
+    ],
+    "diagram": [
+      "分子運動 → 局所磁場が変動",
+      "相関時間が長い：ゆっくり変動",
+      "周波数成分とラーモア周波数の関係 → 緩和"
+    ],
+    "steps": [
+      {
+        "text": "指数相関を仮定",
+        "latex": "C(t)=e^{-t/\\tau_c}\\quad(t\\ge0)"
+      },
+      {
+        "text": "片側余弦変換",
+        "latex": "J(\\omega)=\\int_0^\\infty e^{-t/\\tau_c}\\cos(\\omega t)dt"
+      },
+      {
+        "text": "複素指数で表す",
+        "latex": "J=\\Re\\int_0^\\infty e^{-(1/\\tau_c-i\\omega)t}dt"
+      },
+      {
+        "text": "上限から下限を引くと負号が消えます。",
+        "latex": "J=\\Re\\frac{1}{1/\\tau_c-i\\omega}",
+        "title": "正の相関時間なら無限遠で指数はゼロ、時刻ゼロで1です"
+      },
+      {
+        "text": "共役を掛け実部を取る",
+        "latex": "J=\\frac{1/\\tau_c}{1/\\tau_c^2+\\omega^2}=\\frac{\\tau_c}{1+\\omega^2\\tau_c^2}"
+      }
+    ],
+    "figure": {
+      "title": "相関時間とスペクトル",
+      "x": "角周波数",
+      "y": "スペクトル密度",
+      "kind": "lorentz"
+    },
+    "learning": {
+      "intro": "分子の動きによって周囲の磁場が変動します。その変動の速さによって磁化の緩和が変わります。",
+      "goal": "相関時間と緩和の基本原理を理解する",
+      "why": "組織によってT1やT2が異なる理由を理解するため。",
+      "conditions": "指数相関を仮定した片側スペクトル密度モデル。実際の緩和率には複数の周波数成分が関与する。",
+      "clinical": "水分子の運動や組織環境の変化がコントラストに関係する。",
+      "misconception": "分子運動が遅いほど常にT1が短いわけではない。",
+      "quiz": {
+        "q": "ωτc=1付近でJはτcに対してどうなる？",
+        "a": "固定ωでは最大になる。"
+      },
+      "prerequisites": [
+        "mri-1",
+        "mri-2"
+      ],
+      "related": [
+        "mri-4",
+        "mri-5",
+        "mri-24",
+        "mri-41"
+      ]
+    },
+    "symbols": {
+      "τ_c": "相関時間（s）",
+      "ω": "角周波数（rad/s）",
+      "J": "規格化相関の片側スペクトル密度（s）",
+      "t": "時間（s）"
+    }
+  },
+  {
+    "id": "mri-4",
+    "category": "緩和",
+    "title": "T1縦緩和",
+    "formula": "Mz(t)=M₀+[Mz(0)−M₀]exp(−t/T₁)",
+    "explanation": "dMz/dt=(M₀−Mz)/T₁ を変数分離して積分。90°励起直後ならMz(0)=0。",
+    "example": "1、2、3、4、5 T₁で回復率63.2、86.5、95.0、98.2、99.3%。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+    ],
+    "steps": [
+      {
+        "text": "Bloch縦緩和項",
+        "latex": "\\frac{dM_z}{dt}=\\frac{M_0-M_z}{T_1}"
+      },
+      {
+        "text": "差を新変数にする",
+        "latex": "u=M_0-M_z,\\quad du/dt=-dM_z/dt"
+      },
+      {
+        "text": "差がゼロでなければuで割れます。ゼロなら平衡のままです。",
+        "latex": "\\frac{du}{dt}=-u/T_1,\\quad du/u=-dt/T_1",
+        "title": "平衡との差uの時間微分は縦磁化の変化率と逆符号です"
+      },
+      {
+        "text": "初期値から積分",
+        "latex": "\\ln|u(t)|-\\ln|u(0)|=-t/T_1"
+      },
+      {
+        "text": "指数化",
+        "latex": "u(t)=u(0)e^{-t/T_1}"
+      },
+      {
+        "text": "元の変数に戻す",
+        "latex": "M_0-M_z(t)=(M_0-M_z(0))e^{-t/T_1}"
+      },
+      {
+        "text": "両辺から平衡値を引いて符号を反転すると、初期のずれだけが指数減衰する形になります。",
+        "latex": "M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+      },
+      {
+        "text": "90°励起なら",
+        "latex": "M_z(t)=M_0(1-e^{-t/T_1})"
+      }
+    ],
+    "diagram": [
+      "90°励起直後：縦磁化ゼロ",
+      "格子とのエネルギー交換 → 縦磁化回復",
+      "熱平衡 M₀ に漸近"
+    ],
+    "figure": {
+      "title": "縦磁化回復",
+      "x": "t/T1",
+      "y": "Mz/M0",
+      "kind": "recovery"
+    },
+    "learning": {
+      "intro": "RFで倒された磁化は時間とともに静磁場方向へ戻ります。組織によって戻る速さが違います。",
+      "goal": "T1縦緩和の基本原理を理解する",
+      "sim": 0,
+      "why": "TRによる組織コントラストを理解するため。",
+      "conditions": "単一指数緩和、一定M0、90°励起直後はMz=0。",
+      "clinical": "短TRはT1差を強調しやすいが信号回復が不十分になる。",
+      "misconception": "T1経過時に完全回復するわけではない。",
+      "quiz": {
+        "q": "T1経過後の回復率は？",
+        "a": "1−e⁻¹＝63.2%。"
+      },
+      "prerequisites": [
+        "mri-2",
+        "mri-3",
+        "mri-7"
+      ],
+      "related": [
+        "mri-10",
+        "mri-11",
+        "mri-13",
+        "mri-26",
+        "mri-29"
+      ]
+    },
+    "symbols": {
+      "M_z": "縦磁化（A/m）",
+      "M_0": "平衡磁化（A/m）",
+      "T_1": "縦緩和時間（msまたはs）",
+      "t": "経過時間（T1と同じ単位）"
+    }
+  },
+  {
+    "id": "mri-5",
+    "category": "緩和",
+    "title": "T2横緩和",
+    "formula": "Mxy(t)=Mxy(0)exp(−t/T₂)",
+    "explanation": "dMxy/dt=−Mxy/T₂ を積分。スピン間相互作用による位相コヒーレンスの減衰。",
+    "example": "TE=T₂で36.8%、2T₂で13.5%。",
+    "updated": "2026-12-09",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
+    ],
+    "steps": [
+      {
+        "text": "Bloch横緩和項",
+        "latex": "dM_{xy}/dt=-M_{xy}/T_2"
+      },
+      {
+        "text": "変数分離",
+        "latex": "dM_{xy}/M_{xy}=-dt/T_2"
+      },
+      {
+        "text": "積分",
+        "latex": "\\ln(M_{xy}(t)/M_{xy}(0))=-t/T_2"
+      },
+      {
+        "text": "指数化",
+        "latex": "M_{xy}(t)=M_{xy}(0)e^{-t/T_2}"
+      }
+    ],
+    "diagram": [
+      "励起直後：横磁化の位相が揃う",
+      "微視的相互作用 → 位相コヒーレンス低下",
+      "合成横磁化が減衰"
+    ],
+    "figure": {
+      "title": "横磁化減衰",
+      "x": "t/T2",
+      "y": "Mxy/Mxy0",
+      "kind": "decay"
+    },
+    "learning": {
+      "intro": "励起直後に揃っていたスピンの位相が乱れ、合成された横磁化が小さくなります。",
+      "goal": "T2横緩和の基本原理を理解する",
+      "sim": 1,
+      "why": "TEで変化する組織信号を理解するため。",
+      "conditions": "単一指数の横緩和モデル。静的離調による追加減衰は別扱い。",
+      "clinical": "長TEでは長T2組織が相対的に明るくなるが全体の信号は低下する。",
+      "misconception": "180°パルスで真のT2減衰が完全に回復するわけではない。",
+      "quiz": {
+        "q": "TE=T2で残る横磁化は？",
+        "a": "約36.8%。"
+      },
+      "prerequisites": [
+        "mri-3",
+        "mri-7"
+      ],
+      "related": [
+        "mri-6",
+        "mri-10",
+        "mri-17",
+        "mri-20",
+        "mri-22"
+      ]
+    },
+    "symbols": {
+      "M_{xy}": "横磁化の大きさ（A/m）",
+      "T_2": "横緩和時間（msまたはs）",
+      "t": "時間（T2と同じ単位）"
+    }
+  },
+  {
+    "id": "mri-6",
+    "category": "緩和",
+    "title": "T2*と磁場不均一",
+    "formula": "1/T₂* = 1/T₂ + 1/T₂′",
+    "explanation": "独立の指数型減衰を掛け合わせると指数の減衰率が加算される。一般の静磁場分布では単一指数とは限らない。",
+    "example": "T₂=100 ms、T₂′=100 msならT₂*=50 ms。SEで静的な位相分散は再収束可能。",
+    "updated": "2026-12-26",
+    "status": "学習履歴を基に再構成・補足",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "latex": [
+      "\\frac1{T_2^*}=\\frac1{T_2}+\\frac1{T_2'}"
+    ],
+    "steps": [
+      {
+        "text": "独立減衰の積",
+        "latex": "S=S_0e^{-t/T_2}e^{-t/T_2'}"
+      },
+      {
+        "text": "指数の加法則",
+        "latex": "S=S_0e^{-t(1/T_2+1/T_2')}"
+      },
+      {
+        "text": "T2*の定義と比較",
+        "latex": "S=S_0e^{-t/T_2^*}"
+      },
+      {
+        "text": "減衰率を比較",
+        "latex": "1/T_2^*=1/T_2+1/T_2'"
+      },
+      {
+        "text": "通分して逆数",
+        "latex": "T_2^*=\\frac{T_2T_2'}{T_2+T_2'}"
+      },
+      {
+        "title": "単一指数にならない例",
+        "text": "等しい振幅を持つ二つの周波数成分が±Δfに離調している場合、複素信号を足すと余弦になる。",
+        "latex": "S(t)=S_0e^{-t/T_2}\\frac{e^{i2\\pi\\Delta f t}+e^{-i2\\pi\\Delta f t}}{2}=S_0e^{-t/T_2}\\cos(2\\pi\\Delta f t)"
+      }
+    ],
+    "diagram": [
+      "微視的緩和：T₂",
+      "静的磁場不均一による追加位相分散：T₂′",
+      "独立な指数減衰を仮定 → T₂*"
+    ],
+    "figure": {
+      "title": "T2とT2*",
+      "x": "時間/T2",
+      "y": "相対信号",
+      "kind": "doubledecay"
+    },
+    "learning": {
+      "intro": "横磁化は組織固有の緩和に加え、磁場のむらによっても減少します。",
+      "goal": "T2*と磁場不均一の基本原理を理解する",
+      "sim": 2,
+      "why": "GREで磁場不均一の影響が大きい理由を理解するため。",
+      "conditions": "T2と追加の静的位相分散を独立な指数減衰とみなす場合。。二成分など一般の離調分布では単一指数近似は成立しないことがある。理想的な180°パルスは静的離調を再収束するが、拡散や時間変動による位相分散は完全には戻らない。",
+      "clinical": "短TEは磁化率による信号消失を抑えやすい。出血評価では逆に磁化率感度を利用する。",
+      "misconception": "T2*とT2は同じではない。",
+      "quiz": {
+        "q": "T2=80ms、T2′=80msならT2*は？",
+        "a": "40ms。"
+      },
+      "prerequisites": [
+        "mri-5"
+      ],
+      "related": [
+        "mri-10",
+        "mri-31",
+        "mri-48"
+      ]
+    },
+    "symbols": {
+      "T_2^*": "実効横緩和時間（ms）",
+      "T_2": "横緩和時間（ms）",
+      "T_2'": "追加位相分散の時定数（ms）",
+      "S_0": "初期信号（任意単位）",
+      "Δf": "各成分の中心からの離調（Hz）",
+      "t": "経過時間（s、指数内のT₂もsに統一）"
+    }
+  },
+  {
+    "id": "mri-40",
+    "category": "基礎物理",
+    "title": "磁化率と局所磁場",
+    "formula": "M=\\chi H",
+    "latex": [
+      "M=\\chi H"
+    ],
+    "explanation": "線形等方性物質で磁化Mは磁場Hに比例する。組織境界の磁化率差は局所磁場を変化させる。磁場分布は形状・方向にも依存。",
+    "example": "空気と組織の境界でEPI歪みやGRE信号低下が起こりやすい。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-26",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "外部磁場",
+      "誘導磁化",
+      "境界で局所磁場変化"
+    ],
+    "steps": [
+      {
+        "text": "弱い等方性物質の線形応答では磁化が内部磁場の強さに比例します。",
+        "latex": "M=\\chi H"
+      },
+      {
+        "text": "SI単位系で磁場の強さと磁化の寄与を足し真空の透磁率を掛けます。",
+        "latex": "B=\\mu_0(H+M)"
+      },
+      {
+        "text": "磁化を比例式で置き換え共通のHをくくると磁化率による増減が分かります。",
+        "latex": "B=\\mu_0(1+\\chi)H"
+      },
+      {
+        "title": "周波数差から局所磁場差を求める",
+        "text": "Hzで与えられた周波数差にはγ/2πを使用する。",
+        "latex": "\\Delta B=\\frac{\\Delta f}{\\gamma/(2\\pi)}"
+      },
+      {
+        "title": "単位をそろえて代入",
+        "text": "1 T = 10⁶ μT。静磁場強度は周波数差が既知なら不要。",
+        "latex": "\\frac{25}{42.58\\times10^6}\\,\\mathrm{T}=0.5871\\,\\mu\\mathrm{T}"
+      }
+    ],
+    "figure": {
+      "title": "磁化率",
+      "x": "H",
+      "y": "M",
+      "kind": "linear"
+    },
+    "learning": {
+      "intro": "物質によって磁場に対する反応が異なり、周囲の磁場にも影響します。",
+      "goal": "磁化率と局所磁場の基本原理を理解する",
+      "why": "物質境界の磁場変化を理解する",
+      "conditions": "線形等方磁化率モデル",
+      "clinical": "空気境界や金属でアーチファクト 線形等方媒質のSI体積磁化率χ=M/Hは無次元（M,HともA/m）。B=μ0(H+M)=μ0(1+χ)H。局所磁場は形状・方向にも依存。ΔB=0.5 μTならΔf=21.29 Hz、TE20/40 msで位相153.288/306.576°（正符号規約）。",
+      "misconception": "局所磁場は形状にも依存。γ≈267.5 Mrad/(s·T)とγ/2π≈42.58 MHz/Tを混同しない。",
+      "quiz": {
+        "q": "χの単位は？",
+        "a": "SIでは無次元"
+      },
+      "prerequisites": [
+        "mri-1"
+      ],
+      "middle": "線形等方性物質で磁化Mは磁場Hに比例する。組織境界の磁化率差は局所磁場を変化させる。磁場分布は形状・方向にも依存。",
+      "related": [
+        "mri-82"
+      ]
+    },
+    "symbols": {
+      "M": "磁化（A/m）",
+      "χ": "体積磁化率（無次元、ppmでも表記）",
+      "H": "磁界（A/m）",
+      "B": "磁束密度（T）",
+      "μ₀": "真空透磁率（H/m）",
+      "Δf": "周波数差（Hz）",
+      "ΔB": "局所磁束密度差（T）",
+      "γ/(2π)": "陽子の磁気回転比（Hz/T）"
+    }
+  },
+  {
+    "id": "mri-50",
+    "category": "緩和",
+    "title": "指数緩和の計算演習",
+    "formula": "e^{-t/T_2}\\bigg|_{t/T_2=0.5,1,2}=0.6065,\\ 0.3679,\\ 0.1353",
+    "latex": [
+      "e^{-t/T_2}\\bigg|_{t/T_2=0.5,1,2}=0.6065,\\ 0.3679,\\ 0.1353"
+    ],
+    "explanation": "指数減衰では時刻を緩和時間で規格化する。T1回復は初期値ゼロなら1−exp(−t/T1)。割合の違いを区別する。",
+    "example": "TE=96 ms、T2=48 msなら13.5%。TE=96 ms、T2=192 msなら60.7%。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "初期信号",
+      "指数減衰",
+      "残存率"
+    ],
+    "steps": [
+      {
+        "text": "時間をT2で割って何時定数分待ったかに直します。",
+        "latex": "u=t/T_2"
+      },
+      {
+        "text": "初期信号で割ると信号の単位が消え、無次元時間だけで残存率が決まります。",
+        "latex": "S/S_0=e^{-u}"
+      },
+      {
+        "text": "半分、一倍、二倍の時定数を負の指数に使い、待つほど残存率が下がることを比べます。",
+        "latex": "e^{-0.5}=0.6065,\\ e^{-1}=0.3679,\\ e^{-2}=0.1353"
+      }
+    ],
+    "figure": {
+      "title": "指数緩和の残存率",
+      "x": "t/T",
+      "y": "残存率",
+      "kind": "decay"
+    },
+    "learning": {
+      "intro": "緩和時間を基準に、一定時間後に残る信号を計算します。",
+      "goal": "指数緩和の計算演習の基本原理を理解する",
+      "sim": 1,
+      "why": "指数減衰を計算する",
+      "conditions": "単一指数モデル",
+      "clinical": "TE選択の目安",
+      "misconception": "T2で信号ゼロにはならない",
+      "quiz": {
+        "q": "2T2後の残存率は？",
+        "a": "13.5%"
+      },
+      "prerequisites": [
+        "mri-5"
+      ],
+      "middle": "指数減衰では時刻を緩和時間で規格化する。T1回復は初期値ゼロなら1−exp(−t/T1)。割合の違いを区別する。",
+      "related": []
+    },
+    "symbols": {
+      "t, T₂": "経過時間・横緩和時間（同一単位）",
+      "u": "時間比（無次元）",
+      "S, S₀": "信号（同一任意単位）"
+    }
+  },
+  {
+    "id": "mri-55",
+    "category": "緩和",
+    "title": "T1・T2と熱平衡の違い",
+    "formula": "\\lim_{t\\to\\infty}M_z(t)=M_0,\\quad\\lim_{t\\to\\infty}M_{xy}(t)=0",
+    "latex": [
+      "\\lim_{t\\to\\infty}M_z(t)=M_0,\\quad\\lim_{t\\to\\infty}M_{xy}(t)=0"
+    ],
+    "explanation": "T1は格子とのエネルギー交換に伴う縦磁化回復、T2は横磁化の位相コヒーレンス減衰。指数関数は有限時間で厳密に極限値に達しない。",
+    "example": "5T1で99.3%回復、5T2で0.67%残存。",
+    "source": "https://www.cis.rit.edu/htbooks/mri/",
+    "updated": "2026-12-12",
+    "status": "取得できた学習テーマを基に再構成した解説・演習（原問題の逐語再現ではない）",
+    "diagram": [
+      "縦磁化は平衡へ",
+      "横磁化はゼロへ"
+    ],
+    "steps": [
+      {
+        "text": "縦成分では平衡からの差だけが指数減衰するため最後に平衡値を足します。",
+        "latex": "M_z=M_0+(M_z(0)-M_0)e^{-t/T_1}"
+      },
+      {
+        "text": "横成分の平衡値はゼロなので初期値に減衰率を掛けます。",
+        "latex": "M_{xy}=M_{xy}(0)e^{-t/T_2}"
+      },
+      {
+        "text": "正で有限の緩和時間なら時間を延ばすと指数が負の無限大へ向かいます。",
+        "latex": "\\lim_{t\\to\\infty}e^{-t/T}=0"
+      },
+      {
+        "text": "初期条件を含む項が消え、縦は平衡値、横はゼロになります。",
+        "latex": "M_z\\to M_0,\\quad M_{xy}\\to0"
+      }
+    ],
+    "figure": {
+      "title": "熱平衡への移行",
+      "x": "時間",
+      "y": "縦・横磁化",
+      "kind": "equilibrium"
+    },
+    "learning": {
+      "intro": "縦磁化は平衡値へ戻り、横磁化はゼロへ近づきます。",
+      "goal": "T1・T2と熱平衡の違いの基本原理を理解する",
+      "sim": 0,
+      "why": "熱平衡と緩和を区別する",
+      "conditions": "一定磁場・RFなし",
+      "clinical": "TRとTEの役割を理解する",
+      "misconception": "T1とT2は同じ現象ではない",
+      "quiz": {
+        "q": "平衡横磁化は？",
+        "a": "ゼロ"
+      },
+      "prerequisites": [
+        "mri-2",
+        "mri-4",
+        "mri-5"
+      ],
+      "middle": "T1は格子とのエネルギー交換に伴う縦磁化回復、T2は横磁化の位相コヒーレンス減衰。指数関数は有限時間で厳密に極限値に達しない。",
+      "related": []
+    },
+    "symbols": {
+      "Mz, Mxy, M₀": "縦・横・平衡磁化（A/m）",
+      "t, T₁, T₂": "時間（同一単位）"
+    }
+  },
+  {
+    "id": "mri-61",
+    "category": "緩和",
+    "title": "マジックアングルの横緩和率モデル",
+    "formula": "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2",
+    "explanation": "平均0ガウス位相変動、分散が時間に比例する簡略モデル。角度依存成分が消えても等方的緩和が残る。T2が無限大になるとは限らない。",
+    "example": "角度54.74°/125.26°、0/45/90°の角度因子2/0.5/−1。T2 5/20 msでTE10 ms:13.53/60.65%、TE80 ms:0.000011/1.83%。Riso=.05 ms⁻¹、A=.0375 ms⁻¹で0°5 ms、magic20 ms。長TE・別断面・形態確認。",
+    "source": "https://mriquestions.com/magic-angle.html",
+    "updated": "2026-12-26",
+    "status": "第5日目の直接参照可能な解説から追加",
+    "latex": [
+      "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2"
+    ],
+    "steps": [
+      {
+        "text": "角度因子",
+        "latex": "D=3\\cos^2\\theta-1"
+      },
+      {
+        "text": "位相変動",
+        "latex": "\\delta\\phi=DX"
+      },
+      {
+        "text": "分散",
+        "latex": "\\mathrm{Var}(\\delta\\phi)=D^2\\mathrm{Var}(X)"
+      },
+      {
+        "text": "ガウス仮定",
+        "latex": "M_{xy}/M_{xy0}=e^{-\\mathrm{Var}(\\delta\\phi)/2}"
+      },
+      {
+        "text": "分散が時間比例",
+        "latex": "\\mathrm{Var}(X)=2At"
+      },
+      {
+        "text": "緩和率",
+        "latex": "R_{2d}=AD^2"
+      },
+      {
+        "text": "magic",
+        "latex": "T_2=1/R_{2iso}"
+      }
+    ],
+    "symbols": {
+      "θ": "線維とB0の角度",
+      "A": "角度依存緩和率係数（ms⁻¹またはs⁻¹）",
+      "R2iso": "角度非依存緩和率（Aと同じ逆時間単位）"
+    },
+    "diagram": [
+      "線維角度",
+      "位相分散",
+      "横緩和率"
+    ],
+    "figure": {
+      "title": "角度依存T2",
+      "x": "線維角度",
+      "y": "T2 (ms)",
+      "kind": "magict2"
+    },
+    "learning": {
+      "intro": "線維の角度によって横緩和時間が変化する近似モデルを学びます。",
+      "goal": "マジックアングルの横緩和率モデルの基本原理を理解する",
+      "why": "角度依存緩和を理解する",
+      "conditions": "現象論的二乗モデル。A≥0、R2iso>0の現象論モデル。角度因子とその二乗を区別する。",
+      "clinical": "腱の短TE高信号の解釈",
+      "misconception": "全組織に同じ係数は使えない",
+      "quiz": {
+        "q": "魔法角で角度依存項は？",
+        "a": "ゼロ"
+      },
+      "prerequisites": [
+        "mri-24"
+      ],
+      "middle": "平均0ガウス位相変動、分散が時間に比例する簡略モデル。角度依存成分が消えても等方的緩和が残る。T2が無限大になるとは限らない。",
+      "related": [
+        "mri-119"
+      ]
+    }
+  },
+  {
+    "id": "mri-117",
+    "category": "基礎物理",
+    "title": "ファラデーの電磁誘導の法則",
+    "aliases": [
+      "ファラデーの法則",
+      "電磁誘導",
+      "Faraday's law",
+      "Faraday law",
+      "レンツの法則",
+      "磁束",
+      "誘導起電力",
+      "電場の線積分",
+      "誘導電場",
+      "電流密度"
+    ],
+    "formula": "\\mathcal E=-\\frac{d\\Phi_B}{dt}",
+    "latex": [
+      "\\Phi_B=\\int_A\\mathbf B\\cdot d\\mathbf A",
+      "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l=-\\frac{d\\Phi_B}{dt}",
+      "|E|=\\frac r2\\left|\\frac{dB}{dt}\\right|",
+      "\\mathbf J=\\sigma\\mathbf E"
+    ],
+    "explanation": "固定閉経路を貫く磁束の時間変化が誘導起電力を生む。負号はレンツの法則を表す。起電力は単位電荷当たりの仕事であり、電場とは異なる。",
+    "steps": [
+      {
+        "text": "磁束：一様磁場と平面の面法線の角度θ",
+        "latex": "\\Phi_B=BA\\cos\\theta"
+      },
+      {
+        "text": "電荷に働く力と微小仕事",
+        "latex": "\\mathbf F=q\\mathbf E,\\quad dW=q\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "固定閉経路の単位電荷当たりの仕事",
+        "latex": "\\mathcal E=\\oint_C\\mathbf E\\cdot d\\mathbf l"
+      },
+      {
+        "text": "ファラデーの法則",
+        "latex": "\\mathcal E=-d\\Phi_B/dt"
+      },
+      {
+        "text": "垂直な一様磁場と固定円形経路",
+        "latex": "\\Phi_B=\\pi r^2 B"
+      },
+      {
+        "text": "円対称で接線方向の電場が一定",
+        "latex": "\\oint_C E\\,dl=2\\pi rE"
+      },
+      {
+        "text": "誘導電場は円周に沿って一定と仮定し、負号は磁束変化を妨げる向きです。",
+        "latex": "2\\pi rE=-\\pi r^2 dB/dt",
+        "title": "一様な磁束密度の時間変化に円の面積を掛けます"
+      },
+      {
+        "text": "両辺を2πrで割り絶対値を取る",
+        "latex": "|E|=(r/2)|dB/dt|"
+      },
+      {
+        "text": "等方的オーム性導体の電流密度",
+        "latex": "\\mathbf J=\\sigma\\mathbf E"
+      }
+    ],
+    "symbols": {
+      "ℰ": "誘導起電力 V",
+      "ΦB": "磁束 Wb",
+      "B": "磁束密度 T",
+      "E": "電場 V/m",
+      "r": "半径 m",
+      "A": "面積 m²",
+      "θ": "面法線との角度 rad",
+      "q": "電荷 C",
+      "W": "仕事 J",
+      "dl": "微小変位 m",
+      "J": "電流密度 A/m²",
+      "σ": "電気伝導率 S/m",
+      "t": "時間 s"
+    },
+    "example": "半径0.1 m、垂直な一様磁場の変化率30 T/sなら電場1.5 V/m、起電力の大きさ0.942 V。σ=0.2 S/mの仮想等方導体では電流密度0.3 A/m²。人体の実測値ではない。 半径0.1 m、0.01 Tを0.5 msで変化させる一様磁場モデル：面積0.031416 m²、変化率20 T/s、起電力0.62832 V、円周電場1 V/m。半径2倍で起電力4倍、電場2倍。",
+    "diagram": [
+      "磁場の時間変化→磁束変化→誘導起電力",
+      "円の面積πr²→磁束",
+      "円周2πr→接線電場の線積分",
+      "誘導電場→電流密度→神経刺激や発熱"
+    ],
+    "source": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law; https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields; https://www.fda.gov/radiation-emitting-products/mri-magnetic-resonance-imaging/benefits-and-risks",
+    "updated": "2026-12-24",
+    "status": "新規",
+    "learning": {
+      "intro": "磁場の変化は電場を生じさせる。",
+      "goal": "磁束・起電力・電場を区別し円形経路の式を導出する",
+      "why": "PNSとRF熱傷の物理的背景を理解する",
+      "conditions": "固定経路。円形の式は垂直な一様磁場と円対称な接線電場に限定。実際の人体や傾斜磁場分布、PNS閾値の予測には使えない。移動経路では運動起電力も考慮する。",
+      "clinical": "PNSは傾斜磁場変化、RF熱傷はRF電磁場との結合などが原因。全身SARだけで局所熱傷は予測できない。",
+      "misconception": "起電力の単位はV、電場はV/m、電流密度はA/m²。負号は磁束変化を妨げる向きを表す。",
+      "middle": "線積分は経路に沿う電場成分の積算。円周と面積の比からr/2が得られる。",
+      "quiz": {
+        "q": "半径0.1 m、磁場変化率30 T/sの理想円形モデルの電場は？",
+        "a": "1.5 V/m"
+      },
+      "related": [
+        "mri-37",
+        "mri-112"
+      ],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-144",
+    "title": "静磁場と磁気モーメント",
+    "category": "基礎物理",
+    "formula": "U=-\\boldsymbol\\mu\\cdot\\mathbf B",
+    "latex": [
+      "U=-\\boldsymbol\\mu\\cdot\\mathbf B",
+      "U=-\\mu B_0\\cos\\theta"
+    ],
+    "explanation": "磁場に沿った成分が大きいほど磁気エネルギーは低くなります。多数の陽子では二つのエネルギー状態の占有数にわずかな差が生じます。",
+    "example": "静磁場で熱平衡磁化が生まれる出発点です。",
+    "worked": [
+      "\\theta=60^\\circ\\Rightarrow U=-\\mu B_0/2"
+    ],
+    "steps": [
+      {
+        "title": "磁場に沿う成分を余弦で求める",
+        "text": "陽子の持つ固有の角運動量がスピンで、磁石としての向きと強さが磁気モーメントです。",
+        "latex": "\\mu_z=\\mu\\cos\\theta"
+      },
+      {
+        "title": "内積は磁場方向への投影と磁場の大きさの積なので、先頭の負号によって平行時に最低です",
+        "text": "内積は磁場方向への投影と磁場の大きさの積なので、先頭の負号によって平行時に最低です。",
+        "latex": "U=-\\mu B_0\\cos\\theta"
+      }
+    ],
+    "learning": {
+      "intro": "原子核が磁場とどう関わるかを小さな矢印で表します。",
+      "terms": "陽子の持つ固有の角運動量がスピンで、磁石としての向きと強さが磁気モーメントです。",
+      "cause": "磁場に沿った成分が大きいほど磁気エネルギーは低くなります。多数の陽子では二つのエネルギー状態の占有数にわずかな差が生じます。",
+      "why": "静磁場で熱平衡磁化が生まれる出発点です。",
+      "goal": "磁場に沿う成分を余弦で求める",
+      "related": [
+        "mri-130",
+        "mri-131",
+        "mri-2"
+      ],
+      "conditions": "古典的ベクトル模型。一様な静磁場を正のz方向に置く。"
+    },
+    "symbols": {
+      "μ": "磁気モーメント（J/T）",
+      "B, B₀": "磁場と静磁場強度（T）",
+      "θ": "なす角（rad）",
+      "U": "エネルギー（J）",
+      "τ": "トルク（N m）"
+    },
+    "updated": "2026-12-25",
+    "source": "外部資料との照合は未実施です。",
+    "status": "文献照合前"
+  },
+  {
+    "id": "mri-145",
+    "title": "トルクと歳差運動",
+    "category": "基礎物理",
+    "formula": "\\boldsymbol\\tau=\\boldsymbol\\mu\\times\\mathbf B",
+    "latex": [
+      "\\boldsymbol\\tau=\\boldsymbol\\mu\\times\\mathbf B",
+      "\\tau_y=-\\mu_x B_0"
+    ],
+    "explanation": "横向きの変化は矢印の長さを保ちます。回転軸に平行なら変化はありません。",
+    "example": "横磁化の回転が受信コイルに周期的な信号を生みます。",
+    "worked": [
+      "\\sin 90^\\circ=1"
+    ],
+    "steps": [
+      {
+        "title": "外積を右手系で読む",
+        "text": "角運動量を変える働きがトルクです。",
+        "latex": "\\hat x\\times\\hat z=-\\hat y"
+      },
+      {
+        "title": "正のz方向の磁場と正のx成分を選ぶと、外積の順序から負のyを向きます",
+        "text": "正のz方向の磁場と正のx成分を選ぶと、外積の順序から負のyを向きます。",
+        "latex": "\\tau_y=-\\mu_x B_0"
+      }
+    ],
+    "learning": {
+      "intro": "磁場に傾いた矢印は軸の周りを巡ります。",
+      "terms": "角運動量を変える働きがトルクです。",
+      "cause": "横向きの変化は矢印の長さを保ちます。回転軸に平行なら変化はありません。",
+      "why": "横磁化の回転が受信コイルに周期的な信号を生みます。",
+      "goal": "外積を右手系で読む",
+      "related": [
+        "mri-144",
+        "mri-132",
+        "mri-1"
+      ],
+      "conditions": "古典的ベクトル模型。一様な静磁場を正のz方向に置く。"
+    },
+    "symbols": {
+      "μ": "磁気モーメント（J/T）",
+      "B, B₀": "磁場と静磁場強度（T）",
+      "θ": "なす角（rad）",
+      "U": "エネルギー（J）",
+      "τ": "トルク（N m）"
+    },
+    "updated": "2026-12-25",
+    "source": "外部資料との照合は未実施です。",
+    "status": "文献照合前",
+    "visual": "orbit"
+  },
+  {
+    "id": "mri-146",
+    "title": "Bloch方程式",
+    "category": "基礎物理",
+    "formula": "\\dot{\\mathbf M}=\\gamma\\mathbf M\\times\\mathbf B+\\mathbf R",
+    "latex": [
+      "\\dot{\\mathbf M}=\\gamma\\mathbf M\\times\\mathbf B+\\mathbf R",
+      "\\mathbf R=\\begin{pmatrix}-M_x/T_2\\\\-M_y/T_2\\\\(M_0-M_z)/T_1\\end{pmatrix}",
+      "\\dot D=-D/T_1"
+    ],
+    "explanation": "磁場による回転に、縦成分が平衡から離れた分を戻す作用と、横成分の位相のばらつきによる減衰を加えます。",
+    "example": "飽和直後に縦磁化がゼロなら、T1後に約63%戻ります。繰り返し時間による信号差の理由です。",
+    "worked": [
+      "M_z(T_1)/M_0=1-e^{-1}\\approx0.632"
+    ],
+    "steps": [
+      {
+        "title": "静磁場だけなら外積の縦成分はゼロ",
+        "text": "磁化は単位体積あたりの磁気モーメントです。磁場に平行な成分が縦、垂直な成分が横です。",
+        "latex": "\\dot M_z=(M_0-M_z)/T_1"
+      },
+      {
+        "title": "Dを縦磁化から一定の平衡値を引いた差とすると微分は同じです",
+        "text": "Dを縦磁化から一定の平衡値を引いた差とすると微分は同じです。差の大きさに比例した速度でゼロへ戻ります。",
+        "latex": "\\dot D=-D/T_1"
+      },
+      {
+        "title": "縦磁化の回復解",
+        "text": "D=M_z−M_0 と置き、初期値D(0)を用いて変数分離する。D=0は定常解。",
+        "latex": "D(t)=D(0)e^{-t/T_1},\\quad M_z(t)=M_0+[M_z(0)-M_0]e^{-t/T_1}"
+      }
+    ],
+    "learning": {
+      "intro": "磁化が回る運動と平衡に戻る変化を一緒に追います。",
+      "terms": "磁化は単位体積あたりの磁気モーメントです。磁場に平行な成分が縦、垂直な成分が横です。",
+      "cause": "磁場による回転に、縦成分が平衡から離れた分を戻す作用と、横成分の位相のばらつきによる減衰を加えます。",
+      "why": "飽和直後に縦磁化がゼロなら、T1後に約63%戻ります。繰り返し時間による信号差の理由です。",
+      "goal": "静磁場だけなら外積の縦成分はゼロ",
+      "related": [
+        "mri-4",
+        "mri-5",
+        "mri-128",
+        "mri-145"
+      ],
+      "conditions": "古典的ベクトル模型。一様な静磁場を正のz方向に置く。"
+    },
+    "symbols": {
+      "M, M₀, D": "磁化、平衡値、縦成分の平衡からの差（A/m）",
+      "R": "緩和による変化率（A/m/s）",
+      "T₁, T₂": "縦・横緩和時間（s）",
+      "γ": "磁気回転比（rad/s/T）",
+      "B": "磁場（T）"
+    },
+    "updated": "2026-12-25",
+    "source": "外部資料との照合は未実施です。",
+    "status": "文献照合前"
+  }
+]
