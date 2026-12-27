@@ -1,0 +1,1167 @@
+[
+  {
+    "id": "mri-84",
+    "category": "腹部",
+    "title": "EOB造影MRI・肝細胞相とSPIO",
+    "explanation": "EOBはOATP1B1/1B3を介して肝細胞に取り込まれ、MRP2を介して胆汁へ排泄される。SPIOは主にクッパー細胞に貪食されT2/T2*を短縮する。EOBはT1短縮を利用し、動脈相、門脈相、移行相、通常約20分の肝細胞相を評価する。典型的多血性HCCは動脈相高信号、肝細胞相低信号だが例外がある。 HCCは肝細胞由来であり、低信号は主にOATP発現低下による取り込み低下を反映する。動脈相20–35秒、門脈相60–70秒、移行相2–5分、肝細胞相約20分は目安で、循環・肝機能・撮像法に依存する。SPIOでは正常肝実質が低信号化し、取り込みの少ない病変は相対的高信号となる。 プリモビストはガドキセト酸ナトリウムの商品名。通常成人0.1 mL/kg（0.025 mmol/kg）、濃度0.25 mmol/mL。線状型造影剤であり腎機能・過敏症等の電子添文確認が必要。",
+    "formula": "R1=R1,0+r1 C",
+    "latex": [
+      "1/T_1=1/T_{1,0}+r_1 C"
+    ],
+    "steps": [
+      {
+        "text": "縦緩和率の定義",
+        "latex": "R_1=1/T_1"
+      },
+      {
+        "text": "濃度項の次元",
+        "latex": "[r_1 C]=(\\mathrm{L/mmol/s})(\\mathrm{mmol/L})=\\mathrm{s^{-1}}"
+      },
+      {
+        "text": "T1を求める",
+        "latex": "T_1=(1/T_{1,0}+r_1C)^{-1}"
+      }
+    ],
+    "symbols": {
+      "T1": "縦緩和時間（s）",
+      "R1": "縦緩和率（s⁻¹）",
+      "r1": "縦緩和能（L/mmol/s）",
+      "C": "造影剤濃度（mmol/L）"
+    },
+    "diagram": [
+      "血液→OATP→肝細胞→MRP2→胆汁",
+      "SPIO：血液→クッパー細胞→T2/T2*短縮",
+      "EOB：動脈相→門脈相→移行相→肝細胞相"
+    ],
+    "example": "仮定T1,0=0.8 s、r1=6、C=0.3ならT1=0.328 s。",
+    "source": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/; https://doi.org/10.1148/radiol.10091314; https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/7290415G1020_1?user=1",
+    "updated": "2026-12-24",
+    "status": "新規",
+    "learning": {
+      "intro": "EOBはOATP1B1/1B3を介して肝細胞に取り込まれ、MRP2を介して胆汁へ排泄される。SPIOは主にクッパー細胞に貪食されT2/T2*を短縮する。EOBはT1短縮を利用し、動脈相、門脈相、移行相、通常約20分の肝細胞相を評価する。典型的多血性HCCは動脈相高信号、肝細胞相低信号だが例外がある。 HCCは肝細胞由来であり、低信号は主にOATP発現低下による取り込み低下を反映する。動脈相20–35秒、門脈相60–70秒、移行相2–5分、肝細胞相約20分は目安で、循環・肝機能・撮像法に依存する。SPIOでは正常肝実質が低信号化し、取り込みの少ない病変は相対的高信号となる。",
+      "goal": "EOB造影MRI・肝細胞相とSPIOの原理と臨床上の注意を説明する",
+      "why": "3D T1強調GRE脂肪抑制でダイナミック撮像。移行相の相対低信号を真のウォッシュアウトと混同しない。",
+      "middle": "EOBはOATP1B1/1B3を介して肝細胞に取り込まれ、MRP2を介して胆汁へ排泄される。SPIOは主にクッパー細胞に貪食されT2/T2*を短縮する。EOBはT1短縮を利用し、動脈相、門脈相、移行相、通常約20分の肝細胞相を評価する。典型的多血性HCCは動脈相高信号、肝細胞相低信号だが例外がある。 HCCは肝細胞由来であり、低信号は主にOATP発現低下による取り込み低下を反映する。動脈相20–35秒、門脈相60–70秒、移行相2–5分、肝細胞相約20分は目安で、循環・肝機能・撮像法に依存する。SPIOでは正常肝実質が低信号化し、取り込みの少ない病変は相対的高信号となる。",
+      "conditions": "緩和能は磁場・環境に依存。肝機能低下では遅延撮像が必要なことがある。肝細胞相低信号のみで悪性を確定しない。",
+      "clinical": "3D T1強調GRE脂肪抑制でダイナミック撮像。移行相の相対低信号を真のウォッシュアウトと混同しない。 GEの代表例はLAVA/LAVA-Flex。動脈相の呼吸性体動に注意。 肝細胞相では典型的にHCC・転移・血管腫は低信号、FNHは等〜高信号。OATP発現が保たれるHCCは例外。TSM（一過性の強い体動）は動脈相の呼吸性アーチファクトの原因となり得る。肝機能低下では肝実質造影が低下し得る。",
+      "misconception": "緩和能は磁場・環境に依存。肝機能低下では遅延撮像が必要なことがある。肝細胞相低信号のみで悪性を確定しない。",
+      "quiz": {
+        "q": "EOBとSPIOの主な取り込み細胞は？",
+        "a": "肝細胞とクッパー細胞。"
+      },
+      "related": [
+        "mri-4",
+        "mri-11",
+        "mri-20",
+        "mri-87",
+        "mri-88"
+      ],
+      "prerequisites": [
+        "mri-4",
+        "mri-11",
+        "mri-20"
+      ]
+    },
+    "aliases": [
+      "プリモビスト",
+      "EOB・プリモビスト",
+      "ガドキセト酸ナトリウム",
+      "Primovist"
+    ]
+  },
+  {
+    "id": "mri-88",
+    "category": "腹部",
+    "title": "MRCP・ボースデル・消化管陰性造影",
+    "explanation": "ボースデルの有効成分は塩化マンガン四水和物。常磁性マンガンによるT2短縮で胃・十二指腸液の信号を抑える。MRCP自体は長TEのHeavy T2強調で胆汁・膵液を描出する。2D thick slabは迅速、3D薄層はMPR/MIPに有用。",
+    "formula": "R_2=1/T_2=R_{2,0}+r_2 C",
+    "latex": [
+      "R_2=1/T_2=R_{2,0}+r_2 C",
+      "S/S_0=e^{-TE/T_2}",
+      "I_{\\mathrm{MIP}}(x,y)=\\max_z I(x,y,z)"
+    ],
+    "steps": [
+      {
+        "text": "横緩和率の逆数からT2を求める",
+        "latex": "T_2=(R_{2,0}+r_2C)^{-1}"
+      },
+      {
+        "text": "横緩和方程式",
+        "latex": "dM_{xy}/dt=-M_{xy}/T_2"
+      },
+      {
+        "text": "積分して指数減衰を得る",
+        "latex": "M_{xy}(t)/M_{xy}(0)=e^{-t/T_2}"
+      }
+    ],
+    "symbols": {
+      "T2": "横緩和時間（s）",
+      "R2": "横緩和率（s⁻¹）",
+      "r2": "横緩和能（L/(mmol·s)）",
+      "C": "濃度（mmol/L）",
+      "TE": "エコー時間（s）",
+      "S/S0": "相対信号（無次元）",
+      "I": "画像信号（任意単位）",
+      "x,y,z": "空間座標（mm）"
+    },
+    "diagram": [
+      "服用前：胃液高信号＋胆汁高信号→重なり",
+      "服用後：胃液T2短縮→低信号、胆汁高信号を保持",
+      "MIP：胆汁90・結石20・胆汁100→最大100、結石が隠れる"
+    ],
+    "example": "TE=600 ms、胆汁T2=1200 msなら60.65%、肝T2=60 msなら0.00454%。",
+    "source": "https://www.pmda.go.jp/PmdaSearch/iyakuSearch/; https://doi.org/10.1007/s13244-011-0129-9",
+    "updated": "2026-12-14",
+    "status": "新規",
+    "learning": {
+      "intro": "ボースデルの有効成分は塩化マンガン四水和物。常磁性マンガンによるT2短縮で胃・十二指腸液の信号を抑える。MRCP自体は長TEのHeavy T2強調で胆汁・膵液を描出する。2D thick slabは迅速、3D薄層はMPR/MIPに有用。",
+      "goal": "MRCP・ボースデル・消化管陰性造影を説明できる",
+      "why": "結石は低信号充填欠損。MIPだけでなく薄層元画像を確認。",
+      "middle": "ボースデルの有効成分は塩化マンガン四水和物。常磁性マンガンによるT2短縮で胃・十二指腸液の信号を抑える。MRCP自体は長TEのHeavy T2強調で胆汁・膵液を描出する。2D thick slabは迅速、3D薄層はMPR/MIPに有用。",
+      "conditions": "単純指数減衰、同一初期磁化を仮定。FSEでは刺激エコー等も影響。",
+      "clinical": "結石は低信号充填欠損。MIPだけでなく薄層元画像を確認。",
+      "misconception": "ボースデルは鉄製剤ではない。MRCPに必須ではない。",
+      "quiz": {
+        "q": "MIPで低信号結石が隠れる理由は？",
+        "a": "投影方向の最大信号が採用されるため。"
+      },
+      "related": [
+        "mri-87",
+        "mri-12",
+        "mri-39"
+      ],
+      "prerequisites": [
+        "mri-4",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-89",
+    "category": "心臓",
+    "title": "ガドリニウム遅延造影・LGE・PSIR",
+    "explanation": "慢性梗塞では線維化により細胞外容積が増え、細胞外液性Gdの分布と遅延洗い出しによりT1が短縮する。正常心筋をIRで抑制し病変を描出する。PSIRは参照位相を補正して励起前縦磁化の符号を保持する。",
+    "formula": "M_z/M_0=1-2e^{-TI/T_1}",
+    "latex": [
+      "M_z/M_0=1-2e^{-TI/T_1}",
+      "TI_{null}=T_1\\ln2",
+      "M_{zp}/M_0=1-2^{1-T_{1n}/T_{1p}}",
+      "S_{PSIR}=\\operatorname{Re}(Se^{-i\\phi_{ref}})"
+    ],
+    "steps": [
+      {
+        "text": "縦緩和方程式",
+        "latex": "dM_z/dt=(M_0-M_z)/T_1"
+      },
+      {
+        "text": "完全反転の初期条件",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "解",
+        "latex": "M_z=M_0(1-2e^{-t/T_1})"
+      },
+      {
+        "text": "正常心筋の信号をゼロにする",
+        "latex": "e^{-TI/T_{1n}}=1/2"
+      },
+      {
+        "text": "正常組織のゼロ点でのTIを病変の回復式に使い、自然対数の指数を底2のべきに変えます。",
+        "latex": "M_{zp}/M_0=1-2^{1-T_{1n}/T_{1p}}"
+      },
+      {
+        "text": "背景位相を除去（正規化信号）",
+        "latex": "\\operatorname{Re}(M_ze^{i\\phi_{ref}}e^{-i\\phi_{ref}})=M_z"
+      }
+    ],
+    "symbols": {
+      "M_z": "縦磁化（A/m）",
+      "M_0": "平衡磁化（A/m）",
+      "TI": "反転時間（msまたはs）",
+      "T1n": "正常心筋T1（TIと同じ単位）",
+      "T1p": "病変心筋T1（同単位）",
+      "S": "複素信号（任意単位）",
+      "phi_ref": "参照位相（rad）",
+      "i": "虚数単位（無次元）"
+    },
+    "diagram": [
+      "180°反転→短T1病変が先に回復→正常心筋null→病変高信号",
+      "正負縦磁化→同一RF励起→横磁化位相差180°",
+      "Magnitude：絶対値、PSIR：符号保持"
+    ],
+    "example": "正常T1=600 ms、梗塞T1=300 ms、TI=415.89 ms、病変残存縦磁化50%。",
+    "source": "https://doi.org/10.1002/mrm.10051; https://doi.org/10.1161/01.CIR.100.19.1992; https://doi.org/10.1186/s12968-020-00607-1",
+    "updated": "2026-12-14",
+    "status": "新規",
+    "learning": {
+      "intro": "慢性梗塞では線維化により細胞外容積が増え、細胞外液性Gdの分布と遅延洗い出しによりT1が短縮する。正常心筋をIRで抑制し病変を描出する。PSIRは参照位相を補正して励起前縦磁化の符号を保持する。",
+      "goal": "ガドリニウム遅延造影・LGE・PSIRを説明できる",
+      "why": "通常造影後約10–20分、TI scout等で正常心筋を抑制。虚血性LGEは冠動脈領域の心内膜下から貫壁性。",
+      "middle": "慢性梗塞では線維化により細胞外容積が増え、細胞外液性Gdの分布と遅延洗い出しによりT1が短縮する。正常心筋をIRで抑制し病変を描出する。PSIRは参照位相を補正して励起前縦磁化の符号を保持する。",
+      "conditions": "完全反転、十分な反転前回復、位相参照が適切という近似。実際は心拍・読み出し・造影後時間に依存。",
+      "clinical": "通常造影後約10–20分、TI scout等で正常心筋を抑制。虚血性LGEは冠動脈領域の心内膜下から貫壁性。",
+      "misconception": "PSIRは縦磁化を直接検出するのではなく横磁化由来の複素信号を利用する。",
+      "quiz": {
+        "q": "正常心筋T1が600 msなら理想null TIは？",
+        "a": "約416 ms。"
+      },
+      "related": [
+        "mri-87",
+        "mri-13",
+        "mri-51",
+        "mri-11"
+      ],
+      "prerequisites": [
+        "mri-4",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-90",
+    "category": "乳房",
+    "title": "乳房DCE・TIC・Toftsモデル",
+    "explanation": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+    "formula": "\\frac{dC_t}{dt}=K^{trans}C_p-k_{ep}C_t",
+    "latex": [
+      "\\frac{dC_t}{dt}=K^{trans}C_p-k_{ep}C_t",
+      "k_{ep}=K^{trans}/v_e",
+      "C_t(t)=K^{trans}\\int_0^t C_p(u)e^{-k_{ep}(t-u)}du"
+    ],
+    "steps": [
+      {
+        "text": "積分因子を掛ける",
+        "latex": "\\frac{d}{dt}(e^{k_{ep}t}C_t)=K^{trans}e^{k_{ep}t}C_p"
+      },
+      {
+        "text": "初期濃度ゼロで積分",
+        "latex": "e^{k_{ep}t}C_t=K^{trans}\\int_0^t e^{k_{ep}u}C_p(u)du"
+      },
+      {
+        "text": "積分変数uに対してtは定数",
+        "latex": "C_t=K^{trans}\\int_0^t C_p(u)e^{-k_{ep}(t-u)}du"
+      }
+    ],
+    "symbols": {
+      "Ct": "組織濃度 mmol/L",
+      "Cp": "血漿濃度 mmol/L",
+      "Ktrans": "移行定数 min⁻¹",
+      "kep": "逆移行定数 min⁻¹",
+      "ve": "血管外細胞外容積分率 無次元",
+      "t": "時間 min",
+      "u": "積分変数 min"
+    },
+    "diagram": [
+      "血漿→細胞外液：Ktrans",
+      "細胞外液→血漿：kep",
+      "造影前→早期→遅延相：TIC"
+    ],
+    "example": "信号100→250→175なら早期増強150%、ピーク比低下30%。",
+    "source": "https://doi.org/10.1148/radiology.211.1.r99ap38101; https://pubmed.ncbi.nlm.nih.gov/10508281/",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+      "goal": "乳房DCE・TIC・Toftsモデルを説明できる",
+      "why": "脂肪抑制3D T1 GRE、差分、DWIを併用。体動による差分偽像に注意。",
+      "middle": "血管透過性と細胞外液への造影剤移行を評価する。TICは持続上昇、プラトー、洗い出しに分類されるが単独で良悪性を確定できない。",
+      "conditions": "標準Toftsは血漿容積項を省略し初期濃度ゼロ。信号と濃度は非線形。",
+      "clinical": "脂肪抑制3D T1 GRE、差分、DWIを併用。体動による差分偽像に注意。",
+      "misconception": "造影剤は癌細胞に選択的に取り込まれるわけではない。",
+      "quiz": {
+        "q": "積分の外の指数を中へ移せる理由は？",
+        "a": "積分変数uに対しtが定数だから。"
+      },
+      "related": [
+        "mri-87",
+        "mri-11",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-11"
+      ]
+    }
+  },
+  {
+    "id": "mri-91",
+    "category": "心臓",
+    "title": "心臓Cine・駆出率と時間分解能",
+    "explanation": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+    "formula": "SV=EDV-ESV",
+    "latex": [
+      "SV=EDV-ESV",
+      "EF=100\\frac{SV}{EDV}",
+      "CO=SV\\cdot HR",
+      "T_{acq}\\approx TR\\cdot VPS"
+    ],
+    "steps": [
+      {
+        "text": "拡張末期から収縮末期を引く",
+        "latex": "SV=150-60=90"
+      },
+      {
+        "text": "駆出率",
+        "latex": "EF=100\\times90/150=60"
+      },
+      {
+        "text": "心拍出量",
+        "latex": "CO=90\\times75/1000=6.75"
+      }
+    ],
+    "symbols": {
+      "SV": "一回拍出量 mL",
+      "EDV": "拡張末期容積 mL",
+      "ESV": "収縮末期容積 mL",
+      "EF": "駆出率 %",
+      "CO": "心拍出量 L/min（換算後）",
+      "HR": "心拍数 min⁻¹",
+      "TR": "繰返し時間 ms",
+      "VPS": "セグメント当たりビュー数",
+      "Tacq": "収集時間窓 ms"
+    },
+    "diagram": [
+      "R波→拡張末期→収縮末期→次のR波",
+      "EDV最大→ESV最小"
+    ],
+    "example": "HR75、RR800 ms、20再構成相なら相間隔40 ms。TR3 ms、VPS8なら収集窓24 ms。",
+    "source": "https://doi.org/10.1186/s12968-020-00607-1; https://doi.org/10.1186/s12968-020-00610-6",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+      "goal": "心臓Cine・駆出率と時間分解能を説明できる",
+      "why": "短軸Cineで心室容積、壁運動を評価。",
+      "middle": "bSSFP（FIESTA等）で心周期を描出し心室容積を評価する。",
+      "conditions": "単純なセグメント収集近似。再構成相間隔と実効時間分解能は別。",
+      "clinical": "短軸Cineで心室容積、壁運動を評価。",
+      "misconception": "相数を増やすだけで実効時間分解能が向上するとは限らない。",
+      "quiz": {
+        "q": "EDV150、ESV60のEFは？",
+        "a": "60%。"
+      },
+      "related": [
+        "mri-64",
+        "mri-76",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-64",
+        "mri-76"
+      ]
+    }
+  },
+  {
+    "id": "mri-92",
+    "category": "骨盤",
+    "title": "前立腺MRI・PI-RADSとEPI歪み",
+    "explanation": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+    "formula": "ADC=-\\ln(S_b/S_0)/b",
+    "latex": [
+      "ADC=-\\ln(S_b/S_0)/b",
+      "|\\Delta y|=|\\Delta f|\\,ESP\\,FOV_y/R"
+    ],
+    "steps": [
+      {
+        "text": "隣接kyライン位相差",
+        "latex": "\\Delta\\phi=2\\pi\\Delta f\\,ESP"
+      },
+      {
+        "text": "画素ずれの大きさ",
+        "latex": "|\\Delta p|=|\\Delta f|\\,ESP\\,N_y/R"
+      },
+      {
+        "text": "画素寸法を掛ける",
+        "latex": "|\\Delta y|=|\\Delta p|FOV_y/N_y"
+      }
+    ],
+    "symbols": {
+      "ADC": "mm²/s",
+      "b": "s/mm²",
+      "Sb": "拡散強調信号",
+      "S0": "b=0信号",
+      "Deltaf": "周波数ずれ Hz",
+      "ESP": "実収集エコー間隔 s",
+      "Ny": "位相方向行列数",
+      "R": "加速率 無次元",
+      "FOVy": "位相FOV mm",
+      "Deltay": "位置ずれ mm",
+      "Deltap": "画素ずれ pixel",
+      "Deltaphi": "位相差 rad"
+    },
+    "diagram": [
+      "直腸ガス→局所B0変化→EPI位相誤差→前立腺変形"
+    ],
+    "example": "100 Hz、ESP0.8 ms、FOV256 mm、R2なら10.24 mm。",
+    "source": "https://doi.org/10.1016/j.eururo.2019.02.033; https://mriquestions.com/epi-distortion.html",
+    "updated": "2026-12-15",
+    "status": "新規",
+    "learning": {
+      "intro": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+      "goal": "前立腺MRI・PI-RADSとEPI歪みを説明できる",
+      "why": "シム、短ESP、PI、縮小FOV。T1は出血確認、DCEはPZで補助的。",
+      "middle": "辺縁域PZではDWI、移行域TZではT2強調像が主評価。直腸ガスによる磁化率差はEPI歪みを生じる。",
+      "conditions": "実ESPを使用。実効ESPならRで再除算しない。",
+      "clinical": "シム、短ESP、PI、縮小FOV。T1は出血確認、DCEはPZで補助的。",
+      "misconception": "TE短縮だけで幾何学的歪みが減るとは限らない。",
+      "quiz": {
+        "q": "PZの主評価は？",
+        "a": "DWI/ADC。"
+      },
+      "related": [
+        "mri-20",
+        "mri-23",
+        "mri-58"
+      ],
+      "prerequisites": [
+        "mri-20",
+        "mri-23"
+      ]
+    }
+  },
+  {
+    "id": "mri-95",
+    "category": "骨盤",
+    "title": "婦人科MRI・子宮筋腫と腺筋症",
+    "explanation": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+    "formula": "S=S_0e^{-TE/T_2}",
+    "latex": [
+      "S=S_0e^{-TE/T_2}",
+      "TE_{opt}=\\frac{\\ln(T_{2b}/T_{2a})}{1/T_{2a}-1/T_{2b}}"
+    ],
+    "steps": [
+      {
+        "text": "信号差",
+        "latex": "C=e^{-TE/T_{2b}}-e^{-TE/T_{2a}}"
+      },
+      {
+        "text": "微分ゼロ",
+        "latex": "\\frac{e^{-TE/T_{2a}}}{T_{2a}}=\\frac{e^{-TE/T_{2b}}}{T_{2b}}"
+      },
+      {
+        "text": "緩和時間の対数の差は比の対数です。",
+        "latex": "TE(1/T_{2a}-1/T_{2b})=\\ln(T_{2b}/T_{2a})",
+        "title": "正の両辺の対数を取り、指数から降りたTEを左に集めます"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2a": "短いT2 ms",
+      "T2b": "長いT2 ms",
+      "C": "正規化信号差"
+    },
+    "diagram": [
+      "内膜高→JZ低→外筋層中間",
+      "T1高信号→脂肪抑制T1で血液と脂肪を鑑別"
+    ],
+    "example": "T2 40/150 ms、TE100 msで8.21%/51.34%、理想最適TE72.1 ms。 S0=100、雑音SD4、内膜T2=150 ms、接合帯40 ms。TE60:67.03/22.31、CNR11.18。TE120:44.93/4.98、CNR9.99。最適TE=40×150/(150−40)×ln(150/40)=72.10 ms（mri-57参照）。",
+    "source": "https://doi.org/10.1007/s00330-017-5157-5; https://doi.org/10.1007/s13244-017-0576-z; https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/",
+    "updated": "2026-12-24",
+    "status": "新規",
+    "learning": {
+      "intro": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+      "goal": "婦人科MRI・子宮筋腫と腺筋症を説明できる",
+      "why": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。",
+      "middle": "T2で内膜高信号、junctional zone低信号、外側筋層中間信号。筋腫は典型的にT2低信号、腺筋症は不整なJZ肥厚や小嚢胞。",
+      "conditions": "等しい初期信号、一定雑音、単純T2減衰。",
+      "clinical": "JZ厚12 mm以上は示唆所見だが単独診断不可。内膜症性嚢胞はT1高・T2 shading。 腺筋症は内膜腺と間質が筋層内に存在し、境界不明瞭な接合帯肥厚や小嚢胞を示す。筋腫は平滑筋由来の良性腫瘍で典型的に境界明瞭な結節。接合帯は内側筋層。矢状断T2で内膜・筋層・接合帯、体部長軸に直交する斜位横断で病変分布、T1脂肪抑制で出血成分を評価。 JZは内膜に接する内側筋層であり、筋層深部ではない。腺筋症は内膜腺・間質の筋層内存在、筋腫は平滑筋由来の良性腫瘍。出血性小病変はT1脂肪抑制で評価し、メトヘモグロビンによるT1短縮を利用する。T2*は磁化率評価に有用だが代替ではない。子宮体部長軸に垂直な斜位横断を併用。T2 FSEで層構造と小嚢胞を評価する。",
+      "misconception": "STIRは脂肪特異的ではなく短T1出血も抑制し得る。",
+      "quiz": {
+        "q": "脂肪と出血を鑑別する撮像は？",
+        "a": "脂肪抑制T1（CHESSまたはDixon等）。"
+      },
+      "related": [
+        "mri-25",
+        "mri-57",
+        "mri-13"
+      ],
+      "prerequisites": [
+        "mri-25",
+        "mri-57"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "子宮内膜、接合帯（内側筋層）、外側筋層、子宮頸部。",
+      "planning": "子宮長軸に沿う矢状断と体部長軸に直交する斜位横断。",
+      "protocol": "T2 FSE、T1脂肪抑制またはDixon水画像。施設条件に応じ追加撮像。",
+      "findings": "内膜T2高、接合帯低、外側筋層中間。腺筋症は不明瞭な肥厚、筋腫は明瞭な結節が典型。",
+      "pitfalls": "接合帯12 mm以上のみで確定しない。月経周期、一過性子宮収縮、筋腫変性に注意。",
+      "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/",
+      "imageReferences": [
+        {
+          "label": "腺筋症のMRI画像総説（原典）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5707223/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mri-98",
+    "category": "腹部",
+    "title": "IPMN・膵管交通と壁在結節",
+    "explanation": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+    "formula": "S/S_0=e^{-TE/T_2}",
+    "latex": [
+      "S/S_0=e^{-TE/T_2}",
+      "I_{MIP}(x,y)=\\max_z I(x,y,z)"
+    ],
+    "steps": [
+      {
+        "text": "膵液の減衰",
+        "latex": "e^{-750/1500}=0.60653"
+      },
+      {
+        "text": "膵実質の減衰",
+        "latex": "e^{-750/60}=3.7267\\times10^{-6}"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号 任意単位",
+      "TE": "エコー時間 ms",
+      "T2": "横緩和時間 ms",
+      "I": "画素信号 任意単位",
+      "IMIP": "最大値投影信号 任意単位",
+      "x": "位置",
+      "y": "位置",
+      "z": "投影方向位置"
+    },
+    "diagram": [
+      "主膵管＝幹、分枝＝枝",
+      "分枝型：枝の嚢胞状拡張と幹への交通",
+      "造影壁在結節と非造影粘液塊を比較"
+    ],
+    "example": "膵液60.65%、膵実質0.000373%。京都2024：主膵管径5–<10 mmは注意所見、10 mm以上は高リスク所見。造影壁在結節5 mm以上も高リスク。",
+    "source": "https://doi.org/10.1016/j.pan.2023.12.009; https://doi.org/10.1007/s13244-011-0129-9",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+      "goal": "IPMN・膵管交通と壁在結節を説明できる",
+      "why": "3D MRCP元画像と造影T1を併用。",
+      "middle": "膵管内乳頭粘液性腫瘍。主膵管型は主膵管、分枝型は分枝、混合型は両者に関与。MRCPで膵管交通を評価し造影で壁在結節の濃染を確認する。",
+      "conditions": "単純T2モデル。交通が見えない場合もあり、径や結節だけで悪性を確定しない。",
+      "clinical": "3D MRCP元画像と造影T1を併用。",
+      "misconception": "嚢胞はMRCPで通常高信号。MIPでは小さな低信号結節が隠れ得る。",
+      "quiz": {
+        "q": "分枝型で確認したい交通は？",
+        "a": "嚢胞と主膵管の交通。"
+      },
+      "related": [
+        "mri-88",
+        "mri-5"
+      ],
+      "prerequisites": [
+        "mri-88",
+        "mri-5"
+      ]
+    }
+  },
+  {
+    "id": "mri-99",
+    "category": "腹部",
+    "title": "腎腫瘍・細胞内脂質とケミカルシフト",
+    "explanation": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+    "formula": "S=W+Fe^{i\\theta}",
+    "latex": [
+      "S=W+Fe^{i\\theta}",
+      "|S|=\\sqrt{W^2+F^2+2WF\\cos\\theta}",
+      "S_{IP}=W+F,\\quad S_{OP}=|W-F|"
+    ],
+    "steps": [
+      {
+        "text": "実部と虚部",
+        "latex": "S=W+F\\cos\\theta+iF\\sin\\theta"
+      },
+      {
+        "text": "絶対値の二乗",
+        "latex": "|S|^2=(W+F\\cos\\theta)^2+F^2\\sin^2\\theta"
+      },
+      {
+        "text": "信号低下率",
+        "latex": "L=100(S_{IP}-S_{OP})/S_{IP}"
+      }
+    ],
+    "symbols": {
+      "S": "複素信号 任意単位",
+      "W": "水信号 任意単位",
+      "F": "脂肪信号 任意単位",
+      "i": "虚数単位",
+      "theta": "位相差 rad",
+      "SIP": "同位相信号 任意単位",
+      "SOP": "逆位相信号 任意単位",
+      "L": "低下率 %"
+    },
+    "diagram": [
+      "IP：水→＋脂肪→",
+      "OP：水→＋脂肪←",
+      "単純嚢胞：T1暗、T2明、造影後内部濃染なし"
+    ],
+    "example": "W80、F20ならIP100、OP60、低下40%。",
+    "source": "https://acsearch.acr.org/docs/69367/Narrative/; https://doi.org/10.1148/radiol.2019182646; https://doi.org/10.1148/radiology.153.1.6089263",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+      "goal": "腎腫瘍・細胞内脂質とケミカルシフトを説明できる",
+      "why": "腎腫瘤の造影パターン、IP/OP、サブトラクションを評価。",
+      "middle": "淡明細胞型腎細胞癌はVHL-HIF-VEGF経路に関連する血管新生で早期濃染しやすい。細胞内脂質によるOP信号低下は特異的ではない。単純嚢胞はT1低、T2高、内部造影なし。",
+      "conditions": "単一脂肪周波数、T2*減衰等を無視。",
+      "clinical": "腎腫瘤の造影パターン、IP/OP、サブトラクションを評価。",
+      "misconception": "信号低下率はPDFFではなく、組織型も確定しない。",
+      "quiz": {
+        "q": "単純嚢胞の内部造影は？",
+        "a": "なし。"
+      },
+      "related": [
+        "mri-25",
+        "mri-87"
+      ],
+      "prerequisites": [
+        "mri-25",
+        "mri-87"
+      ]
+    }
+  },
+  {
+    "id": "mri-100",
+    "category": "心臓",
+    "title": "心筋T1・T2 MappingとMOLLI",
+    "explanation": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+    "formula": "M_z=M_0(1-2e^{-TI/T_1})",
+    "latex": [
+      "M_z=M_0(1-2e^{-TI/T_1})",
+      "S(TI)=A-Be^{-TI/T_1^*}",
+      "T_1\\approx T_1^*(B/A-1)"
+    ],
+    "steps": [
+      {
+        "text": "完全反転の初期条件",
+        "latex": "M_z(0)=-M_0"
+      },
+      {
+        "text": "回復方程式",
+        "latex": "dM_z/dt=(M_0-M_z)/T_1"
+      },
+      {
+        "text": "複数TIの信号をフィット",
+        "latex": "S(TI)=A-Be^{-TI/T_1^*}"
+      },
+      {
+        "text": "見かけのT1を補正",
+        "latex": "T_1\\approx T_1^*(B/A-1)"
+      }
+    ],
+    "symbols": {
+      "Mz": "縦磁化 A/m",
+      "M0": "平衡磁化 A/m",
+      "TI": "反転時間 ms",
+      "T1": "縦緩和時間 ms",
+      "T2": "横緩和時間 ms",
+      "T1*": "見かけの縦緩和時間 ms",
+      "S": "符号付き信号 任意単位",
+      "A": "漸近信号 任意単位",
+      "B": "振幅係数 任意単位",
+      "t": "時間 ms"
+    },
+    "diagram": [
+      "横軸TI(ms)、縦軸符号付き信号",
+      "反転直後負→ゼロ交差→正の平衡",
+      "複数測定点→曲線フィット→T1マップ"
+    ],
+    "example": "理想T1=1000 msならnull=693.15 ms。",
+    "source": "https://doi.org/10.1002/mrm.20110; https://doi.org/10.1186/s12968-017-0389-8; https://doi.org/10.1016/j.jacc.2018.09.072",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+      "goal": "心筋T1・T2 MappingとMOLLIを説明できる",
+      "why": "装置・磁場・シーケンス別の基準値を使用。",
+      "middle": "Mappingは画素ごとの緩和時間をmsで推定する。MOLLIはModified Look-Locker Inversion Recovery。急性心筋炎の浮腫ではNative T1とT2が一般に延長する。",
+      "conditions": "理想IRは完全反転・十分な回復。Look-Locker補正は近似で心拍数、T2、読み出し等に依存。",
+      "clinical": "装置・磁場・シーケンス別の基準値を使用。",
+      "misconception": "特定組織をnullにするためではなく回復曲線を推定する。",
+      "quiz": {
+        "q": "急性心筋浮腫のT1とT2は？",
+        "a": "ともに延長傾向。"
+      },
+      "related": [
+        "mri-13",
+        "mri-89"
+      ],
+      "prerequisites": [
+        "mri-13",
+        "mri-89"
+      ]
+    }
+  },
+  {
+    "id": "mri-101",
+    "category": "心臓",
+    "title": "心筋ECV・細胞外容積分画",
+    "explanation": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+    "formula": "ECV=(1-Hct)\\frac{\\Delta R_{1,myo}}{\\Delta R_{1,blood}}",
+    "latex": [
+      "ECV=(1-Hct)\\frac{\\Delta R_{1,myo}}{\\Delta R_{1,blood}}",
+      "\\Delta R_1=1/T_{1,post}-1/T_{1,pre}"
+    ],
+    "steps": [
+      {
+        "text": "緩和能の関係",
+        "latex": "\\Delta R_1=r_1C"
+      },
+      {
+        "text": "平衡近似の心筋濃度",
+        "latex": "C_{myo}=ECV\\,C_p"
+      },
+      {
+        "text": "血液濃度",
+        "latex": "C_{blood}=(1-Hct)C_p"
+      },
+      {
+        "text": "比を取る",
+        "latex": "\\Delta R_{1,myo}/\\Delta R_{1,blood}\\approx ECV/(1-Hct)"
+      }
+    ],
+    "symbols": {
+      "ECV": "細胞外容積分画 無次元",
+      "Hct": "ヘマトクリット 無次元",
+      "R1": "縦緩和率 s^-1",
+      "T1": "縦緩和時間 s",
+      "r1": "縦緩和能 L/(mmol s)",
+      "C": "濃度 mmol/L",
+      "Cp": "血漿濃度 mmol/L",
+      "Cmyo": "心筋平均濃度 mmol/L",
+      "Cblood": "血液平均濃度 mmol/L"
+    },
+    "diagram": [
+      "血液＝赤血球＋血漿",
+      "造影剤は主に血漿・心筋細胞外へ分布",
+      "R1変化の比×血漿分画→ECV"
+    ],
+    "example": "心筋1000→500 ms、血液1500→300 ms、Hct0.4ならΔR1=1、2.6667 s^-1、ECV22.5%。",
+    "source": "https://doi.org/10.1186/s12968-017-0389-8",
+    "updated": "2026-12-16",
+    "status": "新規",
+    "learning": {
+      "intro": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+      "goal": "心筋ECV・細胞外容積分画を説明できる",
+      "why": "線維化や浮腫、アミロイド沈着で増加し得る。",
+      "middle": "ECVは細胞外容積分画で血流量ではない。造影前後の心筋・血液R1変化とヘマトクリットから推定する。",
+      "conditions": "細胞外液性造影剤、分布平衡近似、緩和能等しい近似、水交換等の影響を簡略化。",
+      "clinical": "線維化や浮腫、アミロイド沈着で増加し得る。",
+      "misconception": "ECVは血流量でも線維化に特異的な指標でもない。",
+      "quiz": {
+        "q": "Hct40%の血漿分画は？",
+        "a": "0.6。"
+      },
+      "related": [
+        "mri-87",
+        "mri-100"
+      ],
+      "prerequisites": [
+        "mri-87",
+        "mri-100"
+      ]
+    }
+  },
+  {
+    "id": "mri-105",
+    "category": "腹部",
+    "title": "肝PDFF・IDEAL-IQと水脂肪分離",
+    "explanation": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+    "formula": "PDFF=100F/(W+F)",
+    "latex": [
+      "PDFF=100F/(W+F)",
+      "S(t)=[W+F\\sum_p a_p e^{i2\\pi f_pt}]e^{-R_2^*t}e^{i2\\pi\\Delta f_0t}",
+      "J=\\sum_n|S_{meas,n}-S_{model,n}|^2"
+    ],
+    "steps": [
+      {
+        "text": "単一ピークの複素信号",
+        "latex": "S=W+Fe^{i\\theta}"
+      },
+      {
+        "text": "絶対値",
+        "latex": "|S|=\\sqrt{W^2+F^2+2WF\\cos\\theta}"
+      },
+      {
+        "text": "水優位の理想2点法",
+        "latex": "F=(S_{IP}-S_{OP})/2"
+      },
+      {
+        "text": "脂肪分画",
+        "latex": "PDFF=100(S_{IP}-S_{OP})/(2S_{IP})"
+      },
+      {
+        "title": "鉄沈着による二点法の誤差",
+        "text": "共通T2*、水優位の二成分モデル。異なるTEの減衰が信号比に残る。",
+        "latex": "FF_{app}=\\frac12\\left[1-\\frac{W-F}{W+F}e^{(TE_{IP}-TE_{OP})/T_2^*}\\right]"
+      }
+    ],
+    "symbols": {
+      "W": "水成分 任意単位",
+      "F": "脂肪成分 任意単位",
+      "t": "TE s",
+      "ap": "脂肪ピーク相対割合 無次元",
+      "fp": "周波数差 Hz",
+      "R2star": "実効横緩和率 s^-1",
+      "df0": "B0オフセット Hz",
+      "theta": "相対位相 rad",
+      "J": "残差平方和"
+    },
+    "diagram": [
+      "RF→複数TE→水脂肪・R2*・B0推定",
+      "水75＋脂肪25：IP100、OP50",
+      "PDFF25%／信号低下率50%"
+    ],
+    "example": "W75 F25ならPDFF25%。 W80 F20ならIP100、OP60、脂肪信号割合20%。3 T、3.5 ppm、OP先行、共通T2*=10 msではOP=53.65、IP=79.96、未補正脂肪率=16.45%。TE順序により誤差方向は変わる。",
+    "source": "https://doi.org/10.1002/jmri.22580; https://doi.org/10.1002/mrm.20624; https://doi.org/10.1002/mrm.21737",
+    "updated": "2026-12-27",
+    "status": "新規",
+    "learning": {
+      "intro": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+      "goal": "肝PDFF・IDEAL-IQと水脂肪分離を説明できる",
+      "why": "IDEAL-IQで脂肪分画とR2*などを評価。",
+      "middle": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+      "conditions": "一般的信号モデルでGE独自実装の完全再現ではない。2点式は水優位、単一ピーク、補正済み信号。",
+      "clinical": "IDEAL-IQで脂肪分画とR2*などを評価。",
+      "misconception": "反転するのは周波数ではなく相対位相。PDFFは重量分画ではない。。IDEAL-IQはT1 Mappingではない。Spoilは残留横磁化を抑えるがT2*補正そのものではない。",
+      "quiz": {
+        "q": "T1バイアスを抑える方法は？",
+        "a": "低フリップ角など。"
+      },
+      "related": [
+        "mri-11",
+        "mri-25",
+        "mri-99"
+      ],
+      "prerequisites": [
+        "mri-11",
+        "mri-25",
+        "mri-99"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "肝実質の水・脂肪成分を分離し、PDFFとR2*を定量する。",
+      "planning": "肝全体を含む軸位3D収集。息止めを練習し、血管・胆管・肝辺縁を避けてROIを置く。",
+      "protocol": "低FAマルチエコーGRE（GE IDEAL-IQ）。Water/Fat、PDFF、R2*を確認。",
+      "findings": "脂肪肝ではPDFF上昇。鉄沈着ではR2*上昇し得る。",
+      "pitfalls": "強い鉄沈着、呼吸ずれ、脂肪水入れ替わり、ノイズに注意。単純OP低下率はPDFFではない。。高度鉄沈着では短い初回TEとフィット品質の確認が重要。",
+      "reference": "https://doi.org/10.1002/jmri.22580",
+      "figure": "pdff",
+      "imageReferences": [
+        {
+          "label": "肝脂肪定量の原典（画像利用許諾未確認）",
+          "url": "https://doi.org/10.1002/jmri.22580"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mri-106",
+    "category": "心臓",
+    "title": "マルチエコーGRE・心筋鉄沈着T2* Mapping",
+    "explanation": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+    "formula": "S(TE)=S_0e^{-TE/T_2^*}",
+    "latex": [
+      "S(TE)=S_0e^{-TE/T_2^*}",
+      "R_2^*=1/T_2^*",
+      "T_2^*=(TE_2-TE_1)/\\ln(S_1/S_2)"
+    ],
+    "steps": [
+      {
+        "text": "信号比",
+        "latex": "S_1/S_2=e^{(TE_2-TE_1)/T_2^*}"
+      },
+      {
+        "text": "自然対数",
+        "latex": "\\ln(S_1/S_2)=(TE_2-TE_1)/T_2^*"
+      },
+      {
+        "text": "直線化",
+        "latex": "\\ln S=\\ln S_0-TE/T_2^*"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 msまたはs",
+      "T2star": "実効横緩和時間 TEと同単位",
+      "R2star": "実効横緩和率 s^-1（T2*を秒で計算）"
+    },
+    "diagram": [
+      "RF→Gx正負交互→TE1,TE2,TE3…",
+      "各TEのk-spaceへ同じkyラインを格納する例",
+      "鉄沈着→局所磁場差→位相分散→T2*短縮"
+    ],
+    "example": "TE2/10 ms、信号80/40ならT2*=8/ln2=11.5416 ms。40/8 msならR2*=25/125 s^-1。",
+    "source": "https://doi.org/10.1053/euhj.2001.2822; https://doi.org/10.1186/s12968-020-00607-1",
+    "updated": "2026-12-27",
+    "status": "新規",
+    "learning": {
+      "intro": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+      "goal": "マルチエコーGRE・心筋鉄沈着T2* Mappingを説明できる",
+      "why": "1.5T心筋鉄評価では20 ms未満が鉄沈着の目安、10 ms未満は高度。3Tへ直接適用しない。",
+      "middle": "1回のRF励起後に複数TEのエコーを取得。定量用ではTEごとに独立したk-spaceを構成する代表的方式がある。鉄沈着は局所磁場不均一を増大させT2*を短縮する。",
+      "conditions": "単一指数・同一初期信号。実測ではノイズフロア、動き、磁場不均一に注意。。T2*をmsで入力する場合R2*（s⁻¹）=1000/T2*（ms）。鉄によるR2*上昇は磁場強度や測定法に依存し、臓器間で閾値を流用しない。",
+      "clinical": "1.5T心筋鉄評価では20 ms未満が鉄沈着の目安、10 ms未満は高度。3Tへ直接適用しない。",
+      "misconception": "通常FSEは異なるエコーを同一画像の異なるkyに使用する。GREはT2*でありT2ではない。",
+      "quiz": {
+        "q": "T2*が8 msならR2*は？",
+        "a": "125 s^-1。"
+      },
+      "related": [
+        "mri-6",
+        "mri-12",
+        "mri-40",
+        "mri-100"
+      ],
+      "prerequisites": [
+        "mri-6",
+        "mri-12",
+        "mri-40",
+        "mri-100"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "左室短軸の心室中隔を主な測定部位とする。",
+      "planning": "心電同期、息止め、短軸断面を設定。中隔ROIは血液や心外膜脂肪を避ける。",
+      "protocol": "マルチエコーGRE、短い初回TE。各TE画像とフィットの品質を確認。",
+      "findings": "鉄沈着でT2*短縮、R2*増加。1.5Tの基準を3Tへ直接適用しない。",
+      "pitfalls": "呼吸・心拍動、肺との境界の磁化率、低信号ノイズフロアに注意。。初回TEが長すぎると高度鉄沈着の信号を捉えにくい。",
+      "reference": "https://doi.org/10.1186/s12968-020-00607-1",
+      "figure": "heart",
+      "imageReferences": [
+        {
+          "label": "心筋鉄評価の原典（画像利用許諾未確認）",
+          "url": "https://doi.org/10.1186/s12968-020-00607-1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mri-109",
+    "category": "腹部",
+    "title": "肝血管腫・求心性造影と最適TE",
+    "explanation": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+    "formula": "S=S_0e^{-TE/T_2}",
+    "latex": [
+      "S=S_0e^{-TE/T_2}",
+      "S_H/S_L=e^{TE(1/T_{2L}-1/T_{2H})}",
+      "TE_{opt}=\\frac{\\ln(T_{2H}/T_{2L})}{1/T_{2L}-1/T_{2H}}"
+    ],
+    "steps": [
+      {
+        "text": "信号差",
+        "latex": "C=S_0(e^{-TE/T_{2H}}-e^{-TE/T_{2L}})"
+      },
+      {
+        "text": "微分",
+        "latex": "C'=S_0(-e^{-TE/T_{2H}}/T_{2H}+e^{-TE/T_{2L}}/T_{2L})"
+      },
+      {
+        "text": "停留条件",
+        "latex": "T_{2H}/T_{2L}=e^{TE(1/T_{2L}-1/T_{2H})}"
+      },
+      {
+        "text": "緩和時間の比4の自然対数を緩和率の差0.015毎ミリ秒で割ると、信号差が最大になる時間です。",
+        "latex": "TE_{opt}=\\ln4/0.015=92.42\\;ms"
+      }
+    ],
+    "symbols": {
+      "S": "信号",
+      "S0": "初期信号",
+      "TE": "エコー時間 ms",
+      "T2H": "血管腫T2 ms",
+      "T2L": "肝実質T2 ms",
+      "C": "信号差"
+    },
+    "diagram": [
+      "単純：T1低信号・T2高信号",
+      "動脈相：辺縁結節状→門脈相：中心へ→遅延相：持続",
+      "DWI高信号でもADC高値ならT2 shine-throughを考慮"
+    ],
+    "example": "T2肝50、血管腫200 ms。TE80で20.19/67.03%、TE160で4.08/44.93%。",
+    "source": "https://doi.org/10.1016/j.jhep.2016.04.001",
+    "updated": "2026-12-18",
+    "status": "新規",
+    "learning": {
+      "intro": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+      "goal": "肝血管腫・求心性造影と最適TEを説明できる",
+      "why": "T2WI・強いT2強調、DWI/ADC、造影脂肪抑制3D T1（GE LAVA等）。",
+      "middle": "典型的血管腫は血液を含む拡張血管腔からなり、T1低信号、T2著明高信号。細胞外液性造影剤で辺縁結節状濃染から中心へ充填する。",
+      "conditions": "同じ初期信号、単一指数、一定雑音の教育モデル。実機最適TEではない。",
+      "clinical": "典型例はT2著明高信号、辺縁不連続結節状濃染と求心性充填。",
+      "misconception": "硬化性血管腫や急速濃染型は非典型。EOBでは偽性washoutに注意。ADC単独で良悪性確定不可。",
+      "quiz": {
+        "q": "信号比最大と信号差最大は同じか？",
+        "a": "異なる。長TEでは両信号が減衰する。"
+      },
+      "related": [
+        "mri-22",
+        "mri-57",
+        "mri-84"
+      ],
+      "prerequisites": [
+        "mri-22",
+        "mri-57",
+        "mri-84"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "肝実質内の拡張血管腔と線維性隔壁。",
+      "planning": "肝全体を軸位で収集、息止め練習。",
+      "protocol": "T2WI・強いT2強調、DWI/ADC、造影脂肪抑制3D T1（GE LAVA等）。",
+      "findings": "典型例はT2著明高信号、辺縁不連続結節状濃染と求心性充填。",
+      "pitfalls": "硬化性血管腫や急速濃染型は非典型。EOBでは偽性washoutに注意。ADC単独で良悪性確定不可。",
+      "reference": "https://doi.org/10.1016/j.jhep.2016.04.001"
+    }
+  },
+  {
+    "title": "心筋Perfusion・飽和回復と心筋血流予備能",
+    "category": "心臓",
+    "explanation": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+    "latex": [
+      "dM_z/dt=(M_0-M_z)/T_1",
+      "M_z=M_0(1-e^{-TS/T_1})",
+      "MPR=MBF_{stress}/MBF_{rest}"
+    ],
+    "steps": [
+      {
+        "text": "理想飽和直後",
+        "latex": "M_z(0)=0"
+      },
+      {
+        "text": "変数分離",
+        "latex": "dM_z/(M_0-M_z)=dt/T_1"
+      },
+      {
+        "text": "積分",
+        "latex": "-\\ln(1-M_z/M_0)=t/T_1"
+      },
+      {
+        "text": "回復",
+        "latex": "M_z/M_0=1-e^{-TS/T_1}"
+      },
+      {
+        "text": "血流予備能",
+        "latex": "2.8/0.8=3.5,\\quad1.2/0.8=1.5"
+      }
+    ],
+    "symbols": {
+      "Mz": "縦磁化 A/m",
+      "M0": "平衡磁化 A/m",
+      "TS": "飽和回復時間 ms",
+      "T1": "縦緩和時間 ms",
+      "MBF": "心筋血流 mL/min/g",
+      "MPR": "無次元"
+    },
+    "diagram": [
+      "心電図同期→飽和→回復→高速読み出し",
+      "左室内腔→心筋への初回通過",
+      "負荷正常：均一濃染／虚血：心内膜下低信号"
+    ],
+    "example": "TS100 ms、T1 300/600 msで回復率28.35/15.35%、比1.85。",
+    "source": "https://doi.org/10.1186/s12968-020-00607-1",
+    "clinicalGuide": {
+      "anatomy": "左室心筋、心内膜下、冠動脈支配領域。",
+      "planning": "左室長軸から短軸の心基部・中央・心尖部を設定。",
+      "protocol": "ECG同期、飽和回復高速T1 GRE等、負荷・必要時安静、LGE併用。GEの対応Perfusionシーケンスは機種確認。",
+      "findings": "負荷のみ灌流欠損、LGEなしは可逆性虚血を示唆。",
+      "pitfalls": "dark rim artifact、体動、造影信号非線形性。負荷薬の禁忌・監視・緊急対応を施設手順で確認。",
+      "reference": "https://doi.org/10.1186/s12968-020-00607-1"
+    },
+    "id": "mri-111",
+    "formula": "dM_z/dt=(M_0-M_z)/T_1",
+    "updated": "2026-12-25",
+    "status": "新規",
+    "learning": {
+      "intro": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+      "goal": "心筋Perfusion・飽和回復と心筋血流予備能を説明できる",
+      "why": "ECG同期、飽和回復高速T1 GRE等、負荷・必要時安静、LGE併用。GEの対応Perfusionシーケンスは機種確認。",
+      "middle": "初回通過造影で心筋血流を評価する。負荷時に血流増加が乏しい領域は相対的低信号となる。LGEは壊死・線維化など、FIESTAは心機能を評価する。",
+      "conditions": "完全飽和、読み出し前の回復モデル。実際の信号やMBF定量には追加モデルが必要。",
+      "clinical": "負荷のみ灌流欠損、LGEなしは可逆性虚血を示唆。 LADは前壁・前方中隔・心尖部、LCXは側壁・後側壁、右優位RCAは下壁・下方中隔が代表的支配領域（個人差あり）。心内膜側は虚血に脆弱。初回通過で正常心筋はT1短縮により高信号化し、虚血部は相対的低信号。負荷灌流欠損かつLGEなしは誘発性虚血を疑うがアーチファクト等も鑑別。飽和RFとスポイラーでMzをほぼ0にしTSで水素核縦磁化回復差を形成。参考 https://doi.org/10.1186/s12968-020-00607-1",
+      "misconception": "dark rim artifact、体動、造影信号非線形性。負荷薬の禁忌・監視・緊急対応を施設手順で確認。",
+      "quiz": {
+        "q": "LGEとPerfusionの違いは？",
+        "a": "LGEは組織障害、Perfusionは血液供給を主に評価。"
+      },
+      "related": [],
+      "prerequisites": []
+    }
+  },
+  {
+    "id": "mri-114",
+    "category": "骨盤",
+    "title": "直腸癌MRI・深達度と斜位断",
+    "explanation": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
+    "formula": "S=S_0e^{-b\\,ADC}",
+    "latex": [
+      "S=S_0e^{-b\\,ADC}"
+    ],
+    "steps": [
+      {
+        "title": "減衰率を一定と仮定する",
+        "text": "単一指数モデルでは拡散強調を少し増した時の信号低下が残存信号に比例します。",
+        "latex": "\\frac{dS}{db}=-ADC\\,S"
+      },
+      {
+        "title": "相対変化を積算する",
+        "text": "信号が正なので両辺を信号で割れます。左辺の積分は自然対数の差、右辺は一定値と区間の積です。",
+        "latex": "\\ln(S/S_0)=-b\\,ADC"
+      },
+      {
+        "title": "信号の残る割合を取り出す",
+        "text": "指数関数は自然対数の逆関数です。両辺を指数にすると減衰前を1とした値になります。",
+        "latex": "S/S_0=e^{-b\\,ADC}"
+      }
+    ],
+    "symbols": {
+      "b": "拡散強調の度合い（s/mm²）",
+      "ADC": "見かけの拡散係数（mm²/s）",
+      "S, S₀": "測定信号と b=0 の信号（任意単位）"
+    },
+    "diagram": [
+      "内腔→粘膜下層→固有筋層→直腸間膜脂肪／T3は筋層を越える"
+    ],
+    "example": "b=1000、ADC=0.001 mm²/sならS/S0=0.368。",
+    "source": "https://doi.org/10.1007/s00330-017-5026-2",
+    "updated": "2026-12-25",
+    "status": "新規",
+    "clinicalGuide": {
+      "anatomy": "固有筋層T2低信号、周囲脂肪高信号、直腸間膜筋膜低信号。",
+      "planning": "Sagで腫瘍を確認し局所長軸に垂直な斜位Ax。下部は括約筋に沿うCorも。",
+      "protocol": "非脂肪抑制高分解能T2 FSE、DWI/ADC。厚3 mm以下、面内1 mm未満は目安。",
+      "findings": "正常：筋層連続。T3：筋層外へ腫瘍進展。一般にDWI高、ADC低。",
+      "pitfalls": "線維化・粘液癌・部分容積に注意。造影は必須ではない。安全確認。",
+      "reference": "https://doi.org/10.1007/s00330-017-5026-2"
+    },
+    "learning": {
+      "intro": "直腸の壁を越える広がりは壁に直交する断面で追います。",
+      "goal": "直腸癌MRI・深達度と斜位断を説明できる",
+      "why": "Sagで腫瘍を確認し局所長軸に垂直な斜位Ax。下部は括約筋に沿うCorも。",
+      "middle": "T2は固有筋層まで、T3は筋層外、T4aは腹膜表面、T4bは隣接臓器等への浸潤。",
+      "conditions": "単指数拡散、同一初期信号を仮定。",
+      "clinical": "正常：筋層連続。T3：筋層外へ腫瘍進展。一般にDWI高、ADC低。",
+      "misconception": "線維化・粘液癌・部分容積に注意。造影は必須ではない。安全確認。",
+      "quiz": {
+        "q": "筋層を越えて脂肪へ浸潤する分類は？",
+        "a": "T3。"
+      },
+      "related": [],
+      "prerequisites": [],
+      "prior": "筋肉の層である固有筋層の外側には脂肪があります。斜めに横切ると両者が混ざります。",
+      "terms": "T2強調像は水分などによる信号差を見る画像。病期のT2は筋層までの浸潤で別の意味です。",
+      "cause": "水が動くほど拡散用の磁場で信号の向きがばらつきます。動きが制限されると高い拡散強調でも明るく残り得ます。深達度は高分解能T2強調像と照合します。",
+      "dimension": "秒と平方ミリが相殺し指数は無次元。約37%残る例で、病期の閾値ではありません。"
+    },
+    "worked": [
+      "b\\,ADC=1000\\times0.001=1",
+      "S/S_0=e^{-1}\\approx0.368"
+    ]
+  }
+]
