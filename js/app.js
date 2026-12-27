@@ -61,7 +61,7 @@ parentButton.id = "backcategory";
 parentButton.hidden = true;
 $("backhome").after(parentButton);
 parentButton.onclick = () => {
-  const parent = navigationGroups().find(([name, children]) => children.includes(cat) || cat === "all:" + name);
+  const parent = navigationGroups().find(([name, children]) => children.length > 1 && (children.includes(cat) || cat === "all:" + name));
   if (parent) openCategory(groupKey(parent[0]));
 };
 
@@ -71,7 +71,7 @@ function render() {
     ks = cat === "パルスシーケンス・k-space",
     home = !cat && !only && !searching,
     group = activeGroup();
-  parentButton.hidden = home || !!group || !navigationGroups().some(([name, children]) => children.includes(cat) || cat === "all:" + name);
+  parentButton.hidden = home || !!group || !navigationGroups().some(([name, children]) => children.length > 1 && (children.includes(cat) || cat === "all:" + name));
   $("homepanel").hidden = !home;
   $("pagebar").hidden = home;
   $("pagetitle").textContent = sim
