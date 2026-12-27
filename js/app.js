@@ -22,18 +22,63 @@ function el(tag, txt, cls) {
   if (cls) n.className = cls;
   return n;
 }
+// Home navigation is a presentation layer; dictionary IDs and categories remain stable.
+const homeGroups = [
+  ["基礎・数学", ["数学基礎", "基礎物理", "熱物理", "緩和"]],
+  ["シーケンス", ["基本シーケンス", "脂肪抑制", "DWI", "MRA・灌流", "パルスシーケンス・k-space"]],
+  ["撮像・画像再構成", ["撮像条件", "k空間", "アーチファクト"]],
+  ["安全・造影剤", ["RF・安全", "MRI造影剤"]],
+  ["臨床MRI", ["臨床MRI"]],
+  ["シミュレーター", ["シミュレーター"]],
+];
+const groupKey = (name) => "group:" + name;
+const groupFor = (key) => homeGroups.find(([name]) => groupKey(name) === key);
+const navigationCategory = (d) => {
+  if (["mri-13", "mri-25", "mri-67"].includes(d.id)) return "脂肪抑制";
+  if (["mri-77", "mri-78"].includes(d.id)) return "MRA・灌流";
+  if (d.id === "mri-86" || d.category === "臨床") return "臨床MRI";
+  if (d.category === "シーケンス") return "基本シーケンス";
+  if (d.category === "位置情報・k空間") return "k空間";
+  return d.category;
+};
+function navigationGroups() {
+  const known = new Set(homeGroups.flatMap(([, children]) => children));
+  const extra = [...new Set(data.map(navigationCategory))].filter(c => !known.has(c));
+  return extra.length ? [...homeGroups, ["その他", extra]] : homeGroups;
+}
+function activeGroup() {
+  return navigationGroups().find(([name]) => groupKey(name) === cat);
+}
+function openCategory(key) {
+  cat = key;
+  only = false;
+  $("q").value = "";
+  render();
+  window.scrollTo(0, 0);
+}
+const parentButton = el("button", "‹ 大分類に戻る");
+parentButton.id = "backcategory";
+parentButton.hidden = true;
+$("backhome").after(parentButton);
+parentButton.onclick = () => {
+  const parent = navigationGroups().find(([name, children]) => children.includes(cat) || cat === "all:" + name);
+  if (parent) openCategory(groupKey(parent[0]));
+};
+
 function render() {
   const searching = !!$("q").value.trim(),
     sim = cat === "シミュレーター",
     ks = cat === "パルスシーケンス・k-space",
-    home = !cat && !only && !searching;
+    home = !cat && !only && !searching,
+    group = activeGroup();
+  parentButton.hidden = home || !!group || !navigationGroups().some(([name, children]) => children.includes(cat) || cat === "all:" + name);
   $("homepanel").hidden = !home;
   $("pagebar").hidden = home;
   $("pagetitle").textContent = sim
     ? "シミュレーター・動画風図解"
     : only
       ? "お気に入り"
-      : cat || "検索結果";
+      : group ? group[0] : cat || "検索結果";
   $("homecount").textContent = data.length + " 項目";
   $("simdetails").hidden = !sim;
   if (!sim) $("simdetails").open = false;
@@ -52,10 +97,30 @@ function render() {
     window.mriInitSim?.();
     return;
   }
+  if (group && !searching) {
+    $("list").replaceChildren();
+    const nav = el("nav");
+    nav.setAttribute("aria-label", group[0] + "の中分類");
+    const all = el("button", group[0] + "の全項目");
+    all.onclick = () => openCategory("all:" + group[0]);
+    nav.append(all);
+    for (const c of group[1]) {
+      const n = data.filter(d => navigationCategory(d) === c).length;
+      const b = el("button", c + (n ? "（" + n + "）" : ""));
+      b.onclick = () => openCategory(c);
+      nav.append(b);
+    }
+    $("list").append(nav);
+    $("count").textContent = data.filter(d => group[1].includes(navigationCategory(d))).length + " 項目";
+    return;
+  }
+  const allGroup = navigationGroups().find(([name]) => cat === "all:" + name);
+  if (allGroup) $("pagetitle").textContent = allGroup[0] + "の全項目";
   let q = $("q").value.normalize("NFKC").toLowerCase().trim().split(/\s+/);
   let found = data.filter(
     (d) =>
-      (cat === "" || cat === "すべて" || cat === d.category) &&
+      (cat === "" || cat === "すべて" || cat === navigationCategory(d) ||
+        (group || allGroup)?.[1].includes(navigationCategory(d))) &&
       (!only || stars.includes(d.id)) &&
       q.every((w) => searchIndex.get(d.id).includes(normalizeSearch(w))),
   );
@@ -243,21 +308,13 @@ function mathBox(d) {
 }
 function categories() {
   $("cats").replaceChildren();
-  for (let c of [
-    "すべて",
-    ...new Set(data.map((d) => d.category)),
-    "パルスシーケンス・k-space",
-    "シミュレーター",
-  ]) {
-    let b = el("button", c);
-    b.setAttribute("aria-pressed", (c === "ホーム" && !cat) || c === cat);
-    b.onclick = () => {
-      cat = c;
-      only = false;
-      $("q").value = "";
-      for (let x of $("cats").children) x.setAttribute("aria-pressed", x === b);
-      render();
-    };
+  const all = el("button", "すべての項目");
+  all.onclick = () => openCategory("すべて");
+  $("cats").append(all);
+  for (const [name, children] of navigationGroups()) {
+    const n = data.filter(d => children.includes(navigationCategory(d))).length;
+    const b = el("button", name + (n ? "（" + n + "）" : ""));
+    b.onclick = () => openCategory(children.length === 1 ? children[0] : groupKey(name));
     $("cats").append(b);
   }
 }
