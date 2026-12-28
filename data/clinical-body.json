@@ -771,12 +771,13 @@
     "id": "mri-105",
     "category": "腹部",
     "title": "肝PDFF・IDEAL-IQと水脂肪分離",
-    "explanation": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
+    "explanation": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。 R2*はT2*の逆数で、T2*を秒で入力する。10 ms=0.010 s、R2*=100 s⁻¹（0.1 ms⁻¹）。異なるTEの減衰を水脂肪位相変化と区別して推定する必要がある。",
     "formula": "PDFF=100F/(W+F)",
     "latex": [
       "PDFF=100F/(W+F)",
       "S(t)=[W+F\\sum_p a_p e^{i2\\pi f_pt}]e^{-R_2^*t}e^{i2\\pi\\Delta f_0t}",
-      "J=\\sum_n|S_{meas,n}-S_{model,n}|^2"
+      "J=\\sum_n|S_{meas,n}-S_{model,n}|^2",
+      "R_2^*=1/T_2^*=1000/T_2^*[\\mathrm{ms}]\\quad(\\mathrm{s}^{-1})"
     ],
     "steps": [
       {
@@ -799,6 +800,10 @@
         "title": "鉄沈着による二点法の誤差",
         "text": "共通T2*、水優位の二成分モデル。異なるTEの減衰が信号比に残る。",
         "latex": "FF_{app}=\\frac12\\left[1-\\frac{W-F}{W+F}e^{(TE_{IP}-TE_{OP})/T_2^*}\\right]"
+      },
+      {
+        "text": "10 msを秒へ換算して逆数を求める。",
+        "latex": "10\\,\\mathrm{ms}=0.010\\,\\mathrm{s},\\quad R_2^*=1/0.010=100\\,\\mathrm{s}^{-1}"
       }
     ],
     "symbols": {
@@ -817,9 +822,9 @@
       "水75＋脂肪25：IP100、OP50",
       "PDFF25%／信号低下率50%"
     ],
-    "example": "W75 F25ならPDFF25%。 W80 F20ならIP100、OP60、脂肪信号割合20%。3 T、3.5 ppm、OP先行、共通T2*=10 msではOP=53.65、IP=79.96、未補正脂肪率=16.45%。TE順序により誤差方向は変わる。",
+    "example": "W75 F25ならPDFF25%。 W80 F20ならIP100、OP60、脂肪信号割合20%。3 T、3.5 ppm、OP先行、共通T2*=10 msではOP=53.65、IP=79.96、未補正脂肪率=16.45%。TE順序により誤差方向は変わる。 W800 F200ならPDFF20%、理想IP1000、OP600。",
     "source": "https://doi.org/10.1002/jmri.22580; https://doi.org/10.1002/mrm.20624; https://doi.org/10.1002/mrm.21737",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "status": "新規",
     "learning": {
       "intro": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
@@ -828,7 +833,7 @@
       "middle": "PDFFはプロトン密度脂肪分画。低FA・マルチエコーGRE・脂肪多ピーク・R2*とB0補正により定量する。",
       "conditions": "一般的信号モデルでGE独自実装の完全再現ではない。2点式は水優位、単一ピーク、補正済み信号。",
       "clinical": "IDEAL-IQで脂肪分画とR2*などを評価。",
-      "misconception": "反転するのは周波数ではなく相対位相。PDFFは重量分画ではない。。IDEAL-IQはT1 Mappingではない。Spoilは残留横磁化を抑えるがT2*補正そのものではない。",
+      "misconception": "反転するのは周波数ではなく相対位相。PDFFは重量分画ではない。IDEAL-IQはT1 Mappingではない。Spoilは残留横磁化を抑えるがT2*補正そのものではない。 R2*は鉄濃度そのものではなく、鉄濃度推定には校正が必要。",
       "quiz": {
         "q": "T1バイアスを抑える方法は？",
         "a": "低フリップ角など。"
@@ -849,7 +854,7 @@
       "planning": "肝全体を含む軸位3D収集。息止めを練習し、血管・胆管・肝辺縁を避けてROIを置く。",
       "protocol": "低FAマルチエコーGRE（GE IDEAL-IQ）。Water/Fat、PDFF、R2*を確認。",
       "findings": "脂肪肝ではPDFF上昇。鉄沈着ではR2*上昇し得る。",
-      "pitfalls": "強い鉄沈着、呼吸ずれ、脂肪水入れ替わり、ノイズに注意。単純OP低下率はPDFFではない。。高度鉄沈着では短い初回TEとフィット品質の確認が重要。",
+      "pitfalls": "強い鉄沈着、呼吸ずれ、脂肪水入れ替わり、ノイズに注意。単純OP低下率はPDFFではない。高度鉄沈着では短い初回TEとフィット品質の確認が重要。",
       "reference": "https://doi.org/10.1002/jmri.22580",
       "figure": "pdff",
       "imageReferences": [
