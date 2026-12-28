@@ -721,7 +721,7 @@
     "formula": "Δφ=2πΔf·TE； W=(IP+OP)/2； F=(IP−OP)/2",
     "explanation": "理想的な複素同位相・逆位相信号はW+F、W−F。連立方程式で分離。CHESSは脂肪の共鳴周波数を選択励起しスポイルする。",
     "example": "3 TでΔf≈447 Hz、最初の逆位相約1.12 ms、同位相約2.24 ms。実際はB₀補正・脂肪多ピークが必要。 W80 F20ならIP100、符号付きOP60、脂肪割合20%、水割合80%。絶対値OPではWとFの入れ替えを区別できない。",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "status": "学習履歴を基に再構成・補足",
     "source": "https://www.cis.rit.edu/htbooks/mri/",
     "latex": [
@@ -744,6 +744,10 @@
       {
         "text": "2式を引く。",
         "latex": "F=\\frac{IP-OP}{2}"
+      },
+      {
+        "text": "最初の逆位相では位相差がπ rad。周波数差をHzで入れるとTEは秒。",
+        "latex": "\\pi=2\\pi\\Delta f\\,TE\\Rightarrow TE=1/(2\\Delta f)"
       }
     ],
     "diagram": [
