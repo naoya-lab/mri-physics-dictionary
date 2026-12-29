@@ -1168,5 +1168,70 @@
       "b\\,ADC=1000\\times0.001=1",
       "S/S_0=e^{-1}\\approx0.368"
     ]
+  },
+  {
+    "id": "mri-151",
+    "category": "骨盤",
+    "title": "癒着胎盤スペクトラム（PAS）と胎盤MRI",
+    "explanation": "正常胎盤は基底脱落膜を介して付着。Accretaは絨毛が筋層表面に異常付着、incretaは筋層内浸潤、percretaは漿膜まで又は越えて浸潤。MRIは超音波を補完し、単一所見で深達度を確定しない。",
+    "formula": "V=\\frac{FOV_x}{N_x}\\frac{FOV_y}{N_y}d",
+    "latex": [
+      "V=\\frac{FOV_x}{N_x}\\frac{FOV_y}{N_y}d",
+      "SNR_2/SNR_1\\approx V_2/V_1"
+    ],
+    "steps": [
+      {
+        "title": "画素寸法",
+        "text": "FOVを対応するマトリクスで割る。",
+        "latex": "\\Delta x=360/320=1.125\\,mm,\\quad\\Delta y=360/256=1.40625\\,mm"
+      },
+      {
+        "title": "体積",
+        "text": "面内画素面積にスライス厚を掛ける。",
+        "latex": "V=1.125\\times1.40625\\times4=6.328125\\,mm^3"
+      },
+      {
+        "title": "薄層化",
+        "text": "他のSNR関連条件を固定した近似では厚さに比例する。",
+        "latex": "V_2=3.1640625\\,mm^3,\\quad SNR_2/SNR_1=2/4=0.5"
+      }
+    ],
+    "symbols": {
+      "FOV": "撮像視野（mm）",
+      "N": "マトリクス数（無次元）",
+      "d": "スライス厚（mm）",
+      "V": "ボクセル体積（mm³）",
+      "SNR": "信号雑音比（無次元）"
+    },
+    "diagram": [
+      "基底脱落膜と筋層",
+      "異常付着・筋層浸潤・漿膜貫通",
+      "膀胱との境界"
+    ],
+    "example": "360×360 mm、320×256、厚4 mmで6.328 mm³。厚2 mmでは3.164 mm³、相対SNR0.5。",
+    "source": "https://www.acog.org/clinical/clinical-guidance/obstetric-care-consensus/articles/2018/12/placenta-accreta-spectrum; https://www.acr.org/Clinical-Resources/Clinical-Tools-and-Reference/Contrast-Manual",
+    "updated": "2026-12-29",
+    "status": "新規",
+    "learning": {
+      "intro": "胎盤が正常な剥離面を形成できない病態を理解する。",
+      "goal": "PASの解剖、MRI所見、撮像法、安全を説明できる。",
+      "why": "分娩時出血リスクと手術計画の評価を補助する。",
+      "conditions": "SNR比較は受信帯域、コイル、加算、シーケンス、面内分解能等を固定した近似。",
+      "clinical": "T2低信号帯、胎盤不均一、子宮膨隆、筋層・膀胱境界の異常を多断面で評価。SSFSEは1回の励起と複数の再収束パルスで必要なk空間データを取得し、動きの影響を抑える。",
+      "misconception": "妊娠中のガドリニウム回避は胎盤通過と胎児曝露のため。授乳中とは異なり、通常の授乳中断は不要。SSFSEはRFが1回だけではない。",
+      "quiz": {
+        "q": "Accretaとincretaの違いは？",
+        "a": "筋層表面への異常付着と筋層内部への浸潤。"
+      }
+    },
+    "clinicalGuide": {
+      "anatomy": "胎盤、基底脱落膜、子宮筋層、漿膜、膀胱、子宮頸部。",
+      "planning": "矢状断・冠状断・横断T2を基本とし、疑わしい胎盤筋層境界に直交する斜位断を追加。",
+      "protocol": "非造影T2 SSFSE（GE）、必要に応じT1 GRE。代表的教育例はFOV360 mm、厚4 mm。施設・妊娠週数に応じ調整。",
+      "findings": "T2低信号帯、胎盤不均一、子宮膨隆、筋層の菲薄化・不連続、膀胱境界異常。",
+      "pitfalls": "正常筋層菲薄化や胎盤成熟、収縮などとの鑑別。超音波と臨床所見を統合。ガドリニウムは原則回避し必要性を個別判断。",
+      "reference": "https://www.acog.org/clinical/clinical-guidance/obstetric-care-consensus/articles/2018/12/placenta-accreta-spectrum",
+      "imageReferences": []
+    }
   }
 ]
