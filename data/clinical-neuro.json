@@ -500,5 +500,75 @@
     "source": "https://pubmed.ncbi.nlm.nih.gov/?term=MR+neurography+brachial+plexus",
     "updated": "2026-12-27",
     "status": "数値確認済み。個別文献・画像許諾の追加照合が必要。"
+  },
+  {
+    "id": "mri-153",
+    "category": "脳・頭頸部",
+    "title": "多発性硬化症・脱髄病変とFLAIR",
+    "formula": "S=|M_0(1-2e^{-TI/T_1})|e^{-TE/T_2}",
+    "explanation": "中枢神経の免疫介在性脱髄。ミエリンは跳躍伝導を支える。DISは異なる解剖領域、DITは異なる時期の病変を示す概念。従来の代表領域は脳室周囲、皮質・皮質近傍、テント下、脊髄。診断基準は改訂されておりこれらだけで診断しない。Dawson fingersは側脳室に垂直方向の卵円形病変で髄質静脈に沿う。活動性炎症のBBB破綻で細胞外液性造影剤が漏出しT1増強し得る。",
+    "example": "仮定M0=1000、CSF T1=4000 ms、白質900 ms、病変1500 ms、白質T2=80 ms、病変150 ms、TE120 ms。TI=2772.59 ms、縦磁化908.14、685.02、信号202.63、307.80、比1.52。",
+    "updated": "2026-12-29",
+    "status": "一般化した学習解説・理論モデル",
+    "source": "https://doi.org/10.1016/S1474-4422(21)00095-8",
+    "latex": [
+      "M_z=M_0(1-2e^{-TI/T_1})",
+      "TI_{null}=T_1\\ln2",
+      "S=|M_z|e^{-TE/T_2}"
+    ],
+    "diagram": [
+      "ミエリン障害→神経伝導低下",
+      "異なる領域・時期の病変",
+      "CSF反転回復→信号抑制",
+      "長いT2の病変→FLAIR高信号"
+    ],
+    "steps": [
+      {
+        "text": "CSF縦磁化を0とする",
+        "latex": "0=1-2e^{-TI/T_1}"
+      },
+      {
+        "text": "指数項を分離",
+        "latex": "e^{-TI/T_1}=1/2"
+      },
+      {
+        "text": "自然対数を取る",
+        "latex": "-TI/T_1=-\\ln2"
+      },
+      {
+        "text": "null点",
+        "latex": "TI=T_1\\ln2"
+      },
+      {
+        "text": "白質と病変の縦磁化を求め、T2減衰を掛ける",
+        "latex": "S=|M_z|e^{-TE/T_2}"
+      }
+    ],
+    "symbols": {
+      "M0": "平衡磁化（任意単位）",
+      "Mz": "縦磁化（同単位）",
+      "S": "信号（任意単位）",
+      "TI,TE,T1,T2": "ms"
+    },
+    "learning": {
+      "intro": "脱髄病変の分布とFLAIRの背景抑制を学ぶ。",
+      "goal": "DIS、DIT、Dawson fingers、BBB、FLAIRを説明する。",
+      "why": "診断支援と経過観察の再現性。",
+      "middle": "T1等〜低信号、T2/FLAIR高信号が典型だが非特異的。",
+      "conditions": "十分長いTR、理想180度反転、単一指数、等しいM0。実際は有限TRやFSEの影響を受ける。",
+      "clinical": "3D FLAIR（GE CUBE FLAIR等、機種依存）は薄い連続断面・MPRと経時比較に有用。脊髄は矢状断T2/STIR等と病変部軸位を適宜追加。造影は適応と安全性に従う。",
+      "misconception": "脳梁近傍の高信号だけではDawson fingersとはいえない。造影陰性は活動性を完全には否定しない。",
+      "quiz": {
+        "q": "DISとDITの違いは？",
+        "a": "異なる解剖学的領域と異なる時期の病変。"
+      },
+      "related": [
+        "mri-13",
+        "mri-56"
+      ],
+      "prerequisites": [
+        "mri-13"
+      ]
+    }
   }
 ]
