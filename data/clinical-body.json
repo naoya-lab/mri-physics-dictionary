@@ -1238,5 +1238,79 @@
       "reference": "https://www.acog.org/clinical/clinical-guidance/obstetric-care-consensus/articles/2018/12/placenta-accreta-spectrum",
       "imageReferences": []
     }
+  },
+  {
+    "id": "mri-152",
+    "category": "腹部",
+    "title": "肝門部胆管癌・胆管進展とMRCP",
+    "explanation": "左右肝管は総肝管へ合流。肝門部胆管癌では上流胆管拡張と閉塞性黄疸を生じ得る。MRCPで胆管進展、造影MRIで壁肥厚・血管浸潤等を評価する。",
+    "formula": "S=S_0e^{-TE/T_2}",
+    "latex": [
+      "S=S_0e^{-TE/T_2}",
+      "TE_{opt}=\\frac{\\ln(T_{2b}/T_{2a})}{1/T_{2a}-1/T_{2b}}"
+    ],
+    "steps": [
+      {
+        "title": "信号差",
+        "text": "等しい初期信号1000、胆汁T2=1000 ms、肝実質45 msを仮定。",
+        "latex": "C=1000(e^{-TE/1000}-e^{-TE/45})"
+      },
+      {
+        "title": "微分",
+        "text": "微分を0と置く。",
+        "latex": "e^{-TE/45}/45=e^{-TE/1000}/1000"
+      },
+      {
+        "title": "自然対数",
+        "text": "指数を整理して対数を取る。",
+        "latex": "TE=\\frac{\\ln(1000/45)}{1/45-1/1000}\\approx146.12\\,ms"
+      }
+    ],
+    "symbols": {
+      "S": "信号（任意単位）",
+      "S0": "初期信号（任意単位）",
+      "TE": "エコー時間（ms）",
+      "T2a": "短いT2（ms）",
+      "T2b": "長いT2（ms）",
+      "C": "信号差（任意単位）"
+    },
+    "diagram": [
+      "左右肝管→総肝管",
+      "Bismuth I:合流部下、II:合流部、IIIa:右二次分枝、IIIb:左二次分枝、IV:両側二次分枝または多発",
+      "長TE→背景抑制"
+    ],
+    "example": "TE100 msで胆汁904.84、肝108.37。TE800 msで449.33、0.000019。最大信号差TE約146 msだがMRCPは背景抑制も目的。",
+    "source": "https://gut.bmj.com/content/73/1/16",
+    "updated": "2026-12-29",
+    "status": "新規",
+    "learning": {
+      "intro": "胆管癌の長軸方向進展とMRCPの背景抑制を理解する。",
+      "goal": "Bismuth分類、遅延増強、2D/3D MRCPとTEを説明する。",
+      "why": "胆管進展と血管浸潤の評価は治療計画に重要。",
+      "conditions": "等しい初期信号、単一指数、一定雑音の理想モデル。実際のFSEは刺激エコー等の影響あり。",
+      "clinical": "線維性間質への細胞外液性造影剤の緩徐な分布・残留で遅延増強し得る。2D thick slabは短時間だが重なり・奥行き分解能に制限。3Dは薄い連続断面とMPR/MIPが可能だが撮像時間と呼吸移動に注意。",
+      "misconception": "分類は閉塞だけでなく腫瘍進展。造影剤は通常細胞内ではなく細胞外間隙に分布。最大信号差TEとMRCPの実用TEは同一ではない。",
+      "quiz": {
+        "q": "IIIaとIIIbの違いは？",
+        "a": "右側二次分枝への進展と左側二次分枝への進展。"
+      },
+      "related": [
+        "mri-57",
+        "mri-88"
+      ],
+      "prerequisites": [
+        "mri-57",
+        "mri-88"
+      ]
+    },
+    "clinicalGuide": {
+      "anatomy": "右肝管、左肝管、総肝管、胆嚢管、総胆管、門脈、肝動脈。",
+      "planning": "冠状斜位thick slabを胆管走行に合わせ複数方向、3D MRCPで胆道全体をカバーし元画像も確認。",
+      "protocol": "GE SSFSE thick slab、3D FRFSE系/CUBE系（機種依存）、軸位T2、DWI、造影T1 GRE動態・遅延相を適宜。",
+      "findings": "上流拡張、狭窄、壁肥厚、遅延増強、血管との関係。",
+      "pitfalls": "胆管炎等の良性狭窄、MIPの重なり、呼吸移動。Bismuth分類単独で切除可能性を決めない。",
+      "reference": "https://gut.bmj.com/content/73/1/16",
+      "imageReferences": []
+    }
   }
 ]
