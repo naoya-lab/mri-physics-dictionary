@@ -766,41 +766,49 @@
     "title": "マジックアングルの横緩和率モデル",
     "formula": "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2",
     "explanation": "平均0ガウス位相変動、分散が時間に比例する簡略モデル。角度依存成分が消えても等方的緩和が残る。T2が無限大になるとは限らない。",
-    "example": "角度54.74°/125.26°、0/45/90°の角度因子2/0.5/−1。T2 5/20 msでTE10 ms:13.53/60.65%、TE80 ms:0.000011/1.83%。Riso=.05 ms⁻¹、A=.0375 ms⁻¹で0°5 ms、magic20 ms。長TE・別断面・形態確認。",
-    "source": "https://mriquestions.com/magic-angle.html",
-    "updated": "2026-12-26",
+    "example": "教育用係数R2iso=0.05 ms⁻¹、A=0.0375 ms⁻¹（実測値ではない）。0°: D=2、R2=0.20 ms⁻¹、T2=5 ms。45°: D=0.5、T2=16.84 ms。90°: D=−1、T2=11.43 ms。魔法角: D=0、T2=20 ms。TE10 msの0°/魔法角信号は13.53/60.65%、TE80 msでは0.0000113/1.83%。長TEで絶対信号が低下しても相対信号比は増え得る。",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3638902/",
+    "updated": "2026-12-31",
     "status": "第5日目の直接参照可能な解説から追加",
     "latex": [
       "1/T_2(\\theta)=R_{2iso}+A(3\\cos^2\\theta-1)^2"
     ],
     "steps": [
       {
-        "text": "角度因子",
-        "latex": "D=3\\cos^2\\theta-1"
+        "text": "線維と静磁場の角度θから無次元の角度因子を定義する。基本原理はmri-24。",
+        "latex": "D(\\theta)=3\\cos^2\\theta-1"
       },
       {
-        "text": "位相変動",
-        "latex": "\\delta\\phi=DX"
+        "text": "角度によらない確率的位相変動Xを仮定し、角度因子で振幅を変える。Xは平均0のガウス変数（rad）。",
+        "latex": "\\delta\\phi=D X,\\quad E[X]=0"
       },
       {
-        "text": "分散",
-        "latex": "\\mathrm{Var}(\\delta\\phi)=D^2\\mathrm{Var}(X)"
+        "text": "定数倍の分散は定数の二乗倍になる。",
+        "latex": "\\operatorname{Var}(DX)=E[(DX)^2]=D^2\\operatorname{Var}(X)"
       },
       {
-        "text": "ガウス仮定",
-        "latex": "M_{xy}/M_{xy0}=e^{-\\mathrm{Var}(\\delta\\phi)/2}"
+        "text": "平均0のガウス変数の特性関数を用いる。これは位相の複素平均であり、個々のスピンの振幅減衰とは区別する。",
+        "latex": "E[e^{i\\delta\\phi}]=\\exp[-\\operatorname{Var}(\\delta\\phi)/2]"
       },
       {
-        "text": "分散が時間比例",
-        "latex": "\\mathrm{Var}(X)=2At"
+        "text": "位相分散が時間に比例する近似を置く。Aは逆時間の単位を持つ非負の係数。",
+        "latex": "\\operatorname{Var}(X)=2At"
       },
       {
-        "text": "緩和率",
-        "latex": "R_{2d}=AD^2"
+        "text": "代入すると角度依存の信号減衰が得られる。",
+        "latex": "E[e^{i\\delta\\phi}]=e^{-AD^2t}"
       },
       {
-        "text": "magic",
-        "latex": "T_2=1/R_{2iso}"
+        "text": "独立した角度非依存の指数減衰を掛ける。",
+        "latex": "S/S_0=e^{-R_{2iso}t}e^{-AD^2t}=e^{-(R_{2iso}+AD^2)t}"
+      },
+      {
+        "text": "指数の係数を横緩和率と比較し、逆数を取る。",
+        "latex": "R_2(\\theta)=R_{2iso}+AD^2,\\quad T_2(\\theta)=1/R_2(\\theta)"
+      },
+      {
+        "text": "魔法角ではD=0だが角度非依存項が残る。",
+        "latex": "T_2(54.74^\\circ)=1/R_{2iso}"
       }
     ],
     "symbols": {
@@ -823,9 +831,9 @@
       "intro": "線維の角度によって横緩和時間が変化する近似モデルを学びます。",
       "goal": "マジックアングルの横緩和率モデルの基本原理を理解する",
       "why": "角度依存緩和を理解する",
-      "conditions": "現象論的二乗モデル。A≥0、R2iso>0の現象論モデル。角度因子とその二乗を区別する。",
-      "clinical": "腱の短TE高信号の解釈",
-      "misconception": "全組織に同じ係数は使えない",
+      "conditions": "平均0ガウス位相、分散の時間比例、独立な指数減衰、固定角度、A≥0、R2iso>0を仮定した現象論モデル。静的位相分散では時間二乗依存もあり、SE再収束の影響を無視できない。実組織の多成分緩和・線維配向分布・磁化率・拡散・交換・シーケンス依存性を一律に表さない。",
+      "clinical": "腱・軟骨の短TE高信号やT2 mappingの配向依存性を理解する。長TE画像、別断面、形態所見と合わせて評価し、T2高値のみで変性や断裂と断定しない。",
+      "misconception": "角度因子Dは負にもなるが緩和率への寄与AD²は非負。魔法角でもR2isoが残る。長TEで相対信号比が必ず小さくなるわけではない。",
       "quiz": {
         "q": "魔法角で角度依存項は？",
         "a": "ゼロ"
