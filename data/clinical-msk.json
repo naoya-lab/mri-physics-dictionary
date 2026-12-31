@@ -301,8 +301,8 @@
       "UTE：RF励起→中心付近からradial収集"
     ],
     "example": "T2*=2 ms、TE5/0.05 msで8.21/97.53%。",
-    "source": "https://doi.org/10.1097/00004728-200311000-00001; https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/",
-    "updated": "2026-12-17",
+    "source": "https://doi.org/10.1097/00004728-200311000-00001; https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/; https://pmc.ncbi.nlm.nih.gov/articles/PMC8039832/; https://doi.org/10.1002/ird3.104",
+    "updated": "2027-01-01",
     "status": "新規",
     "learning": {
       "intro": "腓腹筋・ヒラメ筋から踵骨へ付着する腱。正常腱は通常T1/T2とも低信号。UTEは短T2*成分の減衰前に収集する。",
@@ -319,7 +319,9 @@
       "related": [
         "mri-6",
         "mri-10",
-        "mri-48"
+        "mri-48",
+        "mri-24",
+        "mri-61"
       ],
       "prerequisites": [
         "mri-6",
@@ -328,13 +330,27 @@
       ]
     },
     "clinicalGuide": {
-      "anatomy": "腓腹筋・ヒラメ筋から踵骨後面へ連続する。",
-      "planning": "足関節専用コイル、無理な背屈を避け、筋腱移行部から踵骨付着部まで含める。",
-      "protocol": "Sag T1/PD：連続性・離開、Sag/Ax T2FSまたはPD-FS：浮腫・残存線維。",
-      "findings": "正常は低信号。部分断裂は一部線維残存、完全断裂は全幅の連続性途絶と液体・血腫を伴い得る。",
-      "pitfalls": "マジックアングル、腱症、部分容積に注意。長TEと複数断面で確認。",
+      "anatomy": "腓腹筋・ヒラメ筋から踵骨後面へ連続する。 腓腹筋内側頭・外側頭とヒラメ筋由来の3つの腱束がねじれながら合流する。腱前方にKager脂肪体、踵骨付着部前方に踵骨後滑液包がある。腱束間の薄い高信号は正常でも認める。",
+      "planning": "足関節専用コイル、無理な背屈を避け、筋腱移行部から踵骨付着部まで含める。 矢状断は腱長軸に沿わせ、軸位は腱長軸にほぼ垂直に設定して残存線維の断面を評価する。冠状断を補助に用いる。断裂が近位に及ぶ場合は撮像範囲を拡張する。足関節角度を記録し、離開距離はその角度に依存することに注意。固定具や術後材料のMR適合性を確認し、疼痛のある足を無理に動かさない。",
+      "protocol": "Sag T1/PD：連続性・離開、Sag/Ax T2FSまたはPD-FS：浮腫・残存線維。 GEの代表名称：T1 FSE、PD FSE、PD FSE FatSat、T2 FSE FatSatまたはSTIR（名称・実装は装置依存）。教育用参考条件：FOV 140–180 mm、厚さ2–3 mm、PD FSE TR 2500–4500 ms/TE 20–40 ms、T2 FSE FS TR 3000–6000 ms/TE 60–90 ms。体格・コイル・SNRに応じ調整し、近位断裂では範囲を優先。単純断裂で造影やUTEは通常必須でない。感染・腫瘍・術後の疑問に応じ追加を検討。",
+      "findings": "正常は低信号。部分断裂は一部線維残存、完全断裂は全幅の連続性途絶と液体・血腫を伴い得る。 腱症では肥厚と腱内信号変化を認めるが線維連続性は保たれ得る。部分断裂では液体様高信号の欠損と残存線維を複数断面で確認する。完全断裂では断端の位置、離開、付着部からの距離、背景腱症を評価する。付着部病変では踵骨骨髄浮腫・滑液包炎も確認。",
+      "pitfalls": "マジックアングル、腱症、部分容積に注意。長TEと複数断面で確認。 正常腱束間の高信号、足底筋腱、術後の高信号を断裂と即断しない。短TEのマジックアングルは長TEで絶対信号が低下し得るが、形態と臨床所見を併用する。超音波も全層断裂・腱症の評価に有用で、動的評価が可能。",
       "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/",
-      "figure": "achilles"
+      "figure": "achilles",
+      "imageReferences": [
+        {
+          "label": "正常MRI：腱束間の正常高信号（Szaroら 2021 Fig.1、矢状・軸位・冠状断）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039565/"
+        },
+        {
+          "label": "腱症・断裂MRI：Szaroら 2021 Part two（Fig.3 腱症、Fig.29 近位断裂）",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039832/"
+        },
+        {
+          "label": "正常・断裂MRI：Patleら 2024（Fig.4 正常、Fig.9–11 断裂）",
+          "url": "https://doi.org/10.1002/ird3.104"
+        }
+      ]
     }
   },
   {
