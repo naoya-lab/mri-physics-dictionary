@@ -1312,5 +1312,64 @@
       "reference": "https://gut.bmj.com/content/73/1/16",
       "imageReferences": []
     }
+  },
+  {
+    "id": "mri-154",
+    "title": "収縮性心膜炎・心膜MRI",
+    "category": "心臓",
+    "formula": "EF=100(SV/EDV)",
+    "latex": [
+      "SV=EDV-ESV",
+      "EF=100\\frac{SV}{EDV}",
+      "CO=SV\\times HR",
+      "\\Delta f=1/TR"
+    ],
+    "explanation": "硬化した心膜が拡張期の心室充満を制限し、体静脈圧を上昇させる。吸気時に右室充満が増え、中隔が左室側に偏位する心室間相互依存性が増強する。拡張早期のseptal bounceとは区別する。",
+    "example": "EDV 120 mL、ESV 55 mL、HR 75/minならSV 65 mL、EF 54.17%、CO 4.875 L/min。",
+    "worked": [
+      "SV=120-55=65\\,mL",
+      "EF=100\\times65/120=54.17\\%",
+      "CO=65\\times75=4875\\,mL/min"
+    ],
+    "steps": [
+      {
+        "title": "心拍出量",
+        "text": "一回拍出量に毎分心拍数を掛ける。",
+        "latex": "CO=SV\\times HR"
+      }
+    ],
+    "symbols": {
+      "SV": "一回拍出量（mL）",
+      "EDV": "拡張末期容積（mL）",
+      "ESV": "収縮末期容積（mL）",
+      "HR": "心拍数（回/min）",
+      "CO": "心拍出量（mL/min）"
+    },
+    "learning": {
+      "intro": "心膜による拡張制限を理解する。",
+      "goal": "自由呼吸Cineで呼吸性中隔偏位を評価する。",
+      "conditions": "心膜肥厚がなくても収縮性心膜炎は否定できない。",
+      "misconception": "自由呼吸Cineの主目的は肺圧迫ではなく呼吸性心室間相互依存性の評価。",
+      "quiz": {
+        "q": "吸気時の中隔偏位の方向は？",
+        "a": "左室側"
+      }
+    },
+    "clinicalGuide": {
+      "anatomy": "心膜、右室、左室、心室中隔。",
+      "planning": "心臓短軸で中隔を含め、自由呼吸リアルタイムCineを取得。",
+      "protocol": "Cine bSSFP（GE FIESTA）、black blood T1、T2脂肪抑制、適応に応じLGE。",
+      "findings": "呼吸性中隔偏位、心膜肥厚、浮腫や造影増強。",
+      "pitfalls": "LGEのみで活動性炎症と線維化を区別できない。造影安全性を確認。",
+      "imageReferences": [
+        {
+          "label": "SCMR標準撮像プロトコル",
+          "url": "https://doi.org/10.1186/s12968-020-00607-1"
+        }
+      ]
+    },
+    "source": "https://doi.org/10.1186/s12968-020-00607-1",
+    "updated": "2027-01-01",
+    "status": "計算確認済み。原著本文・画像許諾未確認。"
   }
 ]
