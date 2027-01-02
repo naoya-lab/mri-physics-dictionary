@@ -580,5 +580,78 @@
         "mri-13"
       ]
     }
+  },
+  {
+    "id": "mri-156",
+    "category": "脳・頭頸部",
+    "title": "中耳真珠腫・非EPI拡散強調MRI",
+    "explanation": "中耳真珠腫は角化重層扁平上皮とケラチン蓄積を特徴とし、骨破壊を起こし得る。耳小骨はツチ骨、キヌタ骨、アブミ骨。耳管は中耳と上咽頭をつなぐ。DWI高信号には拡散制限とT2シャインスルーが関与する。FSE系非EPI-DWIは反復再収束と非EPI読み出しにより磁化率歪みを軽減し、術後残存・再発評価に有用。",
+    "formula": "S=S_0e^{-bADC}",
+    "latex": [
+      "S=S_0e^{-bADC}",
+      "\\Delta p=\\Delta f/BW_{phase}",
+      "V=(FOV/N)^2t"
+    ],
+    "steps": [
+      {
+        "title": "拡散信号",
+        "text": "b=1000、ADC=0.0008/0.002 mm²/s、初期信号1000なら449.329/135.335、比3.3201。",
+        "latex": "S_1/S_2=e^{1.2}"
+      },
+      {
+        "title": "分解能とSNR",
+        "text": "FOV180 mm、128/256正方行列、厚3 mmでは体積5.9326/1.4832 mm³。その他一定の仮定でSNR比25%。",
+        "latex": "V_B/V_A=(128/256)^2=0.25"
+      },
+      {
+        "title": "EPI歪み",
+        "text": "150 Hzの偏移、位相方向帯域幅20/50 Hz/pixelなら7.5/3 pixel。1 mm/pixelなら7.5/3 mm。",
+        "latex": "\\Delta p=150/BW_{phase}"
+      }
+    ],
+    "symbols": {
+      "S": "信号 任意単位",
+      "S0": "初期信号 任意単位",
+      "b": "拡散強調係数 s/mm²",
+      "ADC": "見かけの拡散係数 mm²/s",
+      "deltaf": "周波数偏移 Hz",
+      "BWphase": "位相方向帯域幅 Hz/pixel",
+      "deltap": "位置ずれ pixel",
+      "V": "体積 mm³",
+      "FOV": "撮像視野 mm",
+      "N": "行列数",
+      "t": "厚さ mm"
+    },
+    "diagram": [
+      "中耳・耳小骨・耳管",
+      "SE-EPIと反復再収束FSEの比較",
+      "空気骨境界の磁化率歪み"
+    ],
+    "example": "非EPI-DWIでも微小病変の偽陰性があり、陰性のみで残存を完全に除外できない。",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/?term=non-EPI+DWI+cholesteatoma+systematic+review+meta-analysis",
+    "updated": "2027-01-02",
+    "status": "新規",
+    "learning": {
+      "intro": "ケラチン蓄積と非EPI拡散強調像を関連付ける。",
+      "goal": "真珠腫の信号と非EPIの利点を説明できる。",
+      "why": "側頭骨の空気・骨境界でEPI歪みが生じやすい。",
+      "middle": "SE-EPIにも180度パルスは存在する。FSE系の反復再収束と読み出し方式の違いが重要。",
+      "conditions": "単純拡散モデル、一定SNR条件、一定周波数偏移を仮定。",
+      "clinical": "非EPI-DWIとT1/T2、必要に応じCTで骨構造を評価。術後残存・再発を確認。GE PROPELLER系は搭載条件を確認。",
+      "misconception": "DWI高信号だけで確定しない。非EPIでも微小病変は見逃し得る。",
+      "quiz": {
+        "q": "真珠腫に蓄積する主な物質は？",
+        "a": "ケラチン（角化物）。"
+      },
+      "related": [
+        "mri-20",
+        "mri-23",
+        "mri-53"
+      ],
+      "prerequisites": [
+        "mri-12",
+        "mri-20"
+      ]
+    }
   }
 ]
